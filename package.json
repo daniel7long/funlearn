@@ -1,0 +1,24 @@
+{
+  "name": "funlearn",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "content": "node scripts/build-content.mjs",
+    "dev": "npm run content && next dev",
+    "build": "npm run content && next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "jspdf": "^2.5.2",
+    "next": "^15.1.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "dejavu-fonts-ttf": "^2.37.3",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,245 @@
+@chapter m-b1 | Trigonometry of Right Triangles | 直角三角形的边角关系
+@unit Trigonometric Ratios of Acute Angles | 锐角三角函数
+= Sine | sin A = opposite / hypotenuse
+= Cosine | cos A = adjacent / hypotenuse
+= Tangent | tan A = opposite / adjacent
+= SOH-CAH-TOA | memory aid: Sine = Opposite/Hypotenuse, Cosine = Adjacent/Hypotenuse, Tangent = Opposite/Adjacent
+= Range of sine and cosine | for an acute angle, 0 < sin A < 1 and 0 < cos A < 1
+= Slope relation | tan A equals the slope of the line making angle A with the horizontal
+= Complementary angles | sin A = cos(90° − A)
+= Fundamental identity | sin²A + cos²A = 1
+@gen trig_ratio
+@gen trig_ratio
+@gen trig_side
+@unit Trig Values of 30°, 45°, 60° | 30°、45°、60°角的三角函数值
+= sin 30° | 1/2
+= cos 30° | √3/2
+= tan 30° | √3/3
+= sin 45° | √2/2
+= cos 45° | √2/2
+= tan 45° | 1
+= sin 60° | √3/2
+= tan 60° | √3
+= cos 60° | 1/2
+@gen trig_special
+@gen trig_special
+@gen trig_angle
+@unit Calculating Trig Values | 三角函数的计算
+= Calculator mode | set the calculator to degrees (DEG) for angles in degrees
+= Finding a value | press sin, enter the angle, then equals
+= Finding an angle | use the inverse functions sin⁻¹, cos⁻¹ and tan⁻¹
+= Degrees-minutes | 1° = 60′ (minutes)
+= sin increases | as an acute angle grows, sin A increases
+= cos decreases | as an acute angle grows, cos A decreases
+= tan increases | as an acute angle grows, tan A increases
+= Compare values | sin 20° < sin 40° but cos 20° > cos 40°
+@gen trig_compare
+@gen trig_special
+@gen trig_ratio
+@unit Solving Right Triangles | 解直角三角形
+= Solving a triangle | finding all unknown sides and angles from known ones
+= Angle sum | in a right triangle the two acute angles add to 90°
+= Pythagorean theorem | a² + b² = c², where c is the hypotenuse
+= Known two sides | find the third side with Pythagoras, then angles with trig ratios
+= Known one side and one acute angle | use trig ratios for the other sides, then 90° − A for the other angle
+= Choose the ratio | pick the ratio containing the known and the unknown sides
+= Opposite side | side opposite to angle A is a = c · sin A
+= Adjacent side | side adjacent to angle A is b = c · cos A
+@gen trig_side
+@gen trig_pyth
+@gen trig_angle
+@unit Applications of Trigonometry | 三角函数的应用
+= Angle of elevation | the angle above the horizontal when looking up at an object
+= Angle of depression | the angle below the horizontal when looking down at an object
+= Slope (gradient) i | i = h : l = vertical rise : horizontal run = tan α
+= Bearing | an angle measured from north or south direction towards east or west
+= Height formula | h = d · tan(elevation angle) when d is the horizontal distance
+= Slope angle | tan α = h / l gives the angle α of an incline
+= Draw a diagram | mark the right angle, the known data and the unknown
+= Add the eye height | the eye height must be added when the angle is measured from the observer's eye
+@gen trig_height
+@gen trig_slope
+@gen trig_side
+@unit Measuring Heights with Trigonometry | 利用三角函数测高
+= Measuring tools | a clinometer (angle measure) and a tape measure
+= Step 1 | measure the horizontal distance d to the base of the object
+= Step 2 | measure the angle of elevation α
+= Step 3 | calculate h = d · tan α
+= Step 4 | add the height of the observer's eye
+= Two-position method | measuring from two points allows finding height when the base is inaccessible
+= Accuracy | repeat measurements and take the average
+= Source of error | measurement angle and distance errors
+@gen trig_height
+@gen trig_height
+@gen trig_special
+@chapter m-b2 | Quadratic Functions | 二次函数
+@unit Quadratic Functions | 二次函数
+= Quadratic function | y = ax² + bx + c with a ≠ 0
+= Quadratic coefficient | a, which decides how wide the graph is and which way it opens
+= Linear coefficient | b
+= Constant term | c, which is the y-intercept
+= Domain | all real numbers
+= Vertex form | y = a(x − h)² + k
+= Standard form | y = ax² + bx + c
+= Area example | a rectangle with perimeter 20 and width x has area A = x(10 − x), a quadratic function
+@gen qf_value
+@gen qf_yint
+@gen qf_dir
+@unit Graph and Properties | 二次函数的图象与性质
+= Graph | a parabola
+= Opens up | when a > 0, with a minimum at the vertex
+= Opens down | when a < 0, with a maximum at the vertex
+= Axis of symmetry | x = −b / (2a)
+= Vertex | (−b/(2a), (4ac − b²)/(4a))
+= Vertex of y = a(x − h)² + k | (h, k)
+= Shift y = ax² | right by h and up by k gives y = a(x − h)² + k
+= Width | the bigger |a| is, the narrower the parabola
+@gen qf_vertex
+@gen qf_axis
+@gen qf_shift
+@gen qf_dir
+@unit Determining the Expression | 确定二次函数的表达式
+= Three points | use y = ax² + bx + c and solve three equations
+= Vertex and a point | use y = a(x − h)² + k, then substitute the point to find a
+= Two x-intercepts and a point | use y = a(x − x₁)(x − x₂)
+= Vertex form | best when the vertex is given
+= Intercept form | best when the x-intercepts are given
+= Substitution | replace x and y by the coordinates of a point on the graph
+= Check | verify that every given point satisfies the final equation
+= Number of unknowns | a general quadratic needs three conditions
+@gen qf_from_vertex
+@gen qf_yint
+@gen qf_roots
+@unit Applications of Quadratic Functions | 二次函数的应用
+= Maximum or minimum | found at the vertex of the parabola
+= Maximum value | for a < 0 the maximum is (4ac − b²)/(4a)
+= Profit model | profit = (selling price − cost) × quantity, often a quadratic
+= Throwing path | the height of a thrown object follows a downward-opening parabola
+= Area optimisation | for fixed perimeter, a rectangle has the greatest area when it is a square
+= Domain | the practical range of x may cut off the vertex
+= Axis rule | the extremum occurs at x = −b/(2a) if that value is allowed
+= Steps | model, find the vertex, check the domain, answer the question
+@gen qf_maxprofit
+@gen qf_maxheight
+@gen qf_vertex
+@unit Quadratic Functions and Equations | 二次函数与一元二次方程
+= Zeros of a function | the x-values where y = 0
+= Link | the zeros of y = ax² + bx + c are the roots of ax² + bx + c = 0
+= Δ > 0 | the parabola crosses the x-axis at two points
+= Δ = 0 | the parabola touches the x-axis at one point (the vertex)
+= Δ < 0 | the parabola does not meet the x-axis
+= Distance between zeros | |x₁ − x₂| = √Δ / |a|
+= Solving inequalities | read from the graph where the parabola is above or below the x-axis
+= Axis from zeros | the axis is x = (x₁ + x₂) / 2
+@gen qf_roots
+@gen qf_intersections
+@gen quad_disc
+@chapter m-b3 | Circles | 圆
+@unit The Circle | 圆
+= Circle | the set of points at a fixed distance (radius) from a fixed point (centre)
+= Radius | the distance from the centre to the circle
+= Diameter | a chord through the centre, d = 2r
+= Chord | a segment joining two points on a circle
+= Arc | a part of a circle between two points
+= Semicircle | an arc equal to half a circle
+= Circumference | C = 2πr
+= Area of a circle | S = πr²
+@gen circ_circumference
+@gen circ_area
+@gen circ_diameter
+@unit Symmetry of Circles | 圆的对称性
+= Axis of symmetry | any line through the centre; a circle has infinitely many
+= Central symmetry | a circle is symmetric about its centre
+= Central angle | an angle whose vertex is the centre of the circle
+= Equal central angles | equal central angles give equal arcs and equal chords
+= Equal arcs | equal arcs have equal central angles and equal chords
+= Equal chords | equal chords have equal arcs (minor) and equal central angles
+= Rotation | a circle looks the same after any rotation about its centre
+= Minor and major arcs | an arc less than a semicircle is minor, greater is major
+@gen circ_arc_angle
+@gen circ_arc
+@gen circ_circumference
+@unit The Perpendicular Chord Theorem | 垂径定理
+= Perpendicular chord theorem | a diameter perpendicular to a chord bisects the chord and its arcs
+= Converse | a diameter that bisects a chord (not a diameter) is perpendicular to it
+= Right triangle | radius r, half chord a and the distance d from the centre satisfy r² = a² + d²
+= Half chord | a = √(r² − d²)
+= Chord length | AB = 2√(r² − d²)
+= Sagitta | the rise from the chord to the arc is r − d
+= Arc bisection | the perpendicular bisector of a chord passes through the centre
+= Parallel chords | the line through the centre perpendicular to them bisects both
+@gen circ_chord
+@gen circ_chord
+@gen circ_sagitta
+@unit Inscribed Angles and Central Angles | 圆周角和圆心角的关系
+= Inscribed angle | an angle with its vertex on the circle and sides that are chords
+= Inscribed angle theorem | an inscribed angle is half the central angle on the same arc
+= Same arc | inscribed angles on the same arc are equal
+= Diameter | an inscribed angle on a diameter is 90°
+= Converse | a 90° inscribed angle subtends a diameter
+= Cyclic quadrilateral | opposite angles add up to 180°
+= Exterior angle | the exterior angle of a cyclic quadrilateral equals the opposite interior angle
+= Equal chords | equal chords subtend equal inscribed angles
+@gen circ_inscribed
+@gen circ_inscribed
+@gen circ_cyclic
+@unit Determining a Circle | 确定圆的条件
+= Three points | three non-collinear points determine exactly one circle
+= Two points | infinitely many circles pass through two given points
+= Circumcircle | the circle through all three vertices of a triangle
+= Circumcentre | the centre of the circumcircle, where perpendicular bisectors meet
+= Collinear points | no circle passes through three collinear points
+= Right triangle | the circumcentre is the midpoint of the hypotenuse
+= Acute triangle | the circumcentre lies inside the triangle
+= Obtuse triangle | the circumcentre lies outside the triangle
+@gen circ_pyth_radius
+@gen circ_diameter
+@gen circ_circumference
+@unit Line and Circle Positions | 直线和圆的位置关系
+= Separate | the distance d from the centre to the line is greater than the radius (d > r)
+= Tangent | the line touches the circle at exactly one point (d = r)
+= Secant | the line cuts the circle at two points (d < r)
+= Tangent point | the one point where a tangent touches the circle
+= Tangent property | a tangent is perpendicular to the radius at the point of contact
+= Tangent test | a line through the end of a radius and perpendicular to it is a tangent
+= Method | compare d with r to find the position
+= Intersection | the number of common points is 0, 1 or 2
+@gen circ_position
+@gen circ_position
+@gen circ_chord
+@unit Tangent Length Theorem | 切线长定理
+= Tangent segment | the segment from an outside point to the tangent point
+= Tangent length theorem | two tangent segments from one outside point are equal
+= Line to the centre | the line from the outside point to the centre bisects the angle between the tangents
+= Right triangle | OA ⊥ PA, so PA² = PO² − r²
+= Incircle | the circle tangent to all three sides of a triangle
+= Incentre | the centre of the incircle, where angle bisectors meet
+= Inradius formula | for a right triangle, r = (a + b − c) / 2
+= Quadrilateral | in a tangential quadrilateral, the sums of opposite sides are equal
+@gen circ_tangent_len
+@gen circ_tangent_len
+@gen circ_incircle
+@unit Inscribed Regular Polygons | 圆内接正多边形
+= Regular polygon | a polygon with equal sides and equal angles
+= Central angle | in a regular n-gon it is 360° / n
+= Interior angle | in a regular n-gon it is (n − 2) × 180° / n
+= Inscribed regular polygon | a regular polygon whose vertices all lie on a circle
+= Side of regular hexagon | equals the radius of its circumscribed circle
+= Side of inscribed square | a = r√2
+= Side of inscribed equilateral triangle | a = r√3
+= Apothem | the distance from the centre to a side of the polygon
+@gen circ_polygon_angle
+@gen circ_polygon_central
+@gen circ_polygon_side
+@unit Arc Length and Sector Area | 弧长及扇形的面积
+= Arc length | l = nπr / 180, where n is the central angle in degrees
+= Sector area | S = nπr² / 360
+= Alternative sector area | S = ½ l r
+= Full circle | n = 360° gives l = 2πr and S = πr²
+= Semicircle | n = 180° gives l = πr
+= Cone lateral surface | S = π r l, where l is the slant height
+= Cone net | the sector arc length equals the circumference of the base circle
+= Segment area | sector area minus triangle area
+@gen circ_arc
+@gen circ_sector
+@gen circ_arc_angle

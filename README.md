@@ -1,0 +1,61 @@
+# FunLearn
+
+An orange-and-sky-blue learning site where each unit is a Minecraft-style quiz game.
+Three subjects (English, Mathematics, Science), chapters → units, **Survival** and **Creative** game modes,
+per-user learning records, and an automatic **PDF summary report** after every won unit.
+
+## Run locally
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+```
+
+`npm run dev` / `npm run build` first compile the lesson files in `content/` into `src/data/curriculum.json`.
+
+## Deploy (GitHub + Vercel)
+
+1. Push this folder to a GitHub repository.
+2. In Vercel choose **Add New → Project**, import the repository (the Next.js preset is detected automatically).
+3. Add environment variables (Project → Settings → Environment Variables):
+
+| Variable | Purpose |
+| --- | --- |
+| `AUTH_SECRET` | Long random string used to sign login cookies. Generate with `openssl rand -base64 32`. **Required in production.** |
+| `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN` | Stores accounts and learning records permanently. Add the free **Upstash Redis** integration from the Vercel Marketplace and it sets these for you (`KV_REST_API_URL` / `KV_REST_API_TOKEN` also work). |
+
+Without a Redis database the app still works, but accounts and records are kept in a temp file and are lost when the
+serverless function restarts. The *My records* page shows a notice when that is the case.
+
+## How it works
+
+* `content/*.txt` – lesson content, one file set per subject (see the format below).
+* `src/lib/generators.ts` – procedural maths questions (fresh numbers every game).
+* `src/lib/questions.ts` – builds each unit's question pool from key facts, hand-written questions and generators.
+* `src/game/engine.ts` – the canvas game: terrain, mining, crafting, shelter, zombies, day/night, creative flight.
+* `src/lib/report.ts` – builds the PDF report in the browser (jsPDF + DejaVu Sans for maths symbols).
+* `src/app/api/*` – register/login/logout (scrypt-hashed passwords, signed httpOnly cookie) and learning records.
+
+### Lesson file format
+
+```
+@chapter id | Chapter title | optional original-language title
+@unit Unit title | optional original-language title
+= Term | Definition or formula        (key fact – shown in the PDF and turned into 2 questions)
+? Question | correct | wrong | wrong | wrong   (hand-written multiple choice)
+@gen quad_roots                       (a generator from src/lib/generators.ts, 3 questions each)
+```
+
+A unit needs about 18+ questions in its pool; the player wins after 15 correct answers
+(`WIN_TARGET` in `src/lib/questions.ts`).
+
+## Content sources
+
+* **English** – IELTS vocabulary, topic and skills material (education, environment, health, cities, crime and law, idioms,
+  spelling; listening, reading, writing and speaking vocabulary).
+* **Mathematics** – Grade 9 textbook (Vol. 1: special parallelograms, quadratic equations, probability, similarity,
+  projections and views, inverse proportion; Vol. 2: trigonometry, quadratic functions, circles).
+* **Science** – Cambridge Lower Secondary Science Stage 7 (cells, materials, forces and energy, grouping organisms,
+  properties of materials, Earth physics).
+
+The source PDFs are not part of this repository.

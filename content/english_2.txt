@@ -1,0 +1,150 @@
+@chapter listen | IELTS Listening: Everyday Topics
+@unit Work
+= career | a long-term path in one field of work; a broader term than occupation
+= occupation | the particular job someone does at a given time
+= shift work | work with a fixed start and end time, usually paid by the hour
+= salary work | work paid a fixed amount per week or month, with flexible hours
+= unskilled work | work needing little or no training, such as cleaning
+= skilled work | work that needs training, such as plumbing or programming
+= manual labour | very physical work that needs strength, such as welding
+= part-time | working fewer hours than a full working week
+= colleague | a person you work with
+= wage | money paid for work, often by the hour
+@unit Travel and Places
+= accommodation | the place where you live or stay, such as a hotel or hostel
+= transport | the way people move from one place to another
+= city centre | the business district in the middle of a city; also called downtown
+= main square | the small, central area of a city centre or business district
+= attractions | interesting places that tourists like to visit
+= high rise | a very tall building, often in a city centre
+= storey | one level of a building; also called a floor
+= traditional | following old customs or styles
+= quaint | attractively old-fashioned and charming
+= character | the special qualities that make a place distinctive
+@unit Family
+= spouse | a husband or wife
+= sibling | a brother or sister
+= sibling rivalry | competition between brothers and sisters
+= aunt | the sister of your father or mother
+= uncle | the brother of your father or mother
+= cousin | the son or daughter of your aunt or uncle
+= niece | the daughter of your brother or sister
+= nephew | the son of your brother or sister
+= in-laws | the relatives of your husband or wife
+= step-parent | a parent who is related to you through a later marriage
+= great grandparents | the parents of your grandparents
+= great grandchildren | the children of your grandchildren
+@unit School Life
+= counsellor | an adviser who helps students with personal or study problems
+= administrator | a person who manages the organisation and office work of a school
+= office hours | set times when a teacher is available to meet students
+= course | a series of lessons on one subject
+= module | a unit or part of a course
+= workshop | a short, practical session where students learn by doing
+= tutorial | a small-group lesson with a tutor
+= institute | an organisation that teaches or researches a special subject
+= to sit an exam | to take an exam
+= service | a department that offers help, such as a library service
+@chapter read | IELTS Reading: Words in Context
+@unit Environment and Life Science Words
+= environment | all the physical parts of the natural world: air, water and land
+= pollution | harmful substances that damage the air, water or land
+= erosion | the slow wearing away of rock or soil by water or wind
+= habitat | the natural home of an animal or plant
+= agriculture | farming; growing crops and raising animals
+= sustainable | able to continue without harming the environment
+= emissions | gases released into the air
+= flora and fauna | the plants and animals of a region
+= mammal | a warm-blooded animal that feeds its young with milk
+= reptile | a cold-blooded animal with scaly skin, such as a snake
+= species | a group of living things of the same kind
+= to evolve | to change slowly over many generations
+= cell | the smallest unit of a living thing
+= soil | the top layer of earth in which plants grow
+@unit Vocabulary in Context Strategies
+= prefix | letters added to the start of a word that change its meaning
+= suffix | letters added to the end of a word that change its type or meaning
+= root word | the main part of a word that carries its core meaning
+= context | the words and sentences around an unfamiliar word
+= geology | the study of rocks (geo = earth, -ology = study of)
+= the suffix -ate | can end a verb, such as tolerate
+= word form | whether a word is a noun, verb, adjective or adverb
+= to skip a word | to go around an unknown word and keep reading
+= Academic Word List | a list of common words found in academic texts
+= to infer | to work out a meaning from clues
+? When you meet an unknown word in IELTS Reading, the best first step is to ______. | check its prefix, suffix and context | stop reading | translate every word | guess at random
+@chapter write | IELTS Writing: Task 1 and Task 2
+@unit Academic Task 1: Describing Data
+= approximately | almost exactly; about
+= roughly | not exactly; about
+= dramatically | in a sudden and very large way
+= abruptly | suddenly and unexpectedly
+= gradually | slowly and steadily over time
+= markedly | clearly and noticeably
+= significantly | by a large and important amount
+= slightly | by a small amount
+= steadily | at a constant, regular rate
+= The table illustrates | an opening phrase that introduces a table
+= As the chart indicates | a phrase that points the reader to the chart
+= The line graph presents | an opening phrase that introduces a line graph
+@unit Task 2: Linking Ideas
+= In my opinion | a phrase used to give your own view
+= Furthermore | a linking word used to add new information
+= In addition | a linking phrase used to add a further point
+= Whereas | a linking word used to contrast two ideas
+= On the other hand | a phrase used to present an opposite point
+= Provided that | a linking phrase meaning "only if"
+= For instance | a phrase used to introduce an example
+= Consequently | a linking word used to describe a result
+= As a result | a phrase that introduces an effect
+= Nevertheless | a linking word meaning "in spite of that"
+@chapter speak | IELTS Speaking: Common Topics
+@unit Free Time, School and Work
+= hobby | an activity you enjoy doing in your free time
+= pastime | something you do regularly to pass your free time
+= to collect | to gather items of one kind as a hobby
+= outing | a short trip taken for pleasure
+= primary school | the school for the youngest children
+= secondary school | the school for teenagers after primary school
+= discipline | rules and the training to follow them; also a subject of study
+= marks | the scores or grades given for work
+= major | the main subject a university student studies
+= shift work | work done at set start and end times
+@unit Travel, Hometown and Friends
+= itinerary | a detailed plan of a journey
+= vacation package | a holiday with transport and hotel booked together
+= abroad | in or to a foreign country
+= road trip | a long journey made by car
+= downtown | the central business area of a city
+= rural | relating to the countryside
+= urban | relating to a town or city
+= outskirts | the outer parts of a city or town
+= suburb | an area of houses on the edge of a city
+= night out | an evening spent socialising away from home
+= to get on | to have a friendly relationship with someone
+@unit Weather, Food and Media
+= chilly | uncomfortably cold
+= muggy | warm and damp in an unpleasant way
+= balmy | pleasantly warm
+= sleet | rain mixed with snow
+= mist | thin fog made of tiny drops of water
+= arid | very dry, with little rain
+= tropical | hot and wet, near the equator
+= temperate | mild, without extremes of hot or cold
+= ingredients | the foods that go into a dish
+= recipe | instructions for cooking a dish
+= episode | one programme in a TV series
+= plot | the main events of a story
+@unit Technology, Home and Shopping
+= device | a machine or tool such as a phone or tablet
+= social media | websites and apps for sharing content and connecting
+= innovation | a new idea or method
+= to revolutionize | to change something completely
+= flat | a set of rooms for living in, on one floor of a building
+= detached home | a house that is not joined to another
+= neighbourhood | the area around where you live
+= flatmate | a person who shares your flat
+= discount | a reduction in price
+= bargain | something bought for less than its usual price
+= to haggle | to argue about a price to get it lower
+= headline | the title of a news story

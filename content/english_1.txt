@@ -1,0 +1,190 @@
+@chapter edu | IELTS Vocabulary: Education
+@unit Types of School and Levels of Education
+= Boarding school | students live, eat and sleep there during term
+= Private school | parents pay fees
+= State school | free, paid for by the government
+= Co-educational | boys and girls study together
+= Single-sex school | only boys, or only girls
+= Primary education | the first years of school
+= Secondary education | the later school years
+= Tertiary education, also called higher education | universities and colleges
+? A school where students live during term is a ______ school. | boarding | private | single-sex | state
+? A student who misses class without permission is said to ______. | play truant | graduate | enrol | be suspended
+? Why should you be careful with the phrase public school? | It means opposite things in Britain and the United States | It is informal | It is out of date | It cannot be used in writing
+
+@unit Qualifications, Behaviour and Study
+= A certificate | given for a short course
+= A diploma | given for a course shorter than a degree
+= A degree | given by a university after a long course
+= A master's | study beyond a degree
+= A doctorate | the highest level
+= To play truant | to be absent from class without permission
+= To be expelled | to be permanently removed from a school
+= To be suspended | to be removed for a short time
+= A mature student | someone who starts study later in life
+= To enrol | to join a course
+= To graduate | to complete a degree
+= A curriculum | the subjects a school teaches
+= An assignment | a piece of work you hand in
+= A dissertation | a long written project at the end of a degree
+? University and college study is called ______ education. | tertiary | primary | secondary | compulsory
+? Which qualification is the highest? | A doctorate | A certificate | A diploma | A degree
+? You ______ on a course, and later you ______ from university. | enrol / graduate | graduate / enrol | enrol / expel | attend / suspend
+
+@chapter env | IELTS Vocabulary: The Environment
+@unit Pollution and Climate
+= Emissions | gases released into the air
+= Contamination | when something harmful gets into water, soil or food
+= Landfill | a place where waste is buried
+= Toxic waste | waste that is poisonous
+= Air quality | how clean the air is
+= Global warming | the long-term rise in temperature
+= Climate change | the broader change in weather patterns
+= Carbon footprint | the total emissions caused by a person or activity
+= Greenhouse gases | gases that trap heat
+? Governments have been urged to ______ carbon emissions. | cut | destroy | erase | cancel
+? The variety of living things in an area is its ______. | biodiversity | habitat | ecosystem | environment
+? A species at risk of dying out is ______. | endangered | extinct | sustainable | renewable
+
+@unit Energy, Conservation and Action Words
+= Renewable energy | energy from sources that do not run out, such as wind or solar
+= Fossil fuels | coal, oil and gas
+= Non-renewable | a source that will eventually be used up
+= Energy efficiency | using less energy for the same result
+= Biodiversity | the variety of living things in a place
+= Deforestation | the clearing of forests
+= Endangered species | animals or plants at risk of dying out
+= Habitat loss | when the place a species lives is destroyed
+= Sustainable | able to continue without using up resources
+= To offset | to balance harm in one place with benefit elsewhere
+? Energy from wind and sunlight is described as ______. | renewable | fossil | toxic | efficient
+? Which pair means different things? | global warming and climate change | reduce and cut | conserve and protect | recycle and reuse
+? Which is the natural pairing? | impose a ban | impose a pollution | impose an emission | impose a habitat
+
+@chapter health | IELTS Vocabulary: Health
+@unit Healthcare and Treatments
+= Western medicine | treatment based on drugs and surgery
+= Alternative healthcare | treatments outside that tradition, such as acupuncture
+= Preventive care | treatment aimed at stopping illness before it starts
+= Primary care | the first point of contact, usually a family doctor
+= Acupuncture | needles placed at points on the body
+= Chemotherapy | treating disease with chemical substances, commonly used against cancer
+= Naturopathy | using natural ingredients to treat illness
+= Surgery | an operation
+? A job that involves sitting for long periods is described as ______. | sedentary | preventive | chronic | primary
+? The formal term for a doctor is a medical ______. | practitioner | specialist | paramedic | surgeon
+? How long people live on average is their ______. | life expectancy | well-being | obesity rate | health insurance
+
+@unit Medical People, Systems and Lifestyle
+= Medical practitioner | the formal term for a doctor
+= Surgeon | a doctor who performs operations
+= Specialist | a doctor with expertise in one area
+= Paramedic | trained to give emergency treatment before hospital
+= Public healthcare | funded by the state
+= Private healthcare | paid for by the patient or an insurer
+= Health insurance | a policy covering treatment costs
+= Subsidise | when the state pays part of a cost
+= Sedentary | involving a lot of sitting
+= Obesity | being seriously overweight
+= Life expectancy | how long people live on average
+= Well-being | general health and happiness, including mental health
+? Treatment aimed at stopping illness before it begins is ______ care. | preventive | primary | alternative | private
+? Which is the natural pairing? | place a strain on health services | place a pressure on health services | give a strain to health services | make a strain on health services
+
+@chapter city | IELTS Vocabulary: Cities
+@unit Areas and Types of City
+= Urban | of the city
+= Rural | of the countryside
+= Suburban | the residential areas around a city
+= The outskirts | the edge, where the city meets the countryside
+= Inner city | the central residential districts
+= Cosmopolitan | with people from many countries
+= Metropolitan | relating to a large city and its surrounding area
+= CBD | Central Business District, the commercial centre
+? The edge of a city, where it meets the countryside. | the outskirts | the suburbs | the inner city | the CBD
+? The uncontrolled outward spread of a city. | urban sprawl | regeneration | gentrification | congestion
+
+@unit Housing and Buildings
+= Accommodation | the general word for places to live
+= Housing estate | a planned residential area
+= High-rise | a tall residential building
+= Detached house | standing on its own
+= Skyscraper | a very tall building
+= Office tower | a tall commercial building
+= Landmark | a well-known building used to identify a place
+= Industrial estate | an area set aside for factories and warehouses
+? The opposite of rural. | urban | suburban | coastal | metropolitan
+? Which is the natural pairing? | ease congestion | reduce congestion down | remove congestion away | lower congestion off
+
+@unit Transport, Change and Problems
+= Public transport | buses, trains and trams
+= Commuter | someone who travels to work daily
+= Congestion | heavy traffic
+= Pedestrianised | closed to cars
+= Infrastructure | the roads, pipes and networks a city runs on
+= Urban sprawl | uncontrolled outward spread
+= Regeneration | improving a run-down area
+= Gentrification | when an area becomes wealthier and existing residents are priced out
+? A city with people from many different countries and cultures. | cosmopolitan | metropolitan | industrial | densely populated
+
+@chapter crime | IELTS Vocabulary: Crime and Law
+@unit Crimes, People and Process
+= A minor offence | a small crime, usually punished by a fine
+= A serious offence | punishable by imprisonment
+= Petty crime | small-scale, such as shoplifting
+= An offender | someone who commits a crime
+= A defendant | the person on trial
+= A victim | the person harmed by the crime
+= An inmate | someone in prison
+= To arrest | to take into custody
+= To charge | to formally accuse
+= To prosecute | to bring a case to court
+= To convict | to find guilty
+= To acquit | to find not guilty
+? A prison term that is not served unless the person offends again is a ______ sentence. | suspended | custodial | minimum | community
+? To be found guilty in court is to be ______. | convicted | arrested | charged | prosecuted
+? Which is the natural pairing? | commit a crime | do a crime | make a crime | perform a crime
+
+@unit Punishment and Prevention
+= A custodial sentence | time in prison
+= A suspended sentence | a prison term that is not served unless the person offends again
+= Community service | unpaid work as a punishment
+= A fine | a financial penalty
+= Capital punishment | the death penalty
+= Deterrent | something that discourages crime
+= Rehabilitation | helping an offender return to normal life
+= Reoffending | committing another crime after release
+= Crime rate | how much crime occurs in a place
+? The person harmed by a crime is the ______. | victim | offender | defendant | inmate
+? Something that discourages people from committing crime is a ______. | deterrent | rehabilitation | conviction | penalty
+? Committing another crime after release is called ______. | reoffending | rehabilitation | deterrence | incarceration
+
+@chapter lang | Language Toolkit
+@unit Idioms and Phrasal Verbs
+= Keep your eye on the ball | Stay focused on what matters
+= Draw the line | refuse to accept something beyond a certain point
+= Judge a book by its cover | Form an opinion from appearances alone
+= Toe the line | follow the rules, often reluctantly
+= A ballpark figure | A rough estimate
+= A catch-22 | a situation where the solution is prevented by the problem itself
+= Let off steam | Release stress or frustration
+= Pass the buck | avoid responsibility by giving it to someone else
+= Play devil's advocate | Argue a position you do not hold, to test it
+= Sit on the fence | refuse to take a side
+= Jump on the bandwagon | Join something because it has become popular
+= Your guess is as good as mine | I do not know either
+? The mistake happened because of a lack of care. If he had ______, everything would have been fine. | kept his eye on the ball | drawn the line | 2  He had little money himself, yet he handed in the wallet. It shows you should never ______. | make up your mind
+
+@unit Spelling Rules
+= i before e, except after c | Follows the rule: believe, chief, niece, piece, thief. After c: deceive, receive, ceiling. Exceptions: weird, height, neither, ancient, caffeine, foreign, efficient.
+= Words with an ay sound | When the sound is ay, the spelling is usually ei even without a c: weigh, freight, neighbour, eight, vein.
+= -able or -ible | If you remove the ending and a complete word remains, it is usually -able: depend + able, adore + able, rely + able. If what remains is not a word, it is usually -ible: poss + ible, terr + ible, ed + ible.
+= Keeping or dropping the e | Knowledge keeps its e in knowledgeable, and notice keeps it in noticeable, because the e keeps the soft sound. Believe drops it in believable. There is no shortcut here; these are worth learning individually.
+= Doubling the final letter | Stop becomes stopped, plan becomes planned, begin becomes beginning. A short vowel plus a single consonant usually doubles when you add an ending.
+= British and American spellings | Both are accepted in IELTS, but be consistent. British: colour, centre, organise, travelled, programme. American: color, center, organize, traveled, program. Mixing the two within one script is noticed.
+? Which is correct? | receive | recieve | receeve | receve
+? Which is correct? | dependable | dependible | dependeble | dependabel
+? Which is correct? | responsible | responsable | responsibel | responseable
+? Which is correct? | beginning | begining | beggining | beginnning
+? Which is an exception to i before e? | weird | believe | chief | piece
+? You are writing an essay and cannot remember how to spell a word. What should you do? | Use a different word you can spell | Guess | Leave a gap | Write it in capitals

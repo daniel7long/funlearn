@@ -1,0 +1,291 @@
+@chapter m-a1 | Special Parallelograms | 特殊平行四边形
+@unit The Rhombus | 菱形的性质与判定
+= Rhombus | a parallelogram with four equal sides
+= Rhombus diagonals | bisect each other at 90° and bisect the angles of the rhombus
+= Area of a rhombus | S = (d₁ × d₂) / 2, half the product of the diagonals
+= Perimeter of a rhombus | P = 4a, where a is the side length
+= Test 1 for a rhombus | a parallelogram with a pair of equal adjacent sides is a rhombus
+= Test 2 for a rhombus | a parallelogram whose diagonals are perpendicular is a rhombus
+= Test 3 for a rhombus | a quadrilateral with four equal sides is a rhombus
+= Symmetry of a rhombus | it has 2 lines of symmetry (its diagonals) and is centrally symmetric
+@gen rhombus_area
+@gen rhombus_side
+@gen rhombus_perimeter
+@unit The Rectangle | 矩形的性质与判定
+= Rectangle | a parallelogram with one right angle (so all four angles are 90°)
+= Rectangle diagonals | are equal in length and bisect each other
+= Median to the hypotenuse | in a right triangle it equals half of the hypotenuse
+= Test 1 for a rectangle | a parallelogram with a right angle is a rectangle
+= Test 2 for a rectangle | a parallelogram with equal diagonals is a rectangle
+= Test 3 for a rectangle | a quadrilateral with three right angles is a rectangle
+= Area of a rectangle | S = length × width
+= Diagonal of a rectangle | d = √(a² + b²) by the Pythagorean theorem
+@gen rect_diag
+@gen rect_median
+@gen rect_perimeter
+@unit The Square | 正方形的性质与判定
+= Square | a parallelogram that is both a rhombus and a rectangle
+= Square sides and angles | four equal sides and four right angles
+= Square diagonals | equal, perpendicular, bisect each other and bisect the angles
+= Diagonal of a square | d = a√2 for side length a
+= Area of a square | S = a², or S = d² / 2 using the diagonal
+= Test for a square (1) | a rectangle with a pair of equal adjacent sides is a square
+= Test for a square (2) | a rhombus with a right angle is a square
+= Lines of symmetry of a square | 4
+@gen square_diag
+@gen square_area_diag
+@chapter m-a2 | Quadratic Equations in One Variable | 一元二次方程
+@unit Understanding Quadratic Equations | 认识一元二次方程
+= Quadratic equation | an equation with one unknown whose highest power is 2: ax² + bx + c = 0 (a ≠ 0)
+= General form | ax² + bx + c = 0, where a ≠ 0
+= Quadratic term | ax², with a as the quadratic coefficient
+= Linear term | bx, with b as the linear coefficient
+= Constant term | c
+= Root of an equation | a value of x that makes both sides equal
+= Condition on a | a must not be 0, otherwise the equation is not quadratic
+= Number of roots | a quadratic equation has at most 2 real roots
+@gen quad_check_root
+@gen quad_coeffs
+@unit Completing the Square | 用配方法解一元二次方程
+= Completing the square | rewrite x² + px + q = 0 as (x + p/2)² = (p/2)² − q
+= Direct square-root method | if x² = k with k ≥ 0 then x = ±√k
+= Perfect square | (x + m)² = x² + 2mx + m²
+= Step 1 | make the quadratic coefficient 1 by dividing through by a
+= Step 2 | add the square of half the linear coefficient to both sides
+= Step 3 | write the left side as a perfect square and take square roots
+= No real solution | (x + m)² = k with k < 0 has no real roots
+= Add to complete x² + 6x | 9, which is (6/2)²
+@gen quad_complete_k
+@gen quad_roots
+@gen quad_sqrt_method
+@unit The Quadratic Formula | 用公式法解一元二次方程
+= Quadratic formula | x = (−b ± √(b² − 4ac)) / (2a)
+= Discriminant | Δ = b² − 4ac
+= Δ > 0 | two distinct real roots
+= Δ = 0 | two equal real roots (one repeated root)
+= Δ < 0 | no real roots
+= Standard form first | rewrite the equation as ax² + bx + c = 0 before using the formula
+= Sum of the roots | x₁ + x₂ = −b / a
+= Product of the roots | x₁ × x₂ = c / a
+@gen quad_disc
+@gen quad_count_roots
+@gen quad_formula_root
+@unit Factorisation Method | 用因式分解法解一元二次方程
+= Factorisation method | factorise the left side to 0, then set each factor equal to 0
+= Zero product property | if A × B = 0 then A = 0 or B = 0
+= Common factor | x² − 3x = 0 factorises as x(x − 3) = 0
+= Difference of squares | a² − b² = (a + b)(a − b)
+= Perfect square trinomial | a² ± 2ab + b² = (a ± b)²
+= Cross-multiplication | x² + (p + q)x + pq = (x + p)(x + q)
+= Never cancel a variable factor | dividing both sides by x loses the root x = 0
+= Choosing a method | factorise if possible; otherwise use the formula or complete the square
+@gen quad_roots
+@gen quad_common_factor
+@unit Roots and Coefficients (Vieta) | 一元二次方程的根与系数的关系
+= Vieta's sum | for ax² + bx + c = 0, x₁ + x₂ = −b / a
+= Vieta's product | for ax² + bx + c = 0, x₁ · x₂ = c / a
+= Condition | the formulas need real roots, so Δ ≥ 0
+= Reduced form | for x² + px + q = 0, x₁ + x₂ = −p and x₁x₂ = q
+= x₁² + x₂² | (x₁ + x₂)² − 2x₁x₂
+= 1/x₁ + 1/x₂ | (x₁ + x₂) / (x₁x₂)
+= Build an equation | with roots r and s: x² − (r + s)x + rs = 0
+= (x₁ − x₂)² | (x₁ + x₂)² − 4x₁x₂
+@gen quad_vieta_sum
+@gen quad_vieta_prod
+@gen quad_vieta_square
+@unit Applications of Quadratic Equations | 应用一元二次方程
+= Step 1 of a word problem | read carefully and define the unknown
+= Step 2 | find the equal relationship and write the equation
+= Step 3 | solve the equation
+= Step 4 | check that each root makes sense in the real situation
+= Growth rate model | a(1 + x)² = b for two periods of growth at rate x
+= Decline model | a(1 − x)² = b for two periods of decrease at rate x
+= Consecutive integers | write them as n, n + 1, n + 2
+= Rectangle area problem | length × width = area gives a quadratic when one side depends on the other
+@gen quad_growth
+@gen quad_consecutive
+@gen quad_rect_word
+@chapter m-a3 | Further Understanding of Probability | 概率的进一步认识
+@unit Tree Diagrams and Tables | 用树状图或表格求概率
+= Probability | P(A) = number of favourable outcomes / total number of equally likely outcomes
+= Range of probability | 0 ≤ P(A) ≤ 1
+= Impossible event | probability 0
+= Certain event | probability 1
+= Tree diagram | lists every outcome of events that happen in several steps
+= Table method | suits two-step experiments, with one step as rows and one as columns
+= With replacement | the total outcomes stay the same on the second draw
+= Without replacement | the number of outcomes decreases on the second draw
+= Complement | P(not A) = 1 − P(A)
+@gen prob_balls
+@gen prob_coins
+@gen prob_dice_sum
+@gen prob_complement
+@unit Estimating Probability by Frequency | 用频率估计概率
+= Frequency | the number of times an event occurs divided by the number of trials
+= Law of large numbers | with many trials, the frequency settles near a fixed number
+= Estimated probability | the stable value of the frequency is used as the probability
+= Experiment size | more trials give a more reliable estimate
+= Area model | for random points, probability = favourable area / total area
+= Estimating a count | count of items ≈ total × probability
+= Simulation | using a repeated random experiment to estimate a probability
+= Frequency vs probability | frequency varies from experiment to experiment; probability is a fixed value
+@gen prob_freq
+@gen prob_estimate_count
+@gen prob_area
+@chapter m-a4 | Similar Figures | 图形的相似
+@unit Proportional Segments | 成比例线段
+= Ratio of segments | the ratio of two segments is the ratio of their lengths in the same unit
+= Proportional segments | if a/b = c/d then a, b, c, d are proportional
+= Fundamental property | if a/b = c/d then ad = bc
+= Derived ratio (sum) | if a/b = c/d then (a + b)/b = (c + d)/d
+= Equal ratios | if a/b = c/d = k then (a + c)/(b + d) = k
+= Mean proportional | in a/b = b/c, b is the mean proportional and b² = ac
+= Golden ratio | a point C divides AB so that AC/AB = (√5 − 1)/2 ≈ 0.618
+= Scale on a map | scale = map distance : actual distance
+@gen prop_segment
+@gen prop_mean
+@gen prop_scale
+@unit Parallel Lines and Proportional Segments | 平行线分线段成比例
+= Parallel lines theorem | three parallel lines cut two transversals into proportional segments
+= Triangle theorem | a line parallel to one side of a triangle cuts the other two sides proportionally
+= In △ABC with DE ∥ BC | AD/AB = AE/AC = DE/BC
+= Converse | if a line divides two sides proportionally then it is parallel to the third side
+= Midline theorem | a segment joining midpoints of two sides is parallel to the third side and half its length
+= Angle bisector theorem | an angle bisector divides the opposite side in the ratio of the adjacent sides
+= Equal division | parallel lines cutting one transversal into equal parts cut every transversal equally
+= Centroid | the three medians meet at a point which divides each median 2 : 1
+@gen parallel_prop
+@gen midline
+@gen angle_bisector
+@unit Similar Polygons | 相似多边形
+= Similar polygons | corresponding angles equal and corresponding sides proportional
+= Similarity ratio | the ratio of corresponding sides, also called the scale factor
+= Symbol | ∽ means "is similar to"
+= Perimeter ratio | similar polygons have perimeters in the same ratio as their sides
+= Area ratio | the ratio of areas equals the square of the similarity ratio
+= Congruent figures | similar figures with similarity ratio 1
+= Equal angles are not enough | a square and a rectangle have equal angles but are not similar
+= Equal ratios are not enough | a square and a rhombus have equal side ratios but are not similar
+@gen sim_scale_side
+@gen sim_perimeter
+@gen sim_area_ratio
+@unit Conditions for Similar Triangles | 探索三角形相似的条件
+= AA | two pairs of equal angles make triangles similar
+= SAS similarity | two pairs of proportional sides with equal included angles
+= SSS similarity | three pairs of proportional sides
+= HL similarity | right triangles with proportional hypotenuse and a leg are similar
+= Parallel line fact | a line parallel to one side of a triangle makes a triangle similar to the original
+= Sum of angles | if two angles are known the third is 180° minus their sum
+= Correspondence | write vertices in matching order, such as △ABC ∽ △DEF
+= Pair of angles shortcut | AA is the quickest test when angles are given
+@gen sim_scale_side
+@gen sim_aa_angle
+@gen sim_find_side
+@unit Proving the Similarity Criteria | 相似三角形判定定理的证明
+= Criterion proofs | each criterion is proved by building a small triangle similar to the big one
+= Construction | mark a point on a side so that a segment parallel to the base is formed
+= Key tool | the triangle proportionality theorem
+= Then | compare the small triangle with the second triangle using congruence
+= AA proof idea | equal angles give DE ∥ BC, so sides are proportional
+= SAS proof idea | proportional sides and equal angle make the small triangle congruent to the second one
+= Congruence tests used | ASA, SAS and SSS
+= Conclusion | triangles similar to the same triangle are similar to each other
+@gen sim_aa_angle
+@gen sim_find_side
+@unit Measuring with Similar Triangles | 利用相似三角形测高
+= Shadow method | at the same time, objects and their shadows are proportional
+= Formula | object height / shadow length is the same for both objects
+= Mirror method | place a mirror; equal angles of reflection give similar triangles
+= Pole method | sight along a pole to find the height of a building
+= Measuring width | similar triangles let you find a river width without crossing it
+= Assumption | sun rays are parallel, so the angle of the sun is the same
+= Units | use the same unit for all lengths
+= Check | the answer should be a reasonable height
+@gen sim_shadow
+@gen sim_mirror
+@gen sim_find_side
+@unit Properties of Similar Triangles | 相似三角形的性质
+= Corresponding heights | ratio equals the similarity ratio
+= Corresponding medians | ratio equals the similarity ratio
+= Corresponding angle bisectors | ratio equals the similarity ratio
+= Perimeter ratio | equals the similarity ratio k
+= Area ratio | equals k²
+= Right-triangle altitude | the altitude to the hypotenuse makes two triangles similar to the original
+= Altitude formula | h² = p × q, where p and q are the parts of the hypotenuse
+= Side formula | a² = p × c, where p is the projection of side a on hypotenuse c
+@gen sim_area_ratio
+@gen sim_perimeter
+@gen sim_altitude
+@unit Homothety | 图形的位似
+= Homothety | similar figures whose corresponding points lie on lines through one point (the centre)
+= Centre of homothety | the point O where all lines through corresponding points meet
+= Scale factor k | OA′ / OA = k
+= Enlargement | |k| > 1 makes a bigger image
+= Reduction | 0 < |k| < 1 makes a smaller image
+= Coordinates | with centre at the origin, (x, y) becomes (kx, ky)
+= Opposite sides | a negative k puts the image on the other side of the centre
+= Area scale | areas change by k²
+@gen homothety
+@gen sim_area_ratio
+@chapter m-a5 | Projections and Views | 投影与视图
+@unit Projection | 投影
+= Projection | the shadow of an object formed by light on a surface
+= Parallel projection | formed by parallel rays such as sunlight
+= Orthographic projection | parallel projection where the rays are perpendicular to the surface
+= Central projection | formed by rays from a single point, such as a lamp
+= Shadow in sunlight | objects of the same height at the same time have shadows of equal length
+= Shadow under a lamp | closer to the lamp makes a shorter shadow
+= Size change | in central projection the shadow is larger than the object
+= Parallel stick | a stick parallel to the ground casts a shadow equal to itself under sunlight
+? What does a vertical pole's shadow do from morning to noon? | It gets shorter | It gets longer | It stays the same | It disappears
+? Which kind of light forms a parallel projection? | Sunlight | A lamp bulb | A torch | A candle
+? A square held parallel to the ground under sunlight casts a shadow that is | the same size square | a smaller square | a triangle | a circle
+@unit Views of Solids | 视图
+= Front view | the view seen from the front of an object
+= Top view | the view seen from above
+= Left (side) view | the view seen from the left side
+= Three views | the front, top and left views together describe a solid
+= Cylinder | front and side views are rectangles, top view is a circle
+= Cone | front and side views are triangles, top view is a circle with a centre point
+= Sphere | all three views are circles
+= Cube | all three views are squares
+? The front view of a cone is | a triangle | a circle | a square | a trapezium
+? The top view of a cylinder is | a circle | a rectangle | a triangle | an oval strip
+? A solid whose three views are all circles is | a sphere | a cylinder | a cone | a cube
+@chapter m-a6 | Inverse Proportion Functions | 反比例函数
+@unit The Inverse Proportion Function | 反比例函数
+= Inverse proportion function | y = k / x with k ≠ 0 and x ≠ 0
+= Constant k | k = xy, the product of x and y, is the same for every point
+= Alternative form | y = kx⁻¹, or xy = k
+= Domain | all real numbers except x = 0
+= Finding k | substitute a point (x, y) into k = xy
+= Real-life example | at constant distance, speed v and time t satisfy v = s / t
+= Direct vs inverse | direct: y = kx (ratio fixed); inverse: y = k/x (product fixed)
+= If x doubles | y halves in an inverse proportion
+@gen inv_k
+@gen inv_val
+@gen inv_point_on
+@unit Graph and Properties | 反比例函数的图象与性质
+= Graph | two smooth curves called a hyperbola
+= k > 0 | the graph is in quadrants I and III, and y decreases as x increases in each quadrant
+= k < 0 | the graph is in quadrants II and IV, and y increases as x increases in each quadrant
+= Symmetry | the graph is symmetric about the origin and about the lines y = x and y = −x
+= Asymptotes | the graph approaches the axes but never touches them
+= Triangle area | for a point P(x, y) on the graph, the area of the right triangle formed with the axes is |k| / 2
+= Rectangle area | the rectangle formed by P and the axes has area |k|
+= Points on the graph | (a, b) and (−a, −b) are both on y = k/x
+@gen inv_quadrant
+@gen inv_triangle_area
+@gen inv_compare
+@unit Applications of Inverse Proportion | 反比例函数的应用
+= Step 1 | find the relationship and write y = k / x
+= Step 2 | find k from known data
+= Step 3 | use the function to answer the question
+= Work problem | number of workers × days = total work (constant)
+= Pressure | p = F / S, so for a fixed force pressure is inversely proportional to area
+= Ohm's law | with fixed voltage, current I = U / R
+= Speed | with fixed distance, time t = s / v
+= Domain in context | restrict x to values that make sense, such as x > 0
+@gen inv_apply
+@gen inv_val
+@gen inv_k

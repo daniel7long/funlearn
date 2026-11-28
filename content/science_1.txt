@@ -1,0 +1,484 @@
+@chapter s1 | Cells
+@unit Plant Cells
+= cell | the basic unit of all living organisms
+= cell wall | a strong layer made of cellulose that supports a plant cell
+= cell membrane | a thin, flexible layer that controls what goes into and out of the cell
+= cytoplasm | a jelly-like substance where chemical reactions of the cell happen
+= nucleus | controls the activities of the cell
+= chloroplast | contains chlorophyll and is where plants make food by photosynthesis
+= chlorophyll | the green substance that absorbs light for photosynthesis
+= sap vacuole | a space filled with cell sap that helps keep the cell firm
+= mitochondria | release energy from food in respiration
+= cellulose | the substance that plant cell walls are made of
+= magnify | to make something look bigger than it really is
+? Which part of a plant cell is NOT found in an animal cell? | cell wall | nucleus | cell membrane | cytoplasm
+? Why do leaf cells look green? | They contain chloroplasts with chlorophyll | They contain nuclei | Their walls are green | They contain sap only
+? Which part controls what enters and leaves the cell? | cell membrane | cell wall | chloroplast | nucleus
+@unit Animal Cells
+= animal cell | a cell with a nucleus, cytoplasm, cell membrane and mitochondria but no cell wall
+= nucleus | contains the genetic information and controls the cell's activities
+= cell membrane | controls the movement of substances into and out of an animal cell
+= cytoplasm | where most chemical reactions take place in the cell
+= mitochondria | where respiration releases energy for the cell
+= microscope | an instrument that magnifies small objects such as cells
+= eyepiece lens | the lens you look through on a microscope
+= objective lens | the lens close to the slide that gives the magnification
+= magnification | how many times larger an image is than the real object
+= stain | a dye used to make parts of a cell easier to see
+? Which structure is found in plant cells but NOT animal cells? | chloroplast | nucleus | mitochondria | cell membrane
+? Where does respiration happen in a cell? | mitochondria | nucleus | cell wall | sap vacuole
+? How do you work out total magnification? | eyepiece lens × objective lens | eyepiece lens + objective lens | eyepiece lens ÷ objective lens | objective lens − eyepiece lens
+@unit Specialised Cells
+= specialised cell | a cell with a special shape and structure that suits its job
+= root hair cell | has a long thin extension to absorb water and minerals from the soil
+= palisade cell | packed with chloroplasts to carry out photosynthesis in leaves
+= red blood cell | carries oxygen around the body and has no nucleus
+= nerve cell | long and thin, carries electrical signals around the body
+= sperm cell | has a tail to swim to the egg cell
+= egg cell | large cell containing food store, joins with a sperm cell
+= muscle cell | can contract (get shorter) to cause movement
+= ciliated cell | has tiny hairs that move mucus along the airways
+= adaptation | a feature that helps a cell or organism do its job
+? Which cell has a tail to help it swim? | sperm cell | red blood cell | nerve cell | root hair cell
+? Why are red blood cells shaped like a disc with no nucleus? | To carry more oxygen | To make food | To send signals | To swim
+? Which cell absorbs water from the soil? | root hair cell | palisade cell | muscle cell | egg cell
+@unit Cells, Tissues and Organs
+= tissue | a group of similar cells that work together to do the same job
+= organ | a group of different tissues that work together to do a job
+= organ system | a group of organs working together
+= unicellular organism | a living thing made of only one cell
+= multicellular organism | a living thing made of many cells
+= heart | an organ that pumps blood around the body
+= stomach | an organ that digests food
+= xylem | plant tissue that carries water and minerals
+= muscle tissue | tissue that contracts to cause movement
+= digestive system | an organ system that breaks down food and absorbs it
+? What is the correct order from smallest to largest? | cell, tissue, organ, organ system | organ, cell, tissue, system | tissue, cell, system, organ | system, organ, tissue, cell
+? A group of similar cells working together is a | tissue | organ | system | organism
+? Which of these is an organ? | heart | red blood cell | muscle cell | cytoplasm
+@chapter s2 | Materials and Their Structure
+@unit Solids, Liquids and Gases
+= solid | a state of matter with a fixed shape and fixed volume
+= liquid | a state of matter that flows and takes the shape of its container
+= gas | a state of matter that spreads out to fill any container
+= particle | a tiny piece of matter; everything is made of particles
+= particle theory | the idea that all matter is made of tiny moving particles
+= compressed | squashed into a smaller volume
+= volume | the amount of space something takes up
+= vibrate | to move quickly backwards and forwards on the spot
+= state of matter | whether a material is a solid, liquid or gas
+= property | a feature of a material, such as hardness
+? Which state of matter can be compressed easily? | gas | solid | liquid | all of them
+? In a solid, the particles are | close together and vibrating in fixed positions | far apart and moving fast | able to slide past each other | not moving at all
+? Which state has a fixed volume but no fixed shape? | liquid | solid | gas | plasma
+@unit Changes of State
+= melting | solid changes into a liquid when heated
+= freezing | liquid changes into a solid when cooled
+= boiling | liquid changes into a gas throughout the liquid at the boiling point
+= evaporation | liquid changes into a gas at the surface at any temperature
+= condensation | gas changes into a liquid when cooled
+= melting point | the temperature at which a solid turns into a liquid
+= boiling point | the temperature at which a liquid boils
+= sublimation | solid changes straight into a gas
+= freezing point | the temperature at which a liquid becomes a solid
+= reversible change | a change that can be undone, such as melting
+? What is the melting point of water? | 0 °C | 100 °C | 50 °C | −10 °C
+? What is the boiling point of water? | 100 °C | 0 °C | 50 °C | 212 °C
+? Which change happens when steam hits a cold window? | condensation | evaporation | melting | freezing
+@unit Explaining Changes of State
+= energy | needed to change the state of matter; transferred as heat
+= melting (particles) | particles gain energy, vibrate more and break out of fixed positions
+= boiling (particles) | particles gain enough energy to move apart completely
+= condensing (particles) | particles lose energy and move closer together
+= freezing (particles) | particles lose energy and settle into fixed positions
+= diffusion | particles spread out from where there are many to where there are fewer
+= gas pressure | caused by gas particles hitting the walls of a container
+= expansion | most materials get bigger when heated
+= contraction | most materials get smaller when cooled
+= heating curve | a graph showing temperature against time as a substance is heated
+? What happens to particles as a solid is heated? | They vibrate faster | They stop moving | They get bigger | They disappear
+? On a heating curve, the flat part shows | a change of state | the material cooling | a chemical reaction | a mistake
+? Which process explains the smell of perfume spreading across a room? | diffusion | melting | freezing | condensation
+@unit The Water Cycle
+= water cycle | the continuous movement of water between the sea, air and land
+= evaporation | liquid water turns into water vapour, driven by the Sun's heat
+= condensation | water vapour cools and forms tiny droplets in clouds
+= precipitation | water falling from clouds as rain, snow, sleet or hail
+= collection | water gathers in rivers, lakes and the sea
+= transpiration | water vapour lost from the leaves of plants
+= water vapour | water in the form of a gas
+= runoff | water that flows over the land into rivers and seas
+= groundwater | water stored under the ground
+= reservoir | a place where water is stored for people to use
+? What drives the water cycle? | the Sun | the Moon | wind only | gravity only
+? Clouds form when water vapour | condenses | evaporates | melts | freezes into ice only
+? Which is NOT precipitation? | evaporation | rain | snow | hail
+@unit Atoms, Elements and the Periodic Table
+= atom | the smallest particle of an element
+= element | a substance made of only one type of atom
+= Periodic Table | a chart that arranges all the elements in order
+= symbol | one or two letters that stand for an element, such as Fe for iron
+= group | a vertical column in the Periodic Table
+= period | a horizontal row in the Periodic Table
+= metal | an element on the left and middle of the Periodic Table, usually shiny and a good conductor
+= non-metal | an element on the right of the Periodic Table, usually dull and a poor conductor
+= noble gas | an unreactive gas in Group 8, such as helium
+= molecule | two or more atoms joined together
+? What is the chemical symbol for oxygen? | O | Ox | Og | Om
+? Elements in the same group have | similar properties | the same size | no properties | different state of matter
+? What is the symbol for sodium? | Na | S | So | Sn
+@unit Compounds and Formulae
+= compound | a substance made of two or more different elements chemically joined
+= formula | uses symbols and numbers to show the atoms in a substance
+= H₂O | the formula of water: 2 hydrogen atoms and 1 oxygen atom
+= CO₂ | the formula of carbon dioxide: 1 carbon atom and 2 oxygen atoms
+= NaCl | the formula of sodium chloride (table salt)
+= O₂ | the formula of an oxygen molecule: two oxygen atoms joined
+= chemical reaction | a change in which new substances are made
+= reactant | a substance that takes part in a reaction
+= product | a substance that is made in a reaction
+= -ide ending | a compound name ending in -ide usually contains two elements, such as sodium chloride
+? How many atoms are in one molecule of CO₂? | 3 | 2 | 1 | 4
+? Which of these is a compound? | water | oxygen | iron | helium
+? In the formula H₂SO₄ how many oxygen atoms are there? | 4 | 2 | 1 | 6
+@unit Compounds and Mixtures
+= mixture | two or more substances that are not chemically joined
+= pure substance | contains only one element or compound
+= solution | a mixture in which a solute is dissolved in a solvent
+= solute | the substance that dissolves
+= solvent | the liquid that dissolves the solute
+= soluble | able to dissolve
+= insoluble | not able to dissolve
+= saturated solution | a solution in which no more solute can dissolve
+= dissolving | when a solute mixes completely with a solvent
+= Compounds vs mixtures | a compound's elements are chemically joined, but a mixture's substances can be separated physically
+? Salt dissolved in water is | a solution | a compound | an element | a pure substance
+? In sugar solution the solvent is | water | sugar | air | both
+? Air is | a mixture of gases | a single element | a compound | a metal
+@chapter s3 | Forces and Energy
+@unit Gravity, Weight and Mass
+= gravity | the force of attraction between objects with mass
+= mass | the amount of matter in an object, measured in kilograms (kg)
+= weight | the force of gravity on an object, measured in newtons (N)
+= newton | the unit of force, symbol N
+= weight formula | weight (N) = mass (kg) × gravitational field strength (N/kg)
+= gravitational field strength on Earth | about 10 N/kg
+= Moon's gravity | about one sixth of Earth's, so weights are smaller on the Moon
+= force meter | an instrument for measuring forces in newtons
+= contact force | a force between objects that are touching
+= non-contact force | a force that acts without touching, such as gravity
+? What is the weight of a 5 kg object on Earth (g = 10 N/kg)? | 50 N | 5 N | 15 N | 0.5 N
+? Which changes when an astronaut goes to the Moon? | weight | mass | both | neither
+? What is the unit of mass? | kilogram | newton | metre | joule
+@unit Formation of the Solar System
+= Solar System | the Sun and all the objects that orbit it
+= star | a huge ball of hot gas that gives out light and heat
+= planet | a large object that orbits a star
+= orbit | the path of one object around another
+= moon | a natural object that orbits a planet
+= asteroid | a small rocky object orbiting the Sun
+= comet | an icy object that grows a tail near the Sun
+= nebula | a giant cloud of gas and dust where stars form
+= gravity (formation) | pulled the gas and dust together to form the Sun and planets
+= galaxy | a huge group of stars, such as the Milky Way
+? Our Solar System formed from | a cloud of gas and dust | an explosion of the Moon | a meteor shower | a black hole
+? What keeps the planets in orbit around the Sun? | gravity | friction | magnetism | air resistance
+? Which planet is closest to the Sun? | Mercury | Venus | Earth | Mars
+@unit Movement in Space
+= rotation | spinning around an axis
+= revolution | one complete orbit around another object
+= day | the time for Earth to rotate once on its axis, about 24 hours
+= year | the time for Earth to orbit the Sun once, about 365 days
+= tilt | Earth's axis is tilted at 23.5°, causing the seasons
+= seasons | changes in weather during the year because of Earth's tilt
+= equator | an imaginary line round the middle of Earth
+= light year | the distance light travels in one year
+= satellite | an object that orbits a planet, natural or man-made
+= hemisphere | one half of Earth
+? What causes day and night? | Earth rotating | Earth orbiting the Sun | the Moon blocking light | clouds
+? What causes the seasons? | the tilt of Earth's axis | Earth's distance from the Sun | the Moon | clouds
+? How long does Earth take to orbit the Sun? | about 365 days | 24 hours | 28 days | 12 months and a day
+@unit Tides
+= tide | the regular rise and fall of the sea level
+= high tide | when the sea level is highest
+= low tide | when the sea level is lowest
+= tidal range | the difference in height between high tide and low tide
+= spring tide | a tide with a large range, when the Sun, Moon and Earth are in line
+= neap tide | a tide with a small range, when the Sun and Moon are at right angles
+= the Moon's gravity | pulls on Earth's oceans and causes the tides
+= tidal bulge | the sea is pulled up towards the Moon
+= tidal energy | energy that can be generated from moving tides
+= twice daily | most places have two high tides every day
+? What mainly causes tides? | the Moon's gravity | wind | the Sun's heat | currents
+? A spring tide happens when | the Sun, Moon and Earth are in line | they are at right angles | it is spring | the Moon is hidden
+? How many high tides are there in a day in most places? | two | one | four | none
+@unit Energy
+= energy | the ability to make things happen or do work; measured in joules
+= joule | the unit of energy, symbol J
+= kinetic energy | the energy of moving objects
+= gravitational potential energy | the energy stored in an object because of its height
+= chemical energy | energy stored in fuels, food and batteries
+= elastic energy | energy stored in a stretched or squashed object
+= thermal energy | energy of the particles in hot objects
+= light energy | energy carried by light
+= sound energy | energy carried by sound waves
+= electrical energy | energy carried by an electric current
+? In what unit is energy measured? | joules | newtons | watts | kilograms
+? Which store of energy does a stretched spring have? | elastic energy | kinetic energy | chemical energy | sound energy
+? A ball held high above the ground has | gravitational potential energy | kinetic energy only | no energy | sound energy
+@unit Changes in Energy
+= energy transfer | energy moving from one place or store to another
+= energy transformation | energy changing from one type to another
+= conservation of energy | energy cannot be created or destroyed, only transferred
+= conduction | transfer of heat through solids by particles vibrating
+= convection | transfer of heat in liquids and gases by moving particles
+= radiation | transfer of heat as infrared waves, needing no particles
+= Sankey diagram | shows how energy is transferred, with arrow widths showing amount
+= useful energy | energy transferred to where it is wanted
+= wasted energy | energy transferred to places where it is not wanted
+= energy chain | a diagram showing steps in energy transfers
+? A light bulb transfers electrical energy to | light and thermal energy | sound only | chemical only | kinetic only
+? Which type of heat transfer happens in solids? | conduction | convection | radiation | evaporation
+? Heat from the Sun reaches Earth by | radiation | conduction | convection | evaporation
+@unit Where Does Energy Go?
+= efficiency | the fraction of energy transferred usefully
+= dissipated | energy that spreads out into the surroundings and is wasted
+= insulator | a material that reduces heat transfer
+= conductor | a material that allows heat to pass through easily
+= fuel | a store of chemical energy that releases energy when burned
+= renewable resource | an energy source that will not run out, such as wind or solar
+= non-renewable resource | an energy source that will run out, such as coal, oil and gas
+= power | the rate of energy transfer, measured in watts
+= watt | the unit of power: one joule per second
+= solar cell | transfers light energy into electrical energy
+? Which of these is a renewable energy resource? | wind | coal | oil | natural gas
+? Wasted energy from a lamp mostly ends up as | thermal energy | chemical energy | sound | gravitational energy
+? A material that reduces heat loss is | an insulator | a conductor | a fuel | a magnet
+@chapter s4 | Grouping and Identifying Organisms
+@unit Characteristics of Living Organisms
+= movement | an organism can move part or all of its body
+= respiration | chemical reactions that release energy from food
+= sensitivity | detecting and responding to changes in the surroundings
+= growth | an increase in size and mass
+= reproduction | producing offspring
+= excretion | getting rid of waste made by the body
+= nutrition | taking in nutrients to provide energy and materials
+= organism | a living thing
+= MRS GREN | a memory aid for the seven characteristics of living things
+= non-living | something that has never been alive or does not show all seven characteristics
+? How many characteristics do all living things show? | seven | five | three | ten
+? Which is a living thing? | a mushroom | a rock | a river | a flame
+? Respiration is | releasing energy from food | breathing out only | making food | growing taller
+@unit Viruses
+= virus | a tiny particle made of genetic material inside a protein coat
+= host cell | a living cell a virus invades to reproduce
+= pathogen | a microorganism that causes disease
+= vaccine | a medicine that trains the body to fight a specific pathogen
+= influenza | a disease caused by a virus, also called flu
+= measles | a viral disease that causes a rash
+= antibiotic | a medicine that kills bacteria but not viruses
+= bacteria | single-celled living organisms, some of which cause disease
+= reproduce | viruses can only do this inside a host cell
+= spread | viruses can pass between people by coughs, sneezes or touch
+? Why are viruses not always considered living? | They can only reproduce inside host cells | They are too big | They have no genes | They are plants
+? Which medicine does NOT work against viruses? | antibiotics | vaccines | none | all
+? A pathogen is a | disease-causing organism | type of vitamin | cell part | food
+@unit What is a Species?
+= species | a group of organisms that can reproduce to produce fertile offspring
+= classification | sorting living things into groups
+= kingdom | the biggest group in classification, such as plants and animals
+= vertebrate | an animal with a backbone
+= invertebrate | an animal without a backbone
+= mammal | a warm-blooded vertebrate with hair that feeds its young with milk
+= bird | a vertebrate with feathers and a beak that lays eggs
+= reptile | a cold-blooded vertebrate with dry scaly skin
+= amphibian | a vertebrate that lives on land and in water and has moist skin
+= fish | a vertebrate with gills and scales that lives in water
+= hybrid | the offspring of two different species, often infertile
+? Which group has a backbone? | vertebrates | invertebrates | insects | molluscs
+? A mule is the offspring of a horse and a donkey; it is infertile. So horses and donkeys are | different species | the same species | the same breed | clones
+? Which is a mammal? | whale | shark | lizard | frog
+@unit Using Keys
+= key | a tool used to identify an organism by answering questions about it
+= dichotomous key | a key where each question has two possible answers
+= branching key | a key shown as a diagram with branches
+= feature | a characteristic used to tell organisms apart
+= observation | what you see when you look closely at an organism
+= identify | to find out the name of an organism
+= yes/no question | a question with two answers used in a key
+= leaf shape | a feature used to identify plants
+= number of legs | a feature used to identify invertebrates
+= invertebrate group | insects have six legs, spiders have eight
+? What is a dichotomous key? | a key with two choices at each step | a key with ten choices | a list of names | a type of map
+? How many legs does an insect have? | 6 | 8 | 4 | 10
+? Which feature is best to use in a key? | one that is easy to observe | one that changes daily | colour only | a guess
+@unit Constructing Keys
+= construct | to build your own key
+= step 1 | list the features of the organisms
+= step 2 | choose a feature that splits the group into two
+= step 3 | repeat for each group until each organism is alone
+= clear questions | questions must have answers that can be clearly decided
+= measurable | features that can be measured are better than opinions
+= avoid | do not use features such as "small" or "pretty" in a key
+= test | try your key on someone else to check that it works
+= number of groups | each question splits one group into two
+= order | the first question should split the group evenly
+? Which question is best for a key? | Does it have wings? | Is it nice? | Is it cute? | Is it usually small?
+? What is the last step in making a key? | test it on someone else | draw a picture | paint it | write a story
+@chapter s5 | Properties of Materials
+@unit Metals and Non-metals
+= metal | usually shiny, strong and a good conductor of heat and electricity
+= non-metal | usually dull, brittle and a poor conductor
+= conductor | allows heat or electricity to pass through
+= insulator | does not let heat or electricity pass easily
+= malleable | able to be hammered into shape
+= ductile | able to be drawn into wires
+= brittle | breaks or shatters easily
+= magnetic | attracted to a magnet; iron, cobalt and nickel are magnetic metals
+= sonorous | makes a ringing sound when hit
+= shiny | reflects light
+? Which of these is a metal? | copper | sulfur | carbon | oxygen
+? Copper is used for electric wires because it is | a good conductor and ductile | brittle | magnetic | a poor conductor
+? Which is a property of non-metals? | brittle when solid | malleable | sonorous | shiny
+@unit Comparing Metals and Non-metals
+= density | how much mass is packed into a given volume
+= melting point | most metals have high melting points
+= mercury | the only metal that is liquid at room temperature
+= graphite | a non-metal that conducts electricity
+= aluminium | a light, strong metal used in aircraft
+= iron | a strong magnetic metal used in construction
+= gold | a soft, shiny metal that does not corrode
+= corrosion | slow destruction of a metal by reaction with air and water
+= rusting | the corrosion of iron
+= sulfur | a yellow brittle non-metal solid
+? Which metal is liquid at room temperature? | mercury | iron | gold | aluminium
+? What is rust? | iron oxide formed from iron, oxygen and water | pure iron | carbon | paint
+? A non-metal that conducts electricity is | graphite | sulfur | oxygen | helium
+@unit Metal Mixtures
+= alloy | a mixture of a metal with another element, often another metal
+= brass | an alloy of copper and zinc
+= bronze | an alloy of copper and tin
+= steel | an alloy of iron and carbon
+= stainless steel | steel that contains chromium so it does not rust
+= pure metal | a metal with only one kind of atom; often soft
+= why alloys | alloys are often stronger or harder than pure metals
+= solder | an alloy used to join metal wires
+= 18 carat gold | an alloy made of 75% gold with other metals
+= coin | many coins are made from alloys
+? Brass is an alloy of | copper and zinc | iron and carbon | copper and tin | gold and silver
+? Why is steel used in buildings? | It is strong | It is brittle | It is a gas | It is a liquid
+? Pure metals are usually | soft | harder than alloys | non-conductors | non-metals
+@unit Separating Mixtures
+= filtration | separating an insoluble solid from a liquid using filter paper
+= evaporation | removing the solvent to leave the dissolved solid
+= distillation | separating a liquid from a solution by boiling and condensing
+= chromatography | separating different coloured substances by how far they travel on paper
+= magnet | can separate magnetic materials such as iron from a mixture
+= sieving | separating solids of different particle sizes
+= residue | the solid left behind in filter paper
+= filtrate | the liquid that passes through filter paper
+= condenser | cools vapour so it turns back into a liquid
+= decanting | pouring off a liquid from a settled solid
+? How can you get salt from salt solution? | evaporation | filtration | magnet | sieving
+? How do you separate sand from water? | filtration | distillation | chromatography | evaporation to dryness only
+? Which method separates inks into different colours? | chromatography | filtration | sieving | magnet
+@unit Acids and Alkalis
+= acid | a substance with a pH below 7 that tastes sour
+= alkali | a soluble base with a pH above 7
+= neutral | a substance with a pH of exactly 7
+= hydrochloric acid | a strong acid found in the stomach and in labs
+= sodium hydroxide | a strong alkali
+= corrosive | able to destroy materials and burn skin
+= hazard symbol | a warning sign showing a danger such as corrosive
+= neutralisation | a reaction between an acid and an alkali that forms a salt and water
+= indigestion tablet | an alkali that neutralises excess stomach acid
+= vinegar | a weak acid
+? Which is an acid? | lemon juice | soap | bleach | water
+? Acid + alkali gives | salt and water | only gas | only salt | a metal
+? A corrosive hazard symbol warns that a substance | can burn skin or damage materials | is explosive | is radioactive | is edible
+@unit Indicators and the pH Scale
+= indicator | a substance that changes colour in acids and alkalis
+= litmus | red in acid and blue in alkali
+= universal indicator | a mixture of dyes that shows the full range of pH colours
+= pH scale | a scale from 0 to 14 that measures acidity or alkalinity
+= pH 1 to 6 | acidic, with red, orange or yellow universal indicator
+= pH 7 | neutral, green with universal indicator
+= pH 8 to 14 | alkaline, with blue or purple universal indicator
+= strong acid | an acid with a very low pH, such as pH 1
+= weak alkali | an alkali with a pH just above 7
+= pH meter | an electronic device used to measure pH
+? What colour is universal indicator in a neutral solution? | green | red | blue | purple
+? Lemon juice has a pH of about 2. It is | an acid | an alkali | neutral | a metal
+? Blue litmus turns red in | an acid | an alkali | water | a salt
+@chapter s6 | Earth Physics
+@unit Sound Waves
+= sound | energy that travels as waves caused by vibrations
+= vibration | rapid backwards and forwards movement
+= sound wave | a series of compressions and rarefactions travelling through a medium
+= medium | the material through which sound travels
+= vacuum | a space with no particles, where sound cannot travel
+= frequency | the number of vibrations per second, measured in hertz (Hz)
+= pitch | how high or low a sound is; higher frequency means higher pitch
+= amplitude | the maximum movement of a vibration; bigger amplitude means louder sound
+= loudness | how strong a sound is, measured in decibels (dB)
+= speed of sound | about 340 m/s in air
+? Why can sound not travel in space? | there are no particles to vibrate | space is too hot | there is too much light | space is too small
+? A high-pitched sound has | a high frequency | a large amplitude | a low frequency | no frequency
+? Sound travels fastest in | solids | liquids | gases | a vacuum
+@unit Reflections of Sound
+= echo | a sound heard after it reflects off a surface
+= reflection | when a wave bounces off a surface
+= absorption | when a surface takes in sound energy
+= soft surface | a surface such as curtains that absorbs sound well
+= hard surface | a surface such as glass that reflects sound well
+= sonar | uses echoes of sound underwater to find objects
+= ultrasound | sound with a frequency above 20 000 Hz
+= infrasound | sound with a frequency below 20 Hz
+= range of human hearing | about 20 Hz to 20 000 Hz
+= echolocation | how bats find objects using echoes
+? What is an echo? | a reflected sound | an absorbed sound | a vacuum | a vibration
+? Which surface absorbs sound best? | soft cloth | glass | metal | hard tile
+? Ultrasound has a frequency | above 20 000 Hz | below 20 Hz | between 20 and 2000 Hz | equal to 0
+@unit Structure of the Earth
+= crust | the thin, rocky outer layer of the Earth
+= mantle | the thick layer of hot, slow-flowing rock beneath the crust
+= outer core | a layer of liquid iron and nickel
+= inner core | a solid ball of iron and nickel at the centre
+= lithosphere | the crust and the top part of the mantle
+= tectonic plate | a large slab of the lithosphere that moves slowly
+= seismic wave | a wave of energy from an earthquake that travels through Earth
+= atmosphere | the layer of gases around Earth
+= igneous rock | rock formed when molten rock cools and solidifies
+= sedimentary rock | rock formed from layers of sediment pressed together
+= metamorphic rock | rock changed by heat and pressure
+? Which layer of the Earth is liquid? | outer core | inner core | crust | lithosphere
+? The thinnest layer of the Earth is | the crust | the mantle | the outer core | the inner core
+? Rocks formed from cooled molten rock are | igneous | sedimentary | metamorphic | organic
+@unit Changes in the Earth
+= earthquake | sudden shaking of the ground when tectonic plates move
+= volcano | an opening where magma and ash escape from the Earth
+= magma | molten rock beneath the surface
+= lava | molten rock that has reached the surface
+= weathering | the breaking down of rocks by weather and plants
+= erosion | the movement of broken rock by water, wind or ice
+= deposition | when eroded material is dropped in a new place
+= rock cycle | the continuous change of rocks from one type to another
+= fault | a crack in the crust where rocks move
+= mountain | formed when tectonic plates collide and fold the crust
+? What is molten rock below the surface called? | magma | lava | ash | gas
+? Earthquakes are caused by | tectonic plates moving | the Moon | the wind | rain
+? Which process moves broken pieces of rock away? | erosion | weathering | deposition | melting
+@unit Solar and Lunar Eclipses
+= solar eclipse | the Moon passes between the Sun and Earth, blocking sunlight
+= lunar eclipse | Earth passes between the Sun and the Moon, shadowing the Moon
+= shadow | an area where light is blocked
+= umbra | the darkest part of a shadow
+= penumbra | the lighter, partly lit part of a shadow
+= total eclipse | when the Sun or Moon is completely covered
+= partial eclipse | when only part of the Sun or Moon is covered
+= phases of the Moon | the different shapes of the Moon seen from Earth in a 28-day cycle
+= new Moon | the phase when the Moon is not visible from Earth
+= full Moon | the phase when the whole face of the Moon is lit and visible
+? During a solar eclipse, the Moon is between | the Sun and the Earth | Earth and the Sun's other side | Earth and Mars | the Sun and a star
+? A lunar eclipse can only happen at | full Moon | new Moon | half Moon | quarter Moon
+? Never look directly at a solar eclipse because | it can damage your eyes | it makes noise | it is cold | it is too far
