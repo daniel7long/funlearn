@@ -1,4 +1,4 @@
-@chapter listen | IELTS Listening: Everyday Topics
+@chapter listen | Listening: Everyday Topics
 @unit Work
 = career | a long-term path in one field of work; a broader term than occupation
 = occupation | the particular job someone does at a given time
@@ -45,7 +45,7 @@
 = institute | an organisation that teaches or researches a special subject
 = to sit an exam | to take an exam
 = service | a department that offers help, such as a library service
-@chapter read | IELTS Reading: Words in Context
+@chapter read | Reading: Words in Context
 @unit Environment and Life Science Words
 = environment | all the physical parts of the natural world: air, water and land
 = pollution | harmful substances that damage the air, water or land
@@ -72,8 +72,8 @@
 = to skip a word | to go around an unknown word and keep reading
 = Academic Word List | a list of common words found in academic texts
 = to infer | to work out a meaning from clues
-? When you meet an unknown word in IELTS Reading, the best first step is to ______. | check its prefix, suffix and context | stop reading | translate every word | guess at random
-@chapter write | IELTS Writing: Task 1 and Task 2
+? When you meet an unknown word in a reading text, the best first step is to ______. | check its prefix, suffix and context | stop reading | translate every word | guess at random
+@chapter write | Writing: Task 1 and Task 2
 @unit Academic Task 1: Describing Data
 = approximately | almost exactly; about
 = roughly | not exactly; about
@@ -98,7 +98,7 @@
 = Consequently | a linking word used to describe a result
 = As a result | a phrase that introduces an effect
 = Nevertheless | a linking word meaning "in spite of that"
-@chapter speak | IELTS Speaking: Common Topics
+@chapter speak | Speaking: Common Topics
 @unit Free Time, School and Work
 = hobby | an activity you enjoy doing in your free time
 = pastime | something you do regularly to pass your free time

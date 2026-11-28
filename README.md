@@ -51,7 +51,7 @@ A unit needs about 18+ questions in its pool; the player wins after 15 correct a
 
 ## Content sources
 
-* **English** – IELTS vocabulary, topic and skills material (education, environment, health, cities, crime and law, idioms,
+* **English** – exam-preparation vocabulary, topic and skills material (education, environment, health, cities, crime and law, idioms,
   spelling; listening, reading, writing and speaking vocabulary).
 * **Mathematics** – Grade 9 textbook (Vol. 1: special parallelograms, quadratic equations, probability, similarity,
   projections and views, inverse proportion; Vol. 2: trigonometry, quadratic functions, circles).

@@ -18,7 +18,7 @@ interface Modal { q: Question; source: "crystal" | "quick"; t0: number; picked: 
 
 const EMPTY_HUD: HudState = {
   mode: "survival", hp: 20, maxHp: 20, night: false, clock: 0, inv: {}, tools: { pick: 0, sword: 0 }, hotbar: [], selected: 0,
-  flying: false, msg: "", zombies: 0, crystals: 0, nearCrystal: false, touchMode: "mine",
+  flying: false, msg: "", zombies: 0, crystals: 0, nearCrystal: false, crystalHint: null, touchMode: "mine",
 };
 
 export default function GameClient({ user, subject, chapter, unit, extraPoints, nextHref }: Props) {
@@ -29,6 +29,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
   const [correct, setCorrect] = useState(0);
   const [target, setTarget] = useState(15);
   const [menu, setMenu] = useState(false);
+  const [help, setHelp] = useState(true);
   const [craft, setCraft] = useState(() => typeof window === "undefined" || window.innerWidth > 1100);
   const [saveState, setSaveState] = useState<"saving" | "saved" | "error">("saving");
   const [report, setReport] = useState<{ blob: Blob; filename: string } | null>(null);
@@ -43,6 +44,8 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
   const modalRef = useRef<Modal | null>(null);
   const targetRef = useRef(15);
   const modeRef = useRef<Mode>("survival");
+  const helpRef = useRef(true);
+  helpRef.current = help;
   modalRef.current = modal;
 
   const win = useCallback(async () => {
@@ -108,6 +111,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
     modeRef.current = m; setMode(m);
     startedAt.current = Date.now();
     setReport(null); setAttempt(null);
+    setHelp(true);
     setPhase("playing");
   };
 
@@ -118,6 +122,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
     const g = new Game(canvasRef.current, mode, seed, setHud, () => ask("crystal"));
     gameRef.current = g;
     g.start();
+    g.paused = true; // wait for the how-to-play screen to be closed
     return () => { g.destroy(); gameRef.current = null; };
   }, [phase, mode, ask]);
 
@@ -126,15 +131,11 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
     if (phase !== "playing") return;
     const down = (e: KeyboardEvent) => {
       const m = modalRef.current;
-      if (m) {
-        const n = Number(e.key);
-        if (n >= 1 && n <= 4) answer(n - 1);
-        return;
-      }
+      if (m) return; // questions are answered by clicking only
+      if (helpRef.current) return;
       if (["Space", "ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"].includes(e.code)) e.preventDefault();
       if (e.repeat) return;
       if (e.code === "Escape") { setMenu((v) => { const nv = !v; const g = gameRef.current; if (g) { g.paused = nv; g.clearInput(); } return nv; }); return; }
-      if (e.code === "KeyQ") { ask("quick"); return; }
       if (e.code === "KeyC") { setCraft((v) => !v); return; }
       gameRef.current?.keyDown(e.code);
     };
@@ -176,7 +177,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
           <div className="keys">
             <span><kbd>A</kbd><kbd>D</kbd> move</span><span><kbd>Space</kbd>/<kbd>W</kbd> jump or fly up</span><span><kbd>S</kbd> fly down</span>
             <span><b>Left click</b> mine / attack</span><span><b>Right click</b> place block</span><span><kbd>1</kbd>–<kbd>0</kbd> hotbar</span>
-            <span><kbd>C</kbd> crafting</span><span><kbd>Q</kbd> ask me a question</span><span><kbd>F</kbd> toggle flying (creative)</span>
+            <span><kbd>C</kbd> crafting</span><span><kbd>F</kbd> toggle flying (creative)</span>
           </div>
         </div>
         <KeyFacts unit={unit} />
@@ -211,11 +212,17 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
               <div className="bar"><i style={{ width: `${pct}%` }} /></div>
             </div>
             <div style={{ display: "flex", gap: 6, pointerEvents: "auto" }}>
-              <button className="btn btn-secondary btn-sm" onClick={() => ask("quick")}>❓ Question (Q)</button>
+              <button className="btn btn-secondary btn-sm" onClick={() => ask("quick")}>❓ Ask me a question</button>
+              <button className="btn btn-ghost btn-sm" title="How to play" onClick={() => { setHelp(true); if (gameRef.current) { gameRef.current.paused = true; gameRef.current.clearInput(); } }}>❔ Help</button>
               <button className="btn btn-ghost btn-sm" onClick={() => setMenu(true)}>⏸</button>
             </div>
           </div>
           {hud.msg && <div className="toast">{hud.msg}</div>}
+          {hud.crystalHint && hud.crystalHint.dist > 3 && (
+            <div className={`pointer ${hud.crystalHint.dir > 0 ? "right" : "left"}`}>
+              {hud.crystalHint.dir > 0 ? "Crystal " : "◀ Crystal "}{hud.crystalHint.dist} blocks{hud.crystalHint.dir > 0 ? " ▶" : ""}
+            </div>
+          )}
           {mode === "survival" && craft && (
             <div className="craft">
               <h4>🔨 Crafting (C)</h4>
@@ -252,6 +259,31 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
           </div>
         </div>
 
+        {help && !modal && phase === "playing" && (
+          <div className="overlay">
+            <div className="modal howto">
+              <h2 style={{ fontSize: "1.4rem" }}>How to play</h2>
+              <p className="goal-line">🎯 <b>Your goal:</b> collect <b>{target} correct answers</b>. Walk into a glowing blue <span className="gem">?</span> crystal to get a question, then click the right answer.</p>
+              <ol className="how">
+                <li><span>↔️</span><div><b>Move</b>: press <kbd>A</kbd> / <kbd>D</kbd> or the arrow keys</div></li>
+                <li><span>⤴️</span><div><b>{mode === "creative" ? "Fly up" : "Jump"}</b>: <kbd>Space</kbd> or <kbd>W</kbd>{mode === "creative" ? <>, <b>fly down</b>: <kbd>S</kbd></> : null}</div></li>
+                <li><span>⛏️</span><div><b>Mine or attack</b>: hold the <b>left mouse button</b> on a block{mode === "survival" ? " or a zombie" : ""}</div></li>
+                <li><span>🧱</span><div><b>Place a block</b>: <b>right-click</b> where you want it (choose the block in the bar at the bottom)</div></li>
+                {mode === "survival" ? (
+                  <>
+                    <li><span>🪵</span><div><b>First</b>: mine a tree trunk, then use the <b>Crafting</b> panel on the right to make planks, a pickaxe and a sword</div></li>
+                    <li><span>🏠</span><div><b>Before night</b>: craft an <b>Instant shelter</b> (16 planks) to hide from zombies 🧟</div></li>
+                  </>
+                ) : (
+                  <li><span>🕊️</span><div>You can <b>fly</b> and nothing can hurt you. Build whatever you like between questions!</div></li>
+                )}
+              </ol>
+              <p className="muted" style={{ margin: "6px 0 14px" }}>Tip: an arrow at the top of the game shows where the nearest crystal is. All questions are answered by <b>clicking</b>.</p>
+              <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => { setHelp(false); if (gameRef.current) gameRef.current.paused = false; }}>Got it, let&apos;s play!</button>
+            </div>
+          </div>
+        )}
+
         {modal && (
           <div className="overlay">
             <div className="modal">
@@ -262,7 +294,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
                   const cls = modal.picked === null ? "" : i === modal.q.answer ? "right" : i === modal.picked ? "wrong" : "";
                   return (
                     <button key={i} className={`opt ${cls}`} disabled={modal.picked !== null} onClick={() => answer(i)}>
-                      <kbd>{i + 1}</kbd> {o}
+                      {o}
                     </button>
                   );
                 })}

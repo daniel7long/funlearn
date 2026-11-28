@@ -42,7 +42,7 @@ export interface HudState {
   mode: Mode; hp: number; maxHp: number; night: boolean; clock: number;
   inv: Record<number, number>; tools: { pick: number; sword: number };
   hotbar: number[]; selected: number; flying: boolean; msg: string; zombies: number; crystals: number;
-  nearCrystal: boolean; touchMode: "mine" | "place";
+  nearCrystal: boolean; crystalHint: { dir: number; dist: number } | null; touchMode: "mine" | "place";
 }
 
 interface Zombie { x: number; y: number; vx: number; vy: number; hp: number; cd: number; face: number }
@@ -243,7 +243,7 @@ export class Game {
     this.onHud({
       mode: this.mode, hp: Math.ceil(this.hp), maxHp: 20, night, clock: this.time, inv: { ...this.inv }, tools: { ...this.tools },
       hotbar: this.hotbar(), selected: this.selected, flying: this.flying, msg: this.msgT > 0 ? this.msg : "",
-      zombies: this.zombies.length, crystals: this.crystals.length, nearCrystal: this.nearCrystal() !== null, touchMode: this.touchMode,
+      zombies: this.zombies.length, crystals: this.crystals.length, nearCrystal: this.nearCrystal() !== null, crystalHint: this.crystalHint(), touchMode: this.touchMode,
     });
   }
   private isNight() { return this.time > 0.62 && this.time < 0.97; }
@@ -253,6 +253,11 @@ export class Game {
     if (t < 0.68) return 1 - (t - 0.55) / 0.13 * 0.85;
     if (t < 0.93) return 0.15;
     return 0.15 + (t - 0.93) / 0.07 * 0.85;
+  }
+  private crystalHint() {
+    let best: Crystal | null = null, bd = 1e9;
+    for (const c of this.crystals) { const d = Math.abs(c.x - this.px); if (d < bd) { bd = d; best = c; } }
+    return best ? { dir: Math.sign(best.x - this.px), dist: Math.round(bd) } : null;
   }
   private nearCrystal() {
     for (const c of this.crystals) if (Math.hypot(c.x - this.px, c.y - (this.py + PH / 2)) < 1.6) return c;

@@ -1,4 +1,4 @@
-@chapter edu | IELTS Vocabulary: Education
+@chapter edu | Vocabulary: Education
 @unit Types of School and Levels of Education
 = Boarding school | students live, eat and sleep there during term
 = Private school | parents pay fees
@@ -31,7 +31,7 @@
 ? Which qualification is the highest? | A doctorate | A certificate | A diploma | A degree
 ? You ______ on a course, and later you ______ from university. | enrol / graduate | graduate / enrol | enrol / expel | attend / suspend
 
-@chapter env | IELTS Vocabulary: The Environment
+@chapter env | Vocabulary: The Environment
 @unit Pollution and Climate
 = Emissions | gases released into the air
 = Contamination | when something harmful gets into water, soil or food
@@ -61,7 +61,7 @@
 ? Which pair means different things? | global warming and climate change | reduce and cut | conserve and protect | recycle and reuse
 ? Which is the natural pairing? | impose a ban | impose a pollution | impose an emission | impose a habitat
 
-@chapter health | IELTS Vocabulary: Health
+@chapter health | Vocabulary: Health
 @unit Healthcare and Treatments
 = Western medicine | treatment based on drugs and surgery
 = Alternative healthcare | treatments outside that tradition, such as acupuncture
@@ -91,7 +91,7 @@
 ? Treatment aimed at stopping illness before it begins is ______ care. | preventive | primary | alternative | private
 ? Which is the natural pairing? | place a strain on health services | place a pressure on health services | give a strain to health services | make a strain on health services
 
-@chapter city | IELTS Vocabulary: Cities
+@chapter city | Vocabulary: Cities
 @unit Areas and Types of City
 = Urban | of the city
 = Rural | of the countryside
@@ -127,7 +127,7 @@
 = Gentrification | when an area becomes wealthier and existing residents are priced out
 ? A city with people from many different countries and cultures. | cosmopolitan | metropolitan | industrial | densely populated
 
-@chapter crime | IELTS Vocabulary: Crime and Law
+@chapter crime | Vocabulary: Crime and Law
 @unit Crimes, People and Process
 = A minor offence | a small crime, usually punished by a fine
 = A serious offence | punishable by imprisonment
@@ -181,7 +181,7 @@
 = -able or -ible | If you remove the ending and a complete word remains, it is usually -able: depend + able, adore + able, rely + able. If what remains is not a word, it is usually -ible: poss + ible, terr + ible, ed + ible.
 = Keeping or dropping the e | Knowledge keeps its e in knowledgeable, and notice keeps it in noticeable, because the e keeps the soft sound. Believe drops it in believable. There is no shortcut here; these are worth learning individually.
 = Doubling the final letter | Stop becomes stopped, plan becomes planned, begin becomes beginning. A short vowel plus a single consonant usually doubles when you add an ending.
-= British and American spellings | Both are accepted in IELTS, but be consistent. British: colour, centre, organise, travelled, programme. American: color, center, organize, traveled, program. Mixing the two within one script is noticed.
+= British and American spellings | Both are accepted in exams, but be consistent. British: colour, centre, organise, travelled, programme. American: color, center, organize, traveled, program. Mixing the two within one script is noticed.
 ? Which is correct? | receive | recieve | receeve | receve
 ? Which is correct? | dependable | dependible | dependeble | dependabel
 ? Which is correct? | responsible | responsable | responsibel | responseable
