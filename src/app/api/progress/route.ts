@@ -29,7 +29,7 @@ export async function POST(req: Request) {
     unitId: String(a.unitId),
     unitTitle: String(a.unitTitle).slice(0, 120),
     chapterTitle: String(a.chapterTitle).slice(0, 120),
-    mode: a.mode === "creative" ? "creative" : "survival",
+    mode: (["escape", "treasure", "survival", "creative"] as const).includes(a.mode) ? a.mode : "escape",
     startedAt: Number(a.startedAt) || Date.now(),
     durationSec: Math.max(0, Math.round(Number(a.durationSec) || 0)),
     target: Number(a.target) || 15,

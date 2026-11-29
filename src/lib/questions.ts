@@ -28,7 +28,7 @@ function build(id: string, prompt: string, correct: string, wrong: string[], r: 
   return { id, prompt, options, answer: options.indexOf(correct) };
 }
 
-export const WIN_TARGET = 15;
+export const WIN_TARGET = 16;
 
 /** Number of correct answers a learner needs to win this unit. */
 export function targetFor(poolSize: number): number {

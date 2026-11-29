@@ -1,0 +1,49 @@
+/* ---------- Escape Room & Treasure Hunt ---------- */
+.game-shell { background: #0b0714; }
+.escape, .treasure { position: absolute; inset: 0; overflow: hidden; }
+.escape .moon { position: absolute; top: 6%; right: 8%; font-size: 3rem; opacity: .75; filter: drop-shadow(0 0 14px #cfd8ff); animation: flicker 5s infinite; }
+.escape .floor-line { position: absolute; left: 0; right: 0; top: 60%; height: 3px; background: rgba(255,255,255,.08); }
+.escape .dark { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle 170px at var(--mx, 50%) var(--my, 50%), rgba(3,0,12,0) 0, rgba(3,0,12,.45) 55%, rgba(3,0,12,.8) 100%); animation: flick 3s infinite; }
+@keyframes flicker { 0%, 100% { opacity: .75; } 50% { opacity: .55; } }
+@keyframes flick { 0%, 100% { opacity: 1; } 47% { opacity: .92; } 50% { opacity: .8; } 53% { opacity: .95; } }
+.hotspot, .spot { position: absolute; transform: translate(-50%, -50%); background: transparent; border: 0; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; color: #fff; font: inherit; z-index: 2; }
+.hotspot .emoji, .spot .emoji { font-size: clamp(2.4rem, 6vw, 3.6rem); filter: drop-shadow(0 0 10px rgba(255, 190, 90, .85)); transition: transform .15s; animation: bobY 2.4s ease-in-out infinite; }
+.hotspot:hover .emoji, .spot:hover:not([disabled]) .emoji { transform: scale(1.18); }
+.hotspot .label, .spot .label { font-size: .78rem; font-weight: 800; background: rgba(20, 12, 40, .8); padding: 2px 9px; border-radius: 999px; border: 2px solid var(--orange); white-space: nowrap; }
+.hotspot.done .emoji, .spot.done .emoji { filter: grayscale(.9) brightness(.7); animation: none; }
+.hotspot.done .label, .spot.done .label { border-color: #4a8; color: #9fd; }
+@keyframes bobY { 50% { translate: 0 -6px; } }
+.esc-top, .tr-top { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; justify-content: space-between; gap: 10px; pointer-events: none; z-index: 3; flex-wrap: wrap; }
+.esc-top .hud-box, .tr-top .hud-box { pointer-events: auto; }
+.rooms { position: absolute; top: 56px; left: 10px; display: flex; gap: 6px; flex-wrap: wrap; z-index: 3; }
+.rooms button { background: rgba(31, 42, 68, .85); color: #fff; border: 2px solid transparent; border-radius: 999px; padding: 5px 12px; font: inherit; font-weight: 800; font-size: .82rem; cursor: pointer; }
+.rooms button.on { border-color: var(--orange); background: rgba(255, 122, 0, .35); }
+.rooms button.ok { color: #9fe8b8; }
+.rooms button:disabled { opacity: .45; cursor: not-allowed; }
+.esc-toast { top: 96px !important; z-index: 6; max-width: 90%; }
+.notes { position: absolute; left: 10px; bottom: 54px; z-index: 4; max-width: 340px; }
+.notes ul { margin: 8px 0 0; padding: 10px 12px 10px 26px; background: rgba(20, 12, 40, .92); color: #fff; border-radius: 12px; font-size: .82rem; max-height: 200px; overflow: auto; }
+.exit-door { position: absolute; left: 50%; bottom: 14%; transform: translateX(-50%); background: rgba(20, 12, 40, .85); border: 3px solid #777; border-radius: 16px; color: #fff; cursor: pointer; padding: 6px 18px; display: flex; flex-direction: column; align-items: center; font: inherit; z-index: 2; }
+.exit-door span { font-size: 3.2rem; }
+.exit-door.open { border-color: #ffc83d; box-shadow: 0 0 30px #ffc83d; animation: pulse 1s infinite; }
+@keyframes pulse { 50% { transform: translateX(-50%) scale(1.06); } }
+.scare { position: absolute; inset: 0; z-index: 20; pointer-events: none; display: grid; place-items: center; background: rgba(160, 0, 0, .55); animation: scare .9s ease-out forwards; }
+.scare span { font-size: min(34vw, 220px); animation: zoom .9s ease-out; }
+@keyframes scare { 0% { opacity: 1; transform: translate(0); } 15% { transform: translate(-8px, 5px); } 30% { transform: translate(8px, -5px); } 100% { opacity: 0; } }
+@keyframes zoom { from { transform: scale(.3); } to { transform: scale(1.1); } }
+.progress-strip { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 12px; align-items: center; padding: 6px 12px; background: rgba(31, 42, 68, .92); color: #fff; font-weight: 800; font-size: .85rem; z-index: 5; }
+.progress-strip .bar { flex: 1; background: rgba(255, 255, 255, .2); height: 10px; }
+.progress-strip .bar > i { background: linear-gradient(90deg, var(--sky), #8ee0ff); }
+.treasure { background: radial-gradient(circle at 20% 30%, #7fe0ff 0, transparent 40%), linear-gradient(#38bdf8, #0a7fb8); }
+.treasure .waves { position: absolute; inset: 0; opacity: .25; background: repeating-linear-gradient(0deg, transparent 0 28px, rgba(255, 255, 255, .6) 28px 30px); animation: drift 8s linear infinite; }
+@keyframes drift { to { background-position: 0 60px; } }
+.treasure .spot .label { border-color: #ffc83d; background: rgba(5, 40, 70, .85); }
+.ship { position: absolute; transform: translate(-50%, -50%); font-size: 2.6rem; transition: left .9s ease-in-out, top .9s ease-in-out; z-index: 2; pointer-events: none; filter: drop-shadow(0 4px 4px rgba(0, 0, 0, .35)); }
+.mission { display: flex; gap: 10px; align-items: center; }
+.buy { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); z-index: 4; max-width: 94%; font-size: .95rem; text-align: center; }
+.buy:not([disabled]) { animation: pulse 1s infinite; background: #1f9d57; box-shadow: 0 4px 0 #14703d; }
+.buy[disabled] { background: rgba(31, 42, 68, .85); color: #fff; box-shadow: none; opacity: 1; }
+.coin-pop { position: absolute; left: 50%; top: 36%; transform: translateX(-50%); z-index: 8; font-weight: 900; font-size: 1.5rem; color: #fff; background: #1f9d57; padding: 8px 18px; border-radius: 999px; animation: rise 1.6s ease-out forwards; pointer-events: none; }
+.coin-pop.bad { background: var(--bad); }
+@keyframes rise { 0% { opacity: 0; translate: 0 20px; } 15% { opacity: 1; } 100% { opacity: 0; translate: 0 -60px; } }
+@media (max-width: 700px) { .notes { bottom: 100px; } .buy { font-size: .8rem; } }
