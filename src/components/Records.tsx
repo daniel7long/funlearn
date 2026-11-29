@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { SUBJECTS, countUnits } from "@/lib/curriculum";
 import { buildReport, downloadBlob } from "@/lib/report";
-import type { Attempt, PublicUser } from "@/lib/types";
+import { MODE_LABEL, type Attempt, type PublicUser } from "@/lib/types";
 
 const fmt = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
 
@@ -67,7 +67,7 @@ export default function Records({ user }: { user: PublicUser }) {
                   <tr key={a.id}>
                     <td>{new Date(a.startedAt).toLocaleDateString("en-GB")}</td>
                     <td><b>{a.unitTitle}</b><div className="muted" style={{ fontSize: "0.8rem" }}>{a.chapterTitle}</div></td>
-                    <td><span className={`pill ${a.mode === "survival" ? "orange" : ""}`}>{a.mode}</span></td>
+                    <td><span className={`pill ${a.mode === "escape" || a.mode === "survival" ? "orange" : ""}`}>{MODE_LABEL[a.mode] ?? a.mode}</span></td>
                     <td>{Math.round(a.accuracy * 100)}% <span className="muted">({a.correct}/{a.total})</span></td>
                     <td>{fmt(a.durationSec)}</td>
                     <td><button className="btn btn-secondary btn-sm" disabled={busy === a.id} onClick={() => pdf(a)}>{busy === a.id ? "…" : "PDF"}</button></td>

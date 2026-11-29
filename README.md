@@ -1,7 +1,7 @@
 # FunLearn
 
-An orange-and-sky-blue learning site where each unit is a Minecraft-style quiz game.
-Three subjects (English, Mathematics, Science), chapters → units, **Survival** and **Creative** game modes,
+An orange-and-sky-blue learning site where each unit is a Escape Room / Treasure Hunt quiz game.
+Three subjects (English, Mathematics, Science), chapters → units, **Escape Room** and **Treasure Hunt** game modes,
 per-user learning records, and an automatic **PDF summary report** after every won unit.
 
 ## Run locally
@@ -32,7 +32,7 @@ serverless function restarts. The *My records* page shows a notice when that is 
 * `content/*.txt` – lesson content, one file set per subject (see the format below).
 * `src/lib/generators.ts` – procedural maths questions (fresh numbers every game).
 * `src/lib/questions.ts` – builds each unit's question pool from key facts, hand-written questions and generators.
-* `src/game/engine.ts` – the canvas game: terrain, mining, crafting, shelter, zombies, day/night, creative flight.
+* `src/components/EscapeRoom.tsx`, `TreasureHunt.tsx` – the two game scenes (riddles find clues and keys; puzzles earn coins for a mission).
 * `src/lib/report.ts` – builds the PDF report in the browser (jsPDF + DejaVu Sans for maths symbols).
 * `src/app/api/*` – register/login/logout (scrypt-hashed passwords, signed httpOnly cookie) and learning records.
 
@@ -46,7 +46,7 @@ serverless function restarts. The *My records* page shows a notice when that is 
 @gen quad_roots                       (a generator from src/lib/generators.ts, 3 questions each)
 ```
 
-A unit needs about 18+ questions in its pool; the player wins after 15 correct answers
+A unit needs about 18+ questions in its pool; the player wins after 16 correct answers
 (`WIN_TARGET` in `src/lib/questions.ts`).
 
 ## Content sources

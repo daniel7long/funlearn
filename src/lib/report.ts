@@ -1,4 +1,4 @@
-import type { Attempt, PublicUser } from "./types";
+import { MODE_LABEL, type Attempt, type PublicUser } from "./types";
 import { findUnit } from "./curriculum";
 
 const ORANGE: [number, number, number] = [255, 122, 0];
@@ -50,7 +50,7 @@ export async function buildReport(attempt: Attempt, user: PublicUser): Promise<{
   setFont("bold", 15); doc.text(doc.splitTextToSize(attempt.unitTitle, CW), M, y);
   y += doc.splitTextToSize(attempt.unitTitle, CW).length * 7;
   setFont("normal", 10, [90, 100, 125]);
-  doc.text(`${subjectName}  ·  ${attempt.chapterTitle}  ·  ${attempt.mode === "survival" ? "Survival" : "Creative"} mode`, M, y);
+  doc.text(`${subjectName}  ·  ${attempt.chapterTitle}  ·  ${MODE_LABEL[attempt.mode] ?? attempt.mode}`, M, y);
   y += 9;
 
   // Performance cards

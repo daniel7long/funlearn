@@ -27,7 +27,9 @@ export interface QuestionRecord {
   timeMs: number;
 }
 
-export type GameMode = "survival" | "creative";
+/** "survival" and "creative" are retired modes that may still appear in older saved records. */
+export type GameMode = "escape" | "treasure" | "survival" | "creative";
+export const MODE_LABEL: Record<GameMode, string> = { escape: "Escape Room", treasure: "Treasure Hunt", survival: "Survival", creative: "Creative" };
 
 export interface Attempt {
   id: string;
