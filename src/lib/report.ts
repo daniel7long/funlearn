@@ -115,10 +115,11 @@ export async function buildReport(attempt: Attempt, user: PublicUser): Promise<{
   setFont("bold", 12); doc.setTextColor(...ORANGE); doc.text("Question by question", M, y);
   doc.setFillColor(...SKY); doc.rect(M, y + 1.8, 28, 0.9, "F"); y += 8;
   attempt.records.forEach((r, i) => {
-    const pl = doc.splitTextToSize(`${i + 1}. ${r.prompt}`, CW - 24);
+    setFont("bold", 8.5, INK); // measure with the same font used to draw
+    const pl = doc.splitTextToSize(`${i + 1}. ${r.prompt}`, CW - 34);
     const mine = r.options[r.chosen] ?? "—", right = r.options[r.answer] ?? "";
     setFont("normal", 8.5);
-    const al = doc.splitTextToSize(r.correct ? `Answer: ${right}` : `Your answer: ${mine}   ·   Correct: ${right}`, CW - 24);
+    const al = doc.splitTextToSize(r.correct ? `Answer: ${right}` : `Your answer: ${mine}   ·   Correct: ${right}`, CW - 37);
     const h = (pl.length + al.length) * 4 + 4;
     ensure(h);
     setFont("bold", 8.5, INK); doc.text(pl, M, y);
