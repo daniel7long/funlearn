@@ -13,6 +13,7 @@ export default async function SiteHeader() {
           {user ? (
             <>
               <Link href="/records">My records</Link>
+              <Link href="/account">Account</Link>
               <span className="who">Hi, {user.name}</span>
               <LogoutButton />
             </>

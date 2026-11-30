@@ -48,6 +48,34 @@ export async function checkLogin(username: string, password: string): Promise<Pu
   return ok ? { id: row.id, username: row.username, name: row.name } : null;
 }
 
+/** Change display name and/or login username. Renaming the username requires the current password. Progress is keyed by user id, so records are kept. */
+export async function updateProfile(
+  current: PublicUser,
+  input: { name: string; username: string; password: string },
+): Promise<PublicUser | string> {
+  const store = getStore();
+  const oldKey = `user:${norm(current.username)}`;
+  const row = await store.get<UserRow>(oldKey);
+  if (!row) return "Account not found. Please log in again.";
+  const name = input.name.trim().slice(0, 40) || row.username;
+  const username = input.username.trim();
+  const renaming = username !== row.username;
+  if (renaming) {
+    if (!validUsername(username)) return "Username must be 3–24 letters, numbers, dots, dashes or underscores.";
+    const h = await hashPassword(input.password, row.salt);
+    if (h.length !== row.hash.length || !crypto.timingSafeEqual(Buffer.from(h), Buffer.from(row.hash)))
+      return "Enter your current password to change your username.";
+    const newKey = `user:${norm(username)}`;
+    if (newKey !== oldKey && (await store.get(newKey))) return "That username is already taken.";
+    const next: UserRow = { ...row, username, name };
+    await store.set(newKey, next);
+    if (newKey !== oldKey) await store.set(oldKey, null); // free the old name
+    return { id: next.id, username: next.username, name: next.name };
+  }
+  await store.set(oldKey, { ...row, name });
+  return { id: row.id, username: row.username, name };
+}
+
 export async function startSession(user: PublicUser) {
   const payload = b64(JSON.stringify({ u: user.username, exp: Date.now() + MAX_AGE * 1000 }));
   (await cookies()).set(COOKIE, `${payload}.${sign(payload)}`, {
