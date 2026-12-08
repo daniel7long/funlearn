@@ -8,21 +8,52 @@ export const MISSIONS = [
   { item: "🌉", title: "Repair the bridge", item_name: "Bridge repair", story: "The village bridge is broken! Collect enough coins to pay the builders so everyone can cross again." },
   { item: "🚢", title: "Ticket to Treasure Island", item_name: "Ship ticket", story: "The treasure ship leaves at sunset. Earn enough coins to buy your ticket to Treasure Island." },
   { item: "🎂", title: "Surprise cake", item_name: "Cake ingredients", story: "Help the baker! Earn enough coins to buy the ingredients for a giant surprise cake for the whole village." },
+  { item: "🐶", title: "Rescue the puppy", item_name: "Doghouse and food", story: "A lost puppy has no home! Earn enough coins to buy a cosy doghouse, a bowl and a big bag of food." },
+  { item: "📚", title: "Island library", item_name: "Library books", story: "The island school has no books! Earn enough coins to fill the new library with stories and science books." },
+  { item: "🚀", title: "Rocket to the Moon", item_name: "Rocket fuel", story: "Your rocket is ready, but the tank is empty! Earn enough coins to buy the rocket fuel and blast off." },
+  { item: "🎪", title: "Village festival", item_name: "Festival kit", story: "The festival starts tonight! Earn enough coins to buy lanterns, music and games for the whole village." },
+  { item: "🌱", title: "The magic garden", item_name: "Magic seeds", story: "The garden has dried up! Earn enough coins to buy magic seeds and a watering can to make it bloom again." },
 ];
 
-const SPOTS = [
-  { e: "🏝️", n: "Palm Island", x: 14, y: 26 }, { e: "🌋", n: "Fire Mountain", x: 40, y: 16 }, { e: "🏰", n: "Old Fort", x: 70, y: 24 },
-  { e: "🐚", n: "Shell Beach", x: 86, y: 52 }, { e: "⛰️", n: "Stone Peak", x: 58, y: 48 }, { e: "🏠", n: "Fisher Hut", x: 28, y: 52 },
-  { e: "🌴", n: "Jungle Camp", x: 10, y: 74 }, { e: "⚓", n: "Pirate Cove", x: 46, y: 76 },
+/** Map positions. Each round puts 8 different islands on these spots. */
+const SLOTS = [
+  { x: 14, y: 26 }, { x: 40, y: 16 }, { x: 70, y: 24 }, { x: 86, y: 52 },
+  { x: 58, y: 48 }, { x: 28, y: 52 }, { x: 10, y: 74 }, { x: 46, y: 76 },
 ];
+const SITES = [
+  { e: "🏝️", n: "Palm Island" }, { e: "🌋", n: "Fire Mountain" }, { e: "🏰", n: "Old Fort" }, { e: "🐚", n: "Shell Beach" },
+  { e: "⛰️", n: "Stone Peak" }, { e: "🏠", n: "Fisher Hut" }, { e: "🌴", n: "Jungle Camp" }, { e: "⚓", n: "Pirate Cove" },
+  { e: "🗼", n: "Signal Tower" }, { e: "🐙", n: "Octopus Reef" }, { e: "🏺", n: "Old Ruins" }, { e: "🗿", n: "Moai Rock" },
+  { e: "🦜", n: "Parrot Perch" }, { e: "🐢", n: "Turtle Bay" }, { e: "🦀", n: "Crab Cove" }, { e: "⛺", n: "Camp Ridge" },
+  { e: "🌵", n: "Cactus Dunes" }, { e: "🌈", n: "Rainbow Falls" }, { e: "🍄", n: "Mushroom Grove" }, { e: "🔔", n: "Bell Hill" },
+  { e: "🦈", n: "Shark Reef" }, { e: "🏯", n: "Pagoda Fort" }, { e: "🐳", n: "Whale Rock" }, { e: "🌺", n: "Flower Meadow" },
+];
+const shuffled = <T,>(a: T[]) => {
+  const b = [...a];
+  for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
+  return b;
+};
+const LAST_KEY = "fl_last_mission";
+const pickMission = () => {
+  let last = -1;
+  try { last = Number(localStorage.getItem(LAST_KEY) ?? -1); } catch {}
+  const options = MISSIONS.map((_, i) => i).filter((i) => i !== last);
+  const i = options[Math.floor(Math.random() * options.length)];
+  try { localStorage.setItem(LAST_KEY, String(i)); } catch {}
+  return MISSIONS[i];
+};
+
 const COIN = 10;
 const FINE = 5;
 
 export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
-  const [mission] = useState(() => MISSIONS[Math.floor(Math.random() * MISSIONS.length)]);
+  const [mission] = useState(pickMission);
   const price = target * COIN;
   const [coins, setCoins] = useState(0);
+  const [order] = useState(() => shuffled(SITES)); // 24 islands, each shown once before any repeats
+  const [round, setRound] = useState(0);
   const [searched, setSearched] = useState<number[]>([]);
+  const spots = SLOTS.map((p, i) => ({ ...p, ...order[(round * SLOTS.length + i) % order.length] }));
   const [ship, setShip] = useState({ x: 50, y: 92 });
   const [busy, setBusy] = useState(false);
   const [pop, setPop] = useState<{ id: number; t: string; bad: boolean } | null>(null);
@@ -34,14 +65,15 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   const go = (i: number) => {
     if (busy || brief) return;
     setBusy(true);
-    setShip({ x: SPOTS[i].x, y: SPOTS[i].y + 10 });
+    setShip({ x: spots[i].x, y: spots[i].y + 10 });
     timer.current = setTimeout(() => {
       const opened = ask((ok) => {
         setBusy(false);
         idRef.current++;
         if (ok) {
           setCoins((c) => c + COIN);
-          setSearched((s) => (s.length + 1 >= SPOTS.length ? [] : [...s, i]));
+          if (searched.length + 1 >= SLOTS.length) { setRound((r) => r + 1); setSearched([]); } // fresh islands appear
+          else setSearched((s) => [...s, i]);
           setPop({ id: idRef.current, t: `+${COIN} 💰 Treasure found!`, bad: false });
         } else {
           setCoins((c) => Math.max(0, c - FINE));
@@ -57,8 +89,8 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   return (
     <div className="treasure">
       <div className="waves" />
-      {SPOTS.map((s, i) => (
-        <button key={i} className={`spot ${searched.includes(i) ? "done" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => go(i)} disabled={busy}>
+      {spots.map((s, i) => (
+        <button key={`${round}-${i}`} className={`spot ${searched.includes(i) ? "done" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => go(i)} disabled={busy}>
           <span className="emoji">{s.e}</span>
           <span className="label">{searched.includes(i) ? "✓ looted" : `❓ ${s.n}`}</span>
         </button>
