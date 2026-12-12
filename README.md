@@ -59,3 +59,15 @@ A unit needs about 18+ questions in its pool; the player wins after 16 correct a
   properties of materials, Earth physics).
 
 The source PDFs are not part of this repository.
+
+## English question types
+
+English units mix several question types, all answered by clicking:
+standard meaning questions, true/false, word scramble, spelling check, word puzzle (fill the gaps), word order and short readings.
+The puzzles are generated automatically from each unit's key facts. Short readings live in `content/readings_english.txt`:
+
+```
+@read edu-u1 | Title
+> passage text
+? question | right answer | wrong | wrong | wrong
+```

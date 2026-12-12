@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import EscapeRoom from "./EscapeRoom";
 import TreasureHunt from "./TreasureHunt";
-import { buildPool, shuffle, mulberry32, targetFor } from "@/lib/questions";
+import { buildPool, targetFor } from "@/lib/questions";
 import { buildReport, downloadBlob } from "@/lib/report";
 import type { Attempt, GameMode, Point, PublicUser, Question, QuestionRecord, Unit } from "@/lib/types";
 
@@ -76,7 +76,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
     if (!m || m.picked !== null) return;
     const timeMs = Math.round(performance.now() - m.t0);
     const ok = idx === m.q.answer;
-    records.current.push({ prompt: m.q.prompt, options: m.q.options, answer: m.q.answer, chosen: idx, correct: ok, timeMs });
+    records.current.push({ prompt: m.q.passageTitle ? `[Reading: ${m.q.passageTitle}] ${m.q.prompt}` : m.q.prompt, options: m.q.options, answer: m.q.answer, chosen: idx, correct: ok, timeMs });
     setModal({ ...m, picked: idx });
     if (ok) { correctRef.current += 1; setCorrect(correctRef.current); }
     else queue.current.splice(Math.min(queue.current.length, 3 + Math.floor(Math.random() * 3)), 0, m.q);
@@ -89,7 +89,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
   const begin = (m: GameMode) => {
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
     const pool = buildPool(subject, unit, extraPoints, seed);
-    queue.current = shuffle(pool, mulberry32(seed + 1));
+    queue.current = pool; // already shuffled, with readings spread through the early questions
     const t = targetFor(pool.length);
     targetRef.current = t; setTarget(t);
     records.current = []; correctRef.current = 0; setCorrect(0);
@@ -140,8 +140,15 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
             <div className="modal">
               <h2>
                 <span className="pill orange">{mode === "escape" ? "👻 Riddle" : "💰 Treasure puzzle"}</span>{" "}
-                <span className="pill">Question {records.current.length + (modal.picked === null ? 1 : 0)}</span>
+                <span className="pill">Question {records.current.length + (modal.picked === null ? 1 : 0)}</span>{" "}
+                {modal.q.kind && <span className="pill good">{modal.q.kind}</span>}
               </h2>
+              {modal.q.passage && (
+                <div className="passage">
+                  <b>{modal.q.passageTitle}</b>
+                  <p>{modal.q.passage}</p>
+                </div>
+              )}
               <div className="q-prompt">{modal.q.prompt}</div>
               <div className="opts">
                 {modal.q.options.map((o, i) => {

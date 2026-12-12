@@ -52,6 +52,108 @@ function templates(subject: string) {
   };
 }
 
+
+// ---------- English word puzzles (all answered by clicking an option) ----------
+
+/** "A degree" -> "degree", "To enrol" -> "enrol". Returns null if the term is not a plain 1–4 word phrase. */
+function cleanTerm(t: string): string | null {
+  const c = t.replace(/\(.*?\)/g, "").replace(/,.*$/, "").trim().replace(/^(a|an|the|to)\s+/i, "");
+  return /^[A-Za-z]+(?: [A-Za-z]+){0,3}$/.test(c) && c.length >= 4 && c.length <= 24 ? c : null;
+}
+const oneWord = (c: string) => !c.includes(" ");
+const cap = (c: string) => c.charAt(0).toUpperCase() + c.slice(1);
+
+function misspellings(w: string, r: RNG): string[] {
+  const out = new Set<string>();
+  const vowels = "aeiou";
+  for (let i = 1; i < w.length - 1; i++) {
+    out.add(w.slice(0, i) + w[i + 1] + w[i] + w.slice(i + 2)); // swap neighbours
+    out.add(w.slice(0, i) + w.slice(i + 1)); // drop a letter
+    out.add(w.slice(0, i) + w[i] + w.slice(i)); // double a letter
+    if (vowels.includes(w[i])) for (const v of vowels) if (v !== w[i]) out.add(w.slice(0, i) + v + w.slice(i + 1));
+  }
+  out.delete(w);
+  return shuffle(Array.from(out), r);
+}
+
+function scramble(w: string, r: RNG): string {
+  const letters = w.toUpperCase().split("");
+  for (let tries = 0; tries < 10; tries++) {
+    const s = shuffle(letters, r).join("");
+    if (s !== letters.join("")) return s;
+  }
+  return letters.reverse().join("");
+}
+
+function wordPuzzles(unit: Unit, extra: Point[], r: RNG): Question[] {
+  const out: Question[] = [];
+  const own = unit.points.map((p) => ({ p, c: cleanTerm(p.t) })).filter((x): x is { p: Point; c: string } => !!x.c);
+  const pool = own.map((x) => x.c);
+  const extraTerms = extra.map((e) => cleanTerm(e.t)).filter((c): c is string => !!c);
+  const distract = (c: string, sameWords: boolean) => {
+    const n = c.split(" ").length;
+    const near = shuffle(pool.filter((x) => x !== c && (!sameWords || x.split(" ").length === n)), r);
+    const more = shuffle(extraTerms.filter((x) => x !== c && (!sameWords || x.split(" ").length === n)), r);
+    return near.concat(more).map(cap);
+  };
+  unit.points.forEach((p, i) => {
+    const c = cleanTerm(p.t);
+    const tag = `${unit.id}:w${i}`;
+    // True or false
+    const wrongDef = shuffle(unit.points.filter((x) => x !== p).map((x) => x.d).filter((d) => d !== p.d), r)[0];
+    if (wrongDef && r() < 0.65) {
+      const truth = r() < 0.5;
+      const options = ["True", "False"];
+      out.push({ id: `${tag}tf`, kind: "✅ True or false", prompt: `True or false?  “${p.t}” → ${truth ? p.d : wrongDef}`, options, answer: truth ? 0 : 1 });
+    }
+    if (!c) return;
+    const hint = `Hint: ${p.d}`;
+    const keep = () => r() < 0.65;
+    if (oneWord(c) && c.length >= 5 && c.length <= 12 && keep()) {
+      const q = build(`${tag}sc`, `Unscramble the letters to make a word:
+${scramble(c, r).split("").join(" ")}
+${hint}`, cap(c), distract(c, true), r);
+      if (q) out.push({ ...q, kind: "🔀 Word scramble" });
+    }
+    if (oneWord(c) && c.length >= 6 && c.length <= 13 && keep()) {
+      const wrong = misspellings(c.toLowerCase(), r).slice(0, 3);
+      const q = build(`${tag}sp`, `Which spelling is correct?
+${hint}`, c.toLowerCase(), wrong, r);
+      if (q) out.push({ ...q, kind: "🔠 Spelling check" });
+    }
+    if (keep()) {
+      const pattern = c.split(" ").map((w) => w[0].toUpperCase() + " " + "_ ".repeat(w.length - 1).trim()).join("    ");
+      const q = build(`${tag}pt`, `Which word or phrase fits the gaps?
+${pattern.trim()}
+${hint}`, cap(c), distract(c, true).concat(distract(c, false)), r);
+      if (q) out.push({ ...q, kind: "🔤 Word puzzle" });
+    }
+    const words = c.toLowerCase().split(" ");
+    if (words.length >= 3) {
+      const perms = new Set<string>();
+      for (let k = 0; k < 40 && perms.size < 3; k++) {
+        const w = shuffle(words, r).join(" ");
+        if (w !== words.join(" ")) perms.add(w);
+      }
+      const q = build(`${tag}wo`, `Put the words in the right order.
+${hint}`, words.join(" "), Array.from(perms), r);
+      if (q) out.push({ ...q, kind: "📝 Word order" });
+    }
+  });
+  return out;
+}
+
+function readingQuestions(unit: Unit, r: RNG): Question[] {
+  const out: Question[] = [];
+  (unit.readings ?? []).forEach((rd, ri) =>
+    rd.qs.forEach((m, qi) => {
+      const q = build(`${unit.id}:r${ri}_${qi}`, m.q, m.a, m.w, r);
+      if (q) out.push({ ...q, kind: "📖 Reading", passage: rd.text, passageTitle: rd.title });
+    }),
+  );
+  return out;
+}
+
 /** Build the full question pool for a unit (shuffled). `extra` supplies distractors if the unit is small. */
 export function buildPool(subject: string, unit: Unit, extra: Point[], seed: number): Question[] {
   const r = mulberry32(seed);
@@ -82,5 +184,10 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
       if (q && !out.some((o) => o.prompt === q.prompt)) out.push(q);
     }
   });
-  return shuffle(out, r);
+  const readings = readingQuestions(unit, r);
+  if (subject === "english") out.push(...wordPuzzles(unit, extra, r));
+  const mixed = shuffle(out, r);
+  // Spread the reading questions through the early part of the game so learners always meet them.
+  readings.forEach((q, j) => mixed.splice(Math.min(mixed.length, 2 + j * 4 + Math.floor(r() * 3)), 0, q));
+  return mixed;
 }

@@ -1,5 +1,6 @@
 export interface Point { t: string; d: string }
 export interface StaticMcq { q: string; a: string; w: string[] }
+export interface Reading { title: string; text: string; qs: StaticMcq[] }
 export interface Unit {
   id: string;
   title: string;
@@ -7,6 +8,7 @@ export interface Unit {
   points: Point[];
   mcq: StaticMcq[];
   gens: string[];
+  readings?: Reading[];
 }
 export interface Chapter { id: string; title: string; zh: string; units: Unit[] }
 export interface Subject { id: string; name: string; tagline: string; icon: string; chapters: Chapter[] }
@@ -16,6 +18,9 @@ export interface Question {
   prompt: string;
   options: string[];
   answer: number; // index into options
+  kind?: string; // badge shown above the question, e.g. "📖 Reading"
+  passage?: string; // short text shown above the question
+  passageTitle?: string;
 }
 
 export interface QuestionRecord {

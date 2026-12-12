@@ -27,19 +27,135 @@ const AREAS: Area[] = [
     { e: "🛏️", n: "Old bed", x: 82, y: 50 }, { e: "🖼️", n: "Portrait", x: 52, y: 32 } ] },
 ];
 
-const CLUES = [
-  "A torn page: “The ghost fears the light of knowledge.”", "Scratched on the wall: “Trust the numbers, not the shadows.”", "A faded note: “Four keys open the way out.”",
-  "A tiny voice whispers: “Keep going, you are close.”", "A diary entry: “I hid the first key where books sleep.”", "A cold breath carries a word: “Cellar…”",
-  "A footprint points toward the stairs.", "Dripping water spells: “D-O-W-N”.", "A music box plays a few notes: “mi-fa-sol”.",
-  "A child's drawing shows a door with four locks.", "A hidden note: “The mirror never lies.”", "A moth lands on a map of the house.",
-  "A ghostly hand writes: “Almost there!”", "A cracked locket opens: “Courage lights the way.”", "A letter: “The golden key waits in the Hall.”",
-  "The last clue glows: “Open the door and RUN!”", "Behind the frame: “You are braver than you think.”", "A whisper: “Free at last…”",
-];
+/** 4 different clues for every object. Each game picks one at random, so notebooks differ from game to game. */
+const CLUES: Record<string, string[]> = {
+  "Dusty bookshelf": [
+    "A book falls open: “The ghost fears the light of knowledge.”",
+    "Between two books you find a note: “The first key sleeps where stories live.”",
+    "A bookmark marks a page that reads: “Read carefully, escape quickly.”",
+    "A tiny spider spells a word in its web: “K-N-O-W”."
+  ],
+  "Creepy painting": [
+    "The painted eyes follow you, and a note behind the frame says: “You are braver than you think.”",
+    "A hidden label on the frame reads: “Four keys, four rooms, one door.”",
+    "In the painting's shadow someone scratched: “Look down, not up.”",
+    "The portrait's mouth seems to whisper: “Keep going, you are close.”"
+  ],
+  "Grandfather clock": [
+    "The clock stopped at midnight. A card inside says: “Time is short, think fast.”",
+    "A secret drawer in the clock holds a note: “The cellar is next.”",
+    "The pendulum is engraved: “Every tick is a clue.”",
+    "Chimes ring three times and a voice sighs: “Three more rooms remain…”"
+  ],
+  "Old scroll": [
+    "The scroll unrolls: “Trust the numbers, not the shadows.”",
+    "Faded ink: “Whoever answers true shall walk through.”",
+    "A map corner shows stairs leading down.",
+    "A riddle in the margin: “What gets sharper the more you use it? Your mind.”"
+  ],
+  "Candlestick": [
+    "Hot wax spells out: “Never let the last candle die.”",
+    "A tiny note is stuck in the wax: “The ghost hates bright light.”",
+    "The flame bends toward the cellar door.",
+    "Burnt letters on the candlestick: “H-E-L-P-F-U-L”."
+  ],
+  "Old barrel": [
+    "Inside the barrel: a damp note, “The silver key hides in the dark.”",
+    "Scratched on the lid: “Count the barrels, then count again.”",
+    "You hear a hollow knock, three times, from the floor below.",
+    "Dripping water spells: “D-O-W-N”."
+  ],
+  "Giant cobweb": [
+    "A spider has woven: “Patience wins.”",
+    "Caught in the web is a scrap: “The attic is above the stairs.”",
+    "The web glows faintly and points to the east wall.",
+    "A tiny voice squeaks: “Even small clues matter.”"
+  ],
+  "Wine rack": [
+    "A dusty label reads: “Vintage: the year the ghost arrived.”",
+    "Behind a bottle: “The bravest learner finds the key.”",
+    "One bottle is empty and contains a rolled-up note: “Almost there!”",
+    "A bottle clinks and whispers: “Do not be afraid of the dark.”"
+  ],
+  "Coffin": [
+    "Inside the lid, someone carved: “Sleep is for the ghosts, not for you.”",
+    "A cold breath carries a word: “Upstairs…”",
+    "A note on the satin: “The silver key is not the last.”",
+    "A bony hand points to a trapdoor in the ceiling."
+  ],
+  "Rat hole": [
+    "A rat drops a scrap of paper: “Follow the cheese, find the key.”",
+    "The tiny hole leads to a note: “The ghost cannot cross a bright circle.”",
+    "Squeak squeak! The rat runs toward the stairs.",
+    "A tiny voice squeaks: “Hurry, hurry, hurry!”"
+  ],
+  "Broken teddy": [
+    "The teddy's stitched mouth hides a note: “I am not scary, the ghost is.”",
+    "Inside the teddy: “The bone key waits near the music.”",
+    "Its button eyes glow and it whispers: “Be brave.”",
+    "A tag on the ear: “Please take me with you.”"
+  ],
+  "Creepy mask": [
+    "Behind the mask: “Faces change, facts do not.”",
+    "The mask's eyes light up: “The golden key waits in the Hall.”",
+    "A note inside the mask: “Do not be fooled by tricks.”",
+    "The mask giggles: “Every answer brings you closer.”"
+  ],
+  "Locked trunk": [
+    "Inside the trunk: “Three keys found, one to go.”",
+    "A diary page: “I hid the last key under the stairs.”",
+    "A pressed flower falls out with a note: “Hope is stronger than fear.”",
+    "The lid creaks: “The exit is in the Hall.”"
+  ],
+  "Sleeping bat": [
+    "The bat opens one eye: “Do not wake the ghost…”",
+    "It drops a note: “Listen carefully.”",
+    "A tiny scroll hangs from its foot: “Four locks, four keys.”",
+    "The bat squeaks twice and points downstairs."
+  ],
+  "Music box": [
+    "The music box plays a few notes: “mi-fa-sol”.",
+    "A paper in the box: “Dance, do not stop.”",
+    "The tune repeats and the lid whispers: “Almost free.”",
+    "A hidden compartment reveals: “The last riddle is the hardest.”"
+  ],
+  "Skeleton": [
+    "Its bony hand holds a card: “You made it this far.”",
+    "A note in its ribs: “Open the door and RUN!”",
+    "The skull rattles: “Four keys open the way out.”",
+    "A finger points to the big door at the end of the hall."
+  ],
+  "Stone statue": [
+    "The statue's base reads: “Truth lives in the answer.”",
+    "Carved on its arm: “Courage lights the way.”",
+    "A crack in the stone reveals a tiny note: “The exit is near.”",
+    "Its stone lips move: “Free at last…”"
+  ],
+  "Crystal ball": [
+    "The ball shows a door with four locks.",
+    "A misty message: “You will escape. Keep thinking.”",
+    "It shows a future where you walk out smiling.",
+    "Faint letters swirl: “One more push!”"
+  ],
+  "Old bed": [
+    "Under the pillow: “Sweet dreams only for the clever.”",
+    "A torn letter: “The golden key opens the last lock.”",
+    "Under the mattress: “Do not look back.”",
+    "A ghostly hand writes in the dust: “Almost there!”"
+  ],
+  "Portrait": [
+    "The portrait winks. A note falls: “The mirror never lies.”",
+    "Behind the frame: “You are stronger than the ghost.”",
+    "A hidden panel reads: “The exit door awaits the bold.”",
+    "The painted lady smiles: “Well done, brave learner.”"
+  ]
+};
 
 const LIVES = 5;
 
 export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps) {
   const counts = useMemo(() => AREAS.map((_, i) => Math.floor(target / 4) + (i < target % 4 ? 1 : 0)), [target]);
+  const picks = useMemo(() => Object.fromEntries(Object.entries(CLUES).map(([k, v]) => [k, v[Math.floor(Math.random() * v.length)]])), []);
   const [solved, setSolved] = useState<Record<string, string>>({});
   const [lives, setLives] = useState(LIVES);
   const [areaIdx, setAreaIdx] = useState(0);
@@ -70,13 +186,14 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
     if (solved[id]) return say(`🔎 You already searched this. ${solved[id]}`);
     ask((ok) => {
       if (ok) {
-        const clue = CLUES[total % CLUES.length];
-        setSolved((s) => ({ ...s, [id]: clue }));
+        const obj = AREAS[a].objects[i];
+        const clue = picks[obj.n] ?? "A faint whisper: “Keep going, you are close.”";
+        setSolved((s) => ({ ...s, [id]: `${obj.e} ${obj.n}: ${clue}` }));
         const doneNow = Object.keys(solved).filter((k) => k.startsWith(`${a}-`)).length + 1 >= counts[a];
         if (doneNow) {
           say(`🗝️ You found the ${AREAS[a].key}! ${a < 3 ? "A new room is open…" : "The exit door is unlocked!"}`, 4500);
           if (a < 3) setTimeout(() => setAreaIdx(a + 1), 1800);
-        } else say(`🔎 Clue: ${clue}`);
+        } else say(`🔎 ${obj.n}: ${clue}`, 4500);
       } else {
         setLives((l) => l - 1);
         setScare((n) => n + 1);
