@@ -47,6 +47,32 @@ for (const subj of SUBJECTS) {
   out.push({ id: subj.id, name: subj.name, tagline: subj.tagline, icon: subj.icon, chapters });
 }
 
+// Short readings: content/readings_<subject>.txt  (@read unit-id | Title, > passage, ? question | right | wrong x3)
+for (const subj of out) {
+  const f = path.join(dir, `readings_${subj.id}.txt`);
+  if (!fs.existsSync(f)) continue;
+  const units = new Map(subj.chapters.flatMap((c) => c.units).map((u) => [u.id, u]));
+  let cur = null;
+  for (const raw of fs.readFileSync(f, "utf8").split(String.fromCharCode(10))) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
+    if (line.startsWith("@read ")) {
+      const [id, title] = split(line.slice(6));
+      const u = units.get(id);
+      if (!u) { console.warn("  ! reading for unknown unit:", id); cur = null; continue; }
+      cur = { title, text: "", qs: [] };
+      (u.readings ??= []).push(cur);
+    } else if (!cur) {
+      console.warn("  ! reading line outside a @read block:", line.slice(0, 50));
+    } else if (line.startsWith("> ")) {
+      cur.text += (cur.text ? " " : "") + line.slice(2);
+    } else if (line.startsWith("? ")) {
+      const [q, a, ...w] = split(line.slice(2));
+      cur.qs.push({ q, a, w: w.filter(Boolean) });
+    } else console.warn("  ! unrecognised reading line:", line.slice(0, 50));
+  }
+}
+
 // Report
 let problems = 0;
 for (const s of out) {
@@ -55,6 +81,7 @@ for (const s of out) {
     n++;
     const pool = u.points.length * 2 + u.mcq.length + u.gens.length * 3;
     if (pool < 18) { problems++; console.warn(`  ! small pool (${pool}):`, s.id, c.id, u.title); }
+    for (const rd of u.readings ?? []) for (const m of rd.qs) if (m.w.length < 3) { problems++; console.warn("  ! reading Q needs 3 wrong answers:", rd.title, "|", m.q); }
     for (const m of u.mcq) if (m.w.length < 3) { problems++; console.warn("  ! MCQ needs 3 wrong answers:", u.title, "|", m.q); }
   }
   console.log(`${s.name}: ${s.chapters.length} chapters, ${n} units`);

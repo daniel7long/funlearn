@@ -1,0 +1,139 @@
+# Short readings for English units. Format:
+#   @read <unit-id> | <title>
+#   > passage text (one or more lines)
+#   ? question | correct | wrong | wrong | wrong
+
+@read edu-u1 | A Letter from Boarding School
+> Dear Mum, I love my new boarding school! All the students live here during term, so my friends are always close. It is a single-sex school, which means only girls attend, but we meet the boys' school next door for sports. Dad says it is a private school, so he pays fees, while my cousin goes to a free state school in town.
+? Why does the writer say her friends are always close? | Everyone lives at the school during term | The school is next to her house | Boys and girls study together | The school is free
+? Who pays the fees at the writer's school? | Her parents | The government | Her cousin | The boys' school
+
+@read edu-u2 | Maya's Study Plan
+> Maya enrolled on a part-time course last year, because she is a mature student who wants a new career. She has already earned a certificate and hopes to graduate with a degree in three years. This term she must hand in an assignment every two weeks, and next year she will write a long dissertation. Her sister once played truant and was suspended for a week, so Maya never misses a class.
+? What will Maya write next year? | A dissertation | A certificate | An assignment about truancy | A diploma
+? Why does Maya never miss a class? | Her sister was suspended for playing truant | She was expelled once | She is a young student | Her course is free
+
+@read env-u1 | The Air Over Our City
+> Every day, cars and factories release emissions into the air. Greenhouse gases such as carbon dioxide trap heat, and this contributes to global warming. When air quality is poor, people with asthma find it harder to breathe. Some cities now ask drivers to reduce their carbon footprint by walking or cycling to work.
+? What do greenhouse gases do? | They trap heat | They clean the air | They cool the planet | They stop asthma
+? How can drivers reduce their carbon footprint, according to the text? | By walking or cycling to work | By buying bigger cars | By using more factories | By burning waste
+
+@read env-u2 | A Greener Island
+> The island used to depend on fossil fuels, which are non-renewable and will eventually run out. Today it produces renewable energy from the wind and the sun. Energy efficiency has improved because homes are better insulated. The government also protects the forest, because deforestation and habitat loss are putting endangered species at risk.
+? What kind of energy does the island produce today? | Renewable energy | Energy from fossil fuels | Non-renewable energy | Nuclear energy only
+? According to the text, what puts endangered species at risk? | Deforestation and habitat loss | Wind farms | Better insulation | Solar panels
+
+@read health-u1 | Two Kinds of Care
+> Amir visited his doctor for primary care when he had a cough. His grandmother prefers alternative healthcare, such as acupuncture, and says it helps her back pain. Preventive care is also important: regular check-ups can find problems early. For serious illness, Western medicine may offer surgery or chemotherapy.
+? What is the purpose of preventive care? | To find problems early | To treat only serious illness | To replace surgery | To avoid doctors forever
+? Which treatment does Amir's grandmother use? | Acupuncture | Chemotherapy | Surgery | Naturopathy
+
+@read health-u2 | A Healthier Nation
+> In this country, public healthcare is paid for by taxes, but many people also buy private health insurance. The government subsidises gym fees because a sedentary lifestyle can lead to obesity. As a result, life expectancy has risen, and doctors say well-being depends on both exercise and a balanced diet.
+? Why does the government subsidise gym fees? | To discourage a sedentary lifestyle | To make doctors richer | To increase obesity | To close private hospitals
+? What does the word “subsidises” suggest? | Helps to pay for | Forbids | Measures | Inspects
+
+@read city-u1 | Three Places to Live
+> Lena grew up in a rural village but now works in the CBD of a cosmopolitan metropolitan city. She rents a flat in the inner city, which is noisy but exciting. Her parents live in a quiet suburban area on the outskirts, where there is more space and the streets are calm.
+? Where do Lena's parents live? | In a quiet suburb on the outskirts | In the inner city | In the CBD | In a rural village
+? What does “cosmopolitan” suggest about the city? | It has people from many cultures | It is very small | It has no buildings | It is in the countryside
+
+@read city-u2 | Building Up
+> The old housing estate near the station will be replaced by a high-rise building with 300 flats. Next to it, a new office tower will stand as a landmark for the district. Meanwhile, families who prefer a detached house are moving to the suburbs. The industrial estate on the edge of town will stay open.
+? What will replace the old housing estate? | A high-rise building | A detached house | An industrial estate | A park
+? Which type of home is a separate house, not joined to others? | A detached house | A high-rise flat | An office tower | A housing estate
+
+@read city-u3 | Fixing the Morning Rush
+> Every morning, thousands of commuters crowd onto public transport, and congestion on the roads is terrible. The council plans to pedestrianise the main street and improve the infrastructure for buses and bikes. Some residents worry about gentrification, because regeneration often makes rents rise. Others fear that urban sprawl will continue.
+? What is a commuter? | A person who travels regularly to work | A person who sells tickets | A person who builds roads | A person who rents flats
+? What worry do some residents have about regeneration? | Rents may rise | Roads may disappear | Buses may stop | Cities may shrink
+
+@read crime-u1 | A Case in Court
+> Last week an offender was arrested for petty crime after he stole a bicycle. The police decided to charge him, and the prosecutor said he was a defendant who must face a court. The victim, a student, described what happened. In the end the judge convicted him, but his friend, who was also accused, was acquitted.
+? What happened to the friend? | He was acquitted | He was convicted | He was arrested again | He became a victim
+? Who is the victim in this story? | The student whose bicycle was stolen | The judge | The prosecutor | The offender
+
+@read crime-u2 | Fair Punishments?
+> A custodial sentence means prison, but for a minor offence a judge may give a fine or community service instead. A suspended sentence is not served unless the person commits another crime. Supporters of tough punishment say it is a deterrent, while others believe rehabilitation helps stop reoffending and lowers the crime rate.
+? What is the aim of rehabilitation, according to the text? | To stop reoffending | To raise fines | To scare people | To close prisons
+? When is a suspended sentence served? | If the person commits another crime | Always, right away | Never | Only on weekends
+
+@read lang-u1 | Team Meeting Trouble
+> At the meeting, Sam said, “I'll play devil's advocate: is this plan really sensible?” Priya did not want to take sides, so she decided to sit on the fence. Later, Tom let off steam by going for a run. “Don't judge a book by its cover,” said Sam, “the new project may be better than it looks.” Nobody wanted to pass the buck, so the manager gave each person a clear job.
+? What does “sit on the fence” mean? | To avoid choosing a side | To leave a meeting | To take a rest outside | To be very angry
+? Why did Tom go for a run? | To let off steam | To pass the buck | To draw the line | To jump on the bandwagon
+
+@read listen-u1 | A Day at Work
+> Karen has a career in nursing, and her occupation means she often does shift work. Her colleague Omar works part-time as a driver, and he earns a weekly wage. Some jobs involve manual labour and are classed as unskilled work, while Karen's job is skilled and needs years of training.
+? Why is Karen's job called skilled work? | It needs years of training | It pays a weekly wage | It is part-time | It involves manual labour only
+? What is Omar's job? | He works part-time as a driver | He is a nurse | He has a career in teaching | He works night shifts in a hospital
+
+@read listen-u2 | Welcome to Old Town
+> The hotel is in the city centre, just five minutes from the main square. The area is quaint and traditional, with narrow streets full of character. The tallest attraction is a high rise on the east side with 40 storeys. Visitors can find cheap accommodation and good public transport nearby.
+? Where is the hotel? | In the city centre | On the east side | In the high rise | Outside the city
+? What does “quaint” mean in the text? | Old-fashioned and charming | Modern and noisy | Very tall | Very expensive
+
+@read listen-u3 | My Big Family
+> I live with my spouse and our two children. My brother is my only sibling, and we had some sibling rivalry when we were young. My mother's sister is my aunt, and her son is my cousin. At weddings my in-laws, my great grandparents and all our nieces and nephews come together.
+? Who is the writer's cousin? | The aunt's son | The brother | The spouse | The niece
+? What is a sibling? | A brother or sister | A cousin | A parent | A grandparent
+
+@read listen-u4 | Student Services Office
+> Welcome to the institute. If you are worried about your studies, you can see a counsellor during office hours. The administrator will help with timetables. Each course has several modules, and every module includes a workshop and a weekly tutorial. Remember to register early if you plan to sit an exam in June.
+? When can students see a counsellor? | During office hours | Only in June | After the exam | At the workshop
+? Who helps with timetables? | The administrator | The counsellor | The tutor | The workshop leader
+
+@read read-u1 | Life in a Pond
+> A pond is a small habitat where many species live together. Mammals such as otters may visit, while reptiles like turtles rest on logs. Plants and animals, called flora and fauna, depend on clean water. Pollution from nearby farms can harm the pond, and soil erosion can fill it with mud.
+? What can harm the pond, according to the text? | Pollution from farms | Otters | Turtles | Logs
+? What are “flora and fauna”? | Plants and animals | Rocks and soil | Farms and factories | Mud and water
+
+@read read-u2 | Guessing New Words
+> When you meet an unknown word, do not stop reading. First look at the context, the words around it. Then check for a prefix at the start or a suffix at the end, and look for the root word. These clues help you to infer the meaning. It is also fine to skip a word that is not important for the main idea.
+? What should you look at first when you meet a new word? | The context | The last page | A dictionary | The title only
+? What does “infer” mean here? | Work out from clues | Copy exactly | Ignore | Translate
+
+@read write-u1 | Describing a Graph
+> The line graph presents the number of visitors to a museum. As the chart indicates, numbers rose steadily from January to May, then dropped abruptly in June. Visitors increased dramatically in July, reaching approximately 5,000, before falling slightly in August.
+? What happened to visitor numbers in June? | They dropped abruptly | They rose steadily | They stayed the same | They rose dramatically
+? What does “approximately 5,000” mean? | About 5,000 | Exactly 5,000 | More than 5,000 | Less than 500
+
+@read write-u2 | Should Homework Be Banned?
+> In my opinion, homework helps students practise. Furthermore, it teaches them to manage time. On the other hand, too much homework causes stress. Consequently, schools should give only a small amount, provided that it is useful. Nevertheless, some students prefer none at all.
+? What does the writer think about too much homework? | It causes stress | It teaches time management | It should be doubled | It is always useful
+? Which word shows a contrast with the earlier idea? | Nevertheless | Furthermore | Consequently | Provided that
+
+@read speak-u1 | My Free Time
+> My hobby is collecting stamps, and it is a relaxing pastime. At the weekend my family sometimes goes on an outing to the lake. At primary school I loved art, but now at secondary school my major interest is science, and I try to get good marks in every discipline.
+? What does the speaker collect? | Stamps | Marks | Pastimes | Lakes
+? Where does the family sometimes go at the weekend? | To the lake | To a primary school | To a stamp shop | To a museum
+
+@read speak-u2 | Planning a Trip
+> Our itinerary for the road trip starts downtown, then goes through the suburb and out to the rural countryside. We found a cheap vacation package, but travelling abroad would cost much more. After a long drive, we will have a night out in a lively urban area and get on well with the friends we meet.
+? What type of trip is it? | A road trip | A cruise | A flight abroad | A walking tour
+? Why did the group not travel abroad? | It would cost much more | They disliked cities | The vacation package was not available | They had no friends
+
+@read speak-u3 | Weather and Food
+> It is chilly in the morning, but by noon it turns muggy, and in the evening there may be mist or even sleet. This is a temperate climate, not arid or tropical. For dinner I follow a recipe with fresh ingredients, and afterwards we watch a new episode of our favourite show to follow the plot.
+? What kind of climate does the speaker live in? | Temperate | Arid | Tropical | Polar
+? What do they do after dinner? | Watch an episode of a show | Cook a recipe | Go for a walk in the mist | Read the news
+
+@read speak-u4 | A New Flat
+> I recently moved into a flat with a flatmate in a friendly neighbourhood. I use my device to read the news, and social media keeps me in touch. Technology is an innovation that can revolutionize daily life. At the market I always try to haggle, because a bargain feels great, and sometimes I even get a discount.
+? Why does the speaker try to haggle? | To get a bargain | To meet a flatmate | To read the headline | To revolutionize life
+? Who lives with the speaker? | A flatmate | The family | A cousin | Nobody
+
+@read health-u1 | Choosing a Treatment
+> Mr Lee has a heavy cough that does not go away. His family doctor, who provides primary care, sends him to a specialist. After tests, the specialist says Western medicine can help, but Mr Lee also asks about naturopathy. The doctor explains that it should only be used together with proper treatment, never instead of it.
+? Why does Mr Lee see a specialist? | His cough does not go away | He wants surgery | He needs a diploma | He wants acupuncture
+? What does the doctor advise about naturopathy? | Use it only together with proper treatment | Use it instead of medicine | Never mention it | Use it for surgery
+
+@read crime-u1 | Neighbourhood Watch
+> People in the neighbourhood were worried about a series of small thefts. A serious offence is rare there, but minor offences such as stolen bicycles were increasing. The residents asked the police to arrest the offenders and set up a watch group. Within a month, the number of petty crimes fell, and the neighbourhood felt safe again.
+? What does the text say about serious offences in the neighbourhood? | They were rare | They happened daily | They were increasing | They were falling
+? What happened after the watch group started? | Petty crimes fell | Thefts doubled | The police left | Bicycles became cheaper
+
+@read env-u1 | Cleaning a River
+> A local river was badly affected by contamination from a nearby factory. Volunteers removed rubbish, and the council banned the dumping of toxic waste. Within five years, fish returned and the water became clean enough for children to swim. The project shows how quickly nature can recover when people take action.
+? What caused the river contamination? | A nearby factory | A landfill | Fish | Swimming children
+? What does the project show? | Nature can recover quickly when people act | Rivers cannot be cleaned | Factories are harmless | Fish need pollution
