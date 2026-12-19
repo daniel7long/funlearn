@@ -1,5 +1,6 @@
 @chapter m-b1 | Trigonometry of Right Triangles | 直角三角形的边角关系
 @unit Trigonometric Ratios of Acute Angles | 锐角三角函数
+@wp wp_trig_ladder, wp_trig_ramp, wp_trig_cable
 = Sine | sin A = opposite / hypotenuse
 = Cosine | cos A = adjacent / hypotenuse
 = Tangent | tan A = opposite / adjacent
@@ -12,6 +13,7 @@
 @gen trig_ratio
 @gen trig_side
 @unit Trig Values of 30°, 45°, 60° | 30°、45°、60°角的三角函数值
+@wp wp_trig_ladder, wp_trig_sun, wp_trig_cable
 = sin 30° | 1/2
 = cos 30° | √3/2
 = tan 30° | √3/3
@@ -25,6 +27,7 @@
 @gen trig_special
 @gen trig_angle
 @unit Calculating Trig Values | 三角函数的计算
+@wp wp_trig_sun, wp_trig_ramp, wp_trig_ladder
 = Calculator mode | set the calculator to degrees (DEG) for angles in degrees
 = Finding a value | press sin, enter the angle, then equals
 = Finding an angle | use the inverse functions sin⁻¹, cos⁻¹ and tan⁻¹
@@ -37,6 +40,7 @@
 @gen trig_special
 @gen trig_ratio
 @unit Solving Right Triangles | 解直角三角形
+@wp wp_trig_cable, wp_trig_ladder, wp_trig_tower
 = Solving a triangle | finding all unknown sides and angles from known ones
 = Angle sum | in a right triangle the two acute angles add to 90°
 = Pythagorean theorem | a² + b² = c², where c is the hypotenuse
@@ -49,6 +53,7 @@
 @gen trig_pyth
 @gen trig_angle
 @unit Applications of Trigonometry | 三角函数的应用
+@wp wp_trig_ramp, wp_trig_tower, wp_trig_sun
 = Angle of elevation | the angle above the horizontal when looking up at an object
 = Angle of depression | the angle below the horizontal when looking down at an object
 = Slope (gradient) i | i = h : l = vertical rise : horizontal run = tan α
@@ -61,6 +66,7 @@
 @gen trig_slope
 @gen trig_side
 @unit Measuring Heights with Trigonometry | 利用三角函数测高
+@wp wp_trig_tower, wp_trig_sun, wp_trig_cable
 = Measuring tools | a clinometer (angle measure) and a tape measure
 = Step 1 | measure the horizontal distance d to the base of the object
 = Step 2 | measure the angle of elevation α
@@ -74,6 +80,7 @@
 @gen trig_special
 @chapter m-b2 | Quadratic Functions | 二次函数
 @unit Quadratic Functions | 二次函数
+@wp wp_qf_ball, wp_qf_profit, wp_qf_arch
 = Quadratic function | y = ax² + bx + c with a ≠ 0
 = Quadratic coefficient | a, which decides how wide the graph is and which way it opens
 = Linear coefficient | b
@@ -86,6 +93,7 @@
 @gen qf_yint
 @gen qf_dir
 @unit Graph and Properties | 二次函数的图象与性质
+@wp wp_qf_arch, wp_qf_ball, wp_qf_fence
 = Graph | a parabola
 = Opens up | when a > 0, with a minimum at the vertex
 = Opens down | when a < 0, with a maximum at the vertex
@@ -99,6 +107,7 @@
 @gen qf_shift
 @gen qf_dir
 @unit Determining the Expression | 确定二次函数的表达式
+@wp wp_qf_arch, wp_qf_profit, wp_qf_ball
 = Three points | use y = ax² + bx + c and solve three equations
 = Vertex and a point | use y = a(x − h)² + k, then substitute the point to find a
 = Two x-intercepts and a point | use y = a(x − x₁)(x − x₂)
@@ -111,6 +120,7 @@
 @gen qf_yint
 @gen qf_roots
 @unit Applications of Quadratic Functions | 二次函数的应用
+@wp wp_qf_profit, wp_qf_fence, wp_qf_ball
 = Maximum or minimum | found at the vertex of the parabola
 = Maximum value | for a < 0 the maximum is (4ac − b²)/(4a)
 = Profit model | profit = (selling price − cost) × quantity, often a quadratic
@@ -123,6 +133,7 @@
 @gen qf_maxheight
 @gen qf_vertex
 @unit Quadratic Functions and Equations | 二次函数与一元二次方程
+@wp wp_qf_ball, wp_qf_arch, wp_qf_fence
 = Zeros of a function | the x-values where y = 0
 = Link | the zeros of y = ax² + bx + c are the roots of ax² + bx + c = 0
 = Δ > 0 | the parabola crosses the x-axis at two points
@@ -136,6 +147,7 @@
 @gen quad_disc
 @chapter m-b3 | Circles | 圆
 @unit The Circle | 圆
+@wp wp_circ_pizza, wp_circ_wheel, wp_circ_track
 = Circle | the set of points at a fixed distance (radius) from a fixed point (centre)
 = Radius | the distance from the centre to the circle
 = Diameter | a chord through the centre, d = 2r
@@ -148,6 +160,7 @@
 @gen circ_area
 @gen circ_diameter
 @unit Symmetry of Circles | 圆的对称性
+@wp wp_circ_clock, wp_circ_angle_view, wp_circ_track
 = Axis of symmetry | any line through the centre; a circle has infinitely many
 = Central symmetry | a circle is symmetric about its centre
 = Central angle | an angle whose vertex is the centre of the circle
@@ -160,6 +173,7 @@
 @gen circ_arc
 @gen circ_circumference
 @unit The Perpendicular Chord Theorem | 垂径定理
+@wp wp_circ_pipe, wp_circ_position, wp_circ_pizza
 = Perpendicular chord theorem | a diameter perpendicular to a chord bisects the chord and its arcs
 = Converse | a diameter that bisects a chord (not a diameter) is perpendicular to it
 = Right triangle | radius r, half chord a and the distance d from the centre satisfy r² = a² + d²
@@ -172,6 +186,7 @@
 @gen circ_chord
 @gen circ_sagitta
 @unit Inscribed Angles and Central Angles | 圆周角和圆心角的关系
+@wp wp_circ_angle_view, wp_circ_clock, wp_circ_polygon
 = Inscribed angle | an angle with its vertex on the circle and sides that are chords
 = Inscribed angle theorem | an inscribed angle is half the central angle on the same arc
 = Same arc | inscribed angles on the same arc are equal
@@ -184,6 +199,7 @@
 @gen circ_inscribed
 @gen circ_cyclic
 @unit Determining a Circle | 确定圆的条件
+@wp wp_circ_pipe, wp_circ_tangent, wp_circ_pizza
 = Three points | three non-collinear points determine exactly one circle
 = Two points | infinitely many circles pass through two given points
 = Circumcircle | the circle through all three vertices of a triangle
@@ -196,6 +212,7 @@
 @gen circ_diameter
 @gen circ_circumference
 @unit Line and Circle Positions | 直线和圆的位置关系
+@wp wp_circ_position, wp_circ_tangent, wp_circ_pipe
 = Separate | the distance d from the centre to the line is greater than the radius (d > r)
 = Tangent | the line touches the circle at exactly one point (d = r)
 = Secant | the line cuts the circle at two points (d < r)
@@ -208,6 +225,7 @@
 @gen circ_position
 @gen circ_chord
 @unit Tangent Length Theorem | 切线长定理
+@wp wp_circ_tangent, wp_circ_position, wp_circ_pipe
 = Tangent segment | the segment from an outside point to the tangent point
 = Tangent length theorem | two tangent segments from one outside point are equal
 = Line to the centre | the line from the outside point to the centre bisects the angle between the tangents
@@ -220,6 +238,7 @@
 @gen circ_tangent_len
 @gen circ_incircle
 @unit Inscribed Regular Polygons | 圆内接正多边形
+@wp wp_circ_polygon, wp_circ_pizza, wp_circ_angle_view
 = Regular polygon | a polygon with equal sides and equal angles
 = Central angle | in a regular n-gon it is 360° / n
 = Interior angle | in a regular n-gon it is (n − 2) × 180° / n
@@ -232,6 +251,7 @@
 @gen circ_polygon_central
 @gen circ_polygon_side
 @unit Arc Length and Sector Area | 弧长及扇形的面积
+@wp wp_circ_sector, wp_circ_clock, wp_circ_wheel
 = Arc length | l = nπr / 180, where n is the central angle in degrees
 = Sector area | S = nπr² / 360
 = Alternative sector area | S = ½ l r

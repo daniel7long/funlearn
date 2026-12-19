@@ -34,9 +34,12 @@ for (const subj of SUBJECTS) {
       } else if (line.startsWith("= ")) {
         const [t, d] = split(line.slice(2));
         unit.points.push({ t, d });
-      } else if (line.startsWith("? ")) {
-        const [q, a, ...w] = split(line.slice(2));
-        unit.mcq.push({ q, a, w: w.filter(Boolean) });
+      } else if (/^\?[123]? /.test(line)) {
+        const lv = /^\?([123]) /.exec(line)?.[1];
+        const [q, a, ...w] = split(line.slice(line.indexOf(" ") + 1));
+        unit.mcq.push({ q, a, w: w.filter(Boolean), ...(lv ? { lv: Number(lv) } : {}) });
+      } else if (line.startsWith("@wp ")) {
+        unit.wps = line.slice(4).split(",").map((x) => x.trim()).filter(Boolean);
       } else if (line.startsWith("@gen ")) {
         unit.gens.push(line.slice(5).trim());
       } else {

@@ -71,3 +71,15 @@ The puzzles are generated automatically from each unit's key facts. Short readin
 > passage text
 ? question | right answer | wrong | wrong | wrong
 ```
+
+## Maths question types and difficulty
+
+Every Maths question has a type badge and a difficulty (⭐ Easy, ⭐⭐ Medium, ⭐⭐⭐ Hard). Each game picks about 26 questions
+(30% easy, 40% medium, 30% hard) and asks them from easy to hard.
+
+- 📘 Concept: definitions and formulas (from the unit's key facts), plus true/false.
+- 🧮 Calculation: the procedural generators in `src/lib/generators.ts`.
+- 🛒 Real-life problem: word problems in `src/lib/wordproblems.ts`. Each family has an easy, medium and hard version with random numbers.
+- 💡 Think it through: hand-written reasoning questions, written in the lesson file as `?2 question | right | wrong | wrong | wrong` (use `?1`, `?2` or `?3` for the level).
+
+To attach word problems to a unit, add a line such as `@wp wp_shadow, wp_map_scale, wp_photo` under its `@unit` line. The first family gets more questions.
