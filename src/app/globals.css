@@ -55,9 +55,6 @@ main { padding: 28px 0 64px; }
 .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--sky-soft); color: var(--sky-dark); }
 .pill.orange { background: var(--orange-soft); color: var(--orange-dark); }
 .pill.good { background: #e1f7ea; color: var(--good); }
-.pill.lv1 { background: #e1f7ea; color: #1d8a4e; }
-.pill.lv2 { background: #fff0d6; color: #b36200; }
-.pill.lv3 { background: #fde1e1; color: #c0392b; }
 
 /* hero */
 .hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 32px; align-items: center; padding: 28px 0 12px; }

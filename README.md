@@ -74,7 +74,7 @@ The puzzles are generated automatically from each unit's key facts. Short readin
 
 ## Maths question types and difficulty
 
-Every Maths question has a type badge and a difficulty (⭐ Easy, ⭐⭐ Medium, ⭐⭐⭐ Hard). Each game picks about 26 questions
+Every Maths question has a type badge and a hidden difficulty level (easy, medium, hard). Each game picks about 26 questions
 (30% easy, 40% medium, 30% hard) and asks them from easy to hard.
 
 - 📘 Concept: definitions and formulas (from the unit's key facts), plus true/false.

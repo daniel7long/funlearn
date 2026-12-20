@@ -3,7 +3,7 @@ import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
 import EscapeRoom from "./EscapeRoom";
 import TreasureHunt from "./TreasureHunt";
-import { buildPool, targetFor, LEVEL_LABEL } from "@/lib/questions";
+import { buildPool, targetFor } from "@/lib/questions";
 import { buildReport, downloadBlob } from "@/lib/report";
 import type { Attempt, GameMode, Point, PublicUser, Question, QuestionRecord, Unit } from "@/lib/types";
 
@@ -105,7 +105,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
       <>
         <div className="card">
           <h2>Choose your game</h2>
-          <p className="muted">Solve about <b>{targetFor(unit.points.length * 2 + unit.mcq.length + unit.gens.length * 3)} puzzles</b> to win. Every puzzle is a question from this unit, so click the right answer to move forward.{subject === "math" && " Questions start easy and get harder, with real-life problems along the way."}</p>
+          <p className="muted">Solve about <b>{targetFor(unit.points.length * 2 + unit.mcq.length + unit.gens.length * 3)} puzzles</b> to win. Every puzzle is a question from this unit, so click the right answer to move forward.</p>
           <div className="mode-grid">
             <button className="mode-card survival" onClick={() => begin("escape")}>
               <h3>👻 Escape Room</h3>
@@ -141,8 +141,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
               <h2>
                 <span className="pill orange">{mode === "escape" ? "👻 Riddle" : "💰 Treasure puzzle"}</span>{" "}
                 <span className="pill">Question {records.current.length + (modal.picked === null ? 1 : 0)}</span>{" "}
-                {modal.q.kind && <span className="pill good">{modal.q.kind}</span>}{" "}
-                {modal.q.level && <span className={`pill lv${modal.q.level}`}>{LEVEL_LABEL[modal.q.level]}</span>}
+                {modal.q.kind && <span className="pill good">{modal.q.kind}</span>}
               </h2>
               {modal.q.passage && (
                 <div className="passage">

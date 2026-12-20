@@ -158,7 +158,6 @@ function readingQuestions(unit: Unit, r: RNG): Question[] {
 
 // ---------- Maths: difficulty levels, real-life word problems ----------
 
-export const LEVEL_LABEL: Record<Level, string> = { 1: "⭐ Easy", 2: "⭐⭐ Medium", 3: "⭐⭐⭐ Hard" };
 const lv = (q: Question | null, kind: string, level: Level): Question | null => (q ? { ...q, kind, level } : null);
 
 /** Real-life word problems for a unit: the first family gets 3 per level, the others 2 per level. */
