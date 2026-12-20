@@ -3,45 +3,53 @@ export type RNG = () => number;
 export interface Gen { prompt: string; correct: string; wrong: string[] }
 type G = (r: RNG) => Gen;
 
-const ri = (r: RNG, a: number, b: number) => a + Math.floor(r() * (b - a + 1));
-const pick = <T,>(r: RNG, arr: T[]): T => arr[Math.floor(r() * arr.length)];
-const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
-const MINUS = "−";
-const f = (n: number): string => {
+export const ri = (r: RNG, a: number, b: number) => a + Math.floor(r() * (b - a + 1));
+export const pick = <T,>(r: RNG, arr: T[]): T => arr[Math.floor(r() * arr.length)];
+export const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : Math.abs(a));
+export const MINUS = "−";
+export const f = (n: number): string => {
   const v = Math.round(n * 100) / 100;
   return (v < 0 ? MINUS : "") + String(Math.abs(v));
 };
-const frac = (n: number, d: number): string => {
+export const frac = (n: number, d: number): string => {
   const g = gcd(n, d) || 1;
   const a = n / g, b = d / g;
   return b === 1 ? f(a) : `${f(a)}/${b}`;
 };
-const piFrac = (n: number, d: number): string => {
+export const piFrac = (n: number, d: number): string => {
   const g = gcd(n, d) || 1;
   const a = n / g, b = d / g;
   const num = a === 1 ? "π" : `${a}π`;
   return b === 1 ? num : `${num}/${b}`;
 };
-const sgn = (n: number, first = false): string => (first ? (n < 0 ? MINUS : "") : n < 0 ? ` ${MINUS} ` : " + ") + Math.abs(n);
-const coef = (n: number, v: string, first = false): string => {
+export const sgn = (n: number, first = false): string => (first ? (n < 0 ? MINUS : "") : n < 0 ? ` ${MINUS} ` : " + ") + Math.abs(n);
+export const coef = (n: number, v: string, first = false): string => {
   if (n === 0) return "";
   const a = Math.abs(n);
   const body = a === 1 ? v : `${a}${v}`;
   return first ? (n < 0 ? MINUS : "") + body : (n < 0 ? ` ${MINUS} ` : " + ") + body;
 };
 // a x² + b x + c as text
-const poly = (a: number, b: number, c: number): string => {
+export const poly = (a: number, b: number, c: number): string => {
   let s = coef(a, "x²", true);
   s += b ? coef(b, "x", !s) : "";
   if (c || !s) s += s ? sgn(c) : (c < 0 ? MINUS : "") + Math.abs(c);
   return s;
 };
-const TRIPLES: [number, number, number][] = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [7, 24, 25]];
-const mk = (prompt: string, correct: string, wrong: (string | number)[]): Gen => {
+export const TRIPLES: [number, number, number][] = [[3, 4, 5], [5, 12, 13], [6, 8, 10], [8, 15, 17], [9, 12, 15], [7, 24, 25]];
+export const mk = (prompt: string, correct: string, wrong: (string | number)[]): Gen => {
   const out = Array.from(new Set(wrong.map(String).filter((w) => w !== correct)));
   // top up with numeric look-alikes if there are not enough distinct wrong answers
   const m = /^(−?\d+(?:\.\d+)?)(.*)$/.exec(correct);
-  if (m && out.length < 3) {
+  const fr = /^(\d+)\/(\d+)$/.exec(correct); // plain fractions get fraction look-alikes
+  if (fr && out.length < 3) {
+    const n = Number(fr[1]), d = Number(fr[2]);
+    for (const [a, b] of [[n + 1, d], [n, d + 1], [n + 1, d + 1], [Math.max(1, n - 1), d], [d - n, d]]) {
+      const cand = frac(a, b);
+      if (b > 0 && a > 0 && cand !== correct && !out.includes(cand) && out.length < 3) out.push(cand);
+    }
+  }
+  if (m && out.length < 3 && !/^(π)?\//.test(m[2])) {
     const base = (m[1].startsWith("−") ? -1 : 1) * parseFloat(m[1].replace("−", ""));
     for (const v of [base + 1, base - 1, base + 2, base * 2, base / 2, base + 3, -base]) {
       const cand = f(v) + m[2];

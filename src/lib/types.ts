@@ -1,5 +1,5 @@
 export interface Point { t: string; d: string }
-export interface StaticMcq { q: string; a: string; w: string[] }
+export interface StaticMcq { q: string; a: string; w: string[]; lv?: 1 | 2 | 3 }
 export interface Reading { title: string; text: string; qs: StaticMcq[] }
 export interface Unit {
   id: string;
@@ -9,6 +9,7 @@ export interface Unit {
   mcq: StaticMcq[];
   gens: string[];
   readings?: Reading[];
+  wps?: string[]; // real-life word-problem families (src/lib/wordproblems.ts)
 }
 export interface Chapter { id: string; title: string; zh: string; units: Unit[] }
 export interface Subject { id: string; name: string; tagline: string; icon: string; chapters: Chapter[] }
@@ -21,6 +22,7 @@ export interface Question {
   kind?: string; // badge shown above the question, e.g. "📖 Reading"
   passage?: string; // short text shown above the question
   passageTitle?: string;
+  level?: 1 | 2 | 3; // difficulty: 1 easy, 2 medium, 3 hard (Maths)
 }
 
 export interface QuestionRecord {

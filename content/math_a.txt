@@ -1,5 +1,6 @@
 @chapter m-a1 | Special Parallelograms | 特殊平行四边形
 @unit The Rhombus | 菱形的性质与判定
+@wp wp_rhombus, wp_rect, wp_square
 = Rhombus | a parallelogram with four equal sides
 = Rhombus diagonals | bisect each other at 90° and bisect the angles of the rhombus
 = Area of a rhombus | S = (d₁ × d₂) / 2, half the product of the diagonals
@@ -12,6 +13,7 @@
 @gen rhombus_side
 @gen rhombus_perimeter
 @unit The Rectangle | 矩形的性质与判定
+@wp wp_rect, wp_square, wp_rhombus
 = Rectangle | a parallelogram with one right angle (so all four angles are 90°)
 = Rectangle diagonals | are equal in length and bisect each other
 = Median to the hypotenuse | in a right triangle it equals half of the hypotenuse
@@ -24,6 +26,7 @@
 @gen rect_median
 @gen rect_perimeter
 @unit The Square | 正方形的性质与判定
+@wp wp_square, wp_rect, wp_rhombus
 = Square | a parallelogram that is both a rhombus and a rectangle
 = Square sides and angles | four equal sides and four right angles
 = Square diagonals | equal, perpendicular, bisect each other and bisect the angles
@@ -36,6 +39,7 @@
 @gen square_area_diag
 @chapter m-a2 | Quadratic Equations in One Variable | 一元二次方程
 @unit Understanding Quadratic Equations | 认识一元二次方程
+@wp wp_quad_area, wp_quad_growth, wp_quad_handshake
 = Quadratic equation | an equation with one unknown whose highest power is 2: ax² + bx + c = 0 (a ≠ 0)
 = General form | ax² + bx + c = 0, where a ≠ 0
 = Quadratic term | ax², with a as the quadratic coefficient
@@ -47,6 +51,7 @@
 @gen quad_check_root
 @gen quad_coeffs
 @unit Completing the Square | 用配方法解一元二次方程
+@wp wp_quad_area, wp_quad_ball, wp_quad_consec
 = Completing the square | rewrite x² + px + q = 0 as (x + p/2)² = (p/2)² − q
 = Direct square-root method | if x² = k with k ≥ 0 then x = ±√k
 = Perfect square | (x + m)² = x² + 2mx + m²
@@ -59,6 +64,7 @@
 @gen quad_roots
 @gen quad_sqrt_method
 @unit The Quadratic Formula | 用公式法解一元二次方程
+@wp wp_quad_ball, wp_quad_growth, wp_quad_handshake
 = Quadratic formula | x = (−b ± √(b² − 4ac)) / (2a)
 = Discriminant | Δ = b² − 4ac
 = Δ > 0 | two distinct real roots
@@ -71,6 +77,7 @@
 @gen quad_count_roots
 @gen quad_formula_root
 @unit Factorisation Method | 用因式分解法解一元二次方程
+@wp wp_quad_consec, wp_quad_area, wp_quad_ball
 = Factorisation method | factorise the left side to 0, then set each factor equal to 0
 = Zero product property | if A × B = 0 then A = 0 or B = 0
 = Common factor | x² − 3x = 0 factorises as x(x − 3) = 0
@@ -82,6 +89,7 @@
 @gen quad_roots
 @gen quad_common_factor
 @unit Roots and Coefficients (Vieta) | 一元二次方程的根与系数的关系
+@wp wp_vieta, wp_quad_consec, wp_quad_handshake
 = Vieta's sum | for ax² + bx + c = 0, x₁ + x₂ = −b / a
 = Vieta's product | for ax² + bx + c = 0, x₁ · x₂ = c / a
 = Condition | the formulas need real roots, so Δ ≥ 0
@@ -94,6 +102,7 @@
 @gen quad_vieta_prod
 @gen quad_vieta_square
 @unit Applications of Quadratic Equations | 应用一元二次方程
+@wp wp_quad_area, wp_quad_growth, wp_quad_handshake
 = Step 1 of a word problem | read carefully and define the unknown
 = Step 2 | find the equal relationship and write the equation
 = Step 3 | solve the equation
@@ -107,6 +116,7 @@
 @gen quad_rect_word
 @chapter m-a3 | Further Understanding of Probability | 概率的进一步认识
 @unit Tree Diagrams and Tables | 用树状图或表格求概率
+@wp wp_prob_bag, wp_prob_dice, wp_prob_freq
 = Probability | P(A) = number of favourable outcomes / total number of equally likely outcomes
 = Range of probability | 0 ≤ P(A) ≤ 1
 = Impossible event | probability 0
@@ -121,6 +131,7 @@
 @gen prob_dice_sum
 @gen prob_complement
 @unit Estimating Probability by Frequency | 用频率估计概率
+@wp wp_prob_freq, wp_prob_bag, wp_prob_dice
 = Frequency | the number of times an event occurs divided by the number of trials
 = Law of large numbers | with many trials, the frequency settles near a fixed number
 = Estimated probability | the stable value of the frequency is used as the probability
@@ -134,6 +145,7 @@
 @gen prob_area
 @chapter m-a4 | Similar Figures | 图形的相似
 @unit Proportional Segments | 成比例线段
+@wp wp_prop_split, wp_map_scale, wp_shadow
 = Ratio of segments | the ratio of two segments is the ratio of their lengths in the same unit
 = Proportional segments | if a/b = c/d then a, b, c, d are proportional
 = Fundamental property | if a/b = c/d then ad = bc
@@ -146,6 +158,7 @@
 @gen prop_mean
 @gen prop_scale
 @unit Parallel Lines and Proportional Segments | 平行线分线段成比例
+@wp wp_prop_split, wp_shadow, wp_map_scale
 = Parallel lines theorem | three parallel lines cut two transversals into proportional segments
 = Triangle theorem | a line parallel to one side of a triangle cuts the other two sides proportionally
 = In △ABC with DE ∥ BC | AD/AB = AE/AC = DE/BC
@@ -158,6 +171,7 @@
 @gen midline
 @gen angle_bisector
 @unit Similar Polygons | 相似多边形
+@wp wp_photo, wp_area_ratio, wp_map_scale
 = Similar polygons | corresponding angles equal and corresponding sides proportional
 = Similarity ratio | the ratio of corresponding sides, also called the scale factor
 = Symbol | ∽ means "is similar to"
@@ -170,6 +184,7 @@
 @gen sim_perimeter
 @gen sim_area_ratio
 @unit Conditions for Similar Triangles | 探索三角形相似的条件
+@wp wp_shadow, wp_mirror, wp_photo
 = AA | two pairs of equal angles make triangles similar
 = SAS similarity | two pairs of proportional sides with equal included angles
 = SSS similarity | three pairs of proportional sides
@@ -182,6 +197,7 @@
 @gen sim_aa_angle
 @gen sim_find_side
 @unit Proving the Similarity Criteria | 相似三角形判定定理的证明
+@wp wp_mirror, wp_shadow, wp_prop_split
 = Criterion proofs | each criterion is proved by building a small triangle similar to the big one
 = Construction | mark a point on a side so that a segment parallel to the base is formed
 = Key tool | the triangle proportionality theorem
@@ -193,6 +209,7 @@
 @gen sim_aa_angle
 @gen sim_find_side
 @unit Measuring with Similar Triangles | 利用相似三角形测高
+@wp wp_shadow, wp_mirror, wp_prop_split
 = Shadow method | at the same time, objects and their shadows are proportional
 = Formula | object height / shadow length is the same for both objects
 = Mirror method | place a mirror; equal angles of reflection give similar triangles
@@ -205,6 +222,7 @@
 @gen sim_mirror
 @gen sim_find_side
 @unit Properties of Similar Triangles | 相似三角形的性质
+@wp wp_area_ratio, wp_photo, wp_shadow
 = Corresponding heights | ratio equals the similarity ratio
 = Corresponding medians | ratio equals the similarity ratio
 = Corresponding angle bisectors | ratio equals the similarity ratio
@@ -217,6 +235,7 @@
 @gen sim_perimeter
 @gen sim_altitude
 @unit Homothety | 图形的位似
+@wp wp_projector, wp_area_ratio, wp_photo
 = Homothety | similar figures whose corresponding points lie on lines through one point (the centre)
 = Centre of homothety | the point O where all lines through corresponding points meet
 = Scale factor k | OA′ / OA = k
@@ -229,6 +248,7 @@
 @gen sim_area_ratio
 @chapter m-a5 | Projections and Views | 投影与视图
 @unit Projection | 投影
+@wp wp_shadow, wp_lamp_post, wp_projector
 = Projection | the shadow of an object formed by light on a surface
 = Parallel projection | formed by parallel rays such as sunlight
 = Orthographic projection | parallel projection where the rays are perpendicular to the surface
@@ -240,7 +260,18 @@
 ? What does a vertical pole's shadow do from morning to noon? | It gets shorter | It gets longer | It stays the same | It disappears
 ? Which kind of light forms a parallel projection? | Sunlight | A lamp bulb | A torch | A candle
 ? A square held parallel to the ground under sunlight casts a shadow that is | the same size square | a smaller square | a triangle | a circle
+?1 A shadow made by the Sun is an example of | parallel projection | central projection | reflection | refraction
+?1 A shadow made by a street lamp is an example of | central projection | parallel projection | reflection | refraction
+?1 When you walk toward a street lamp, your shadow gets | shorter | longer | wider only | no different
+?2 Two poles of equal height stand in sunlight at the same time. Their shadows are | equal in length | different in length | longer for the taller place | zero
+?2 A card is held between a lamp and a wall. Its shadow on the wall gets larger when the card moves | closer to the lamp | closer to the wall | to the left | upward only
+?2 A rectangular board is held parallel to the ground in sunlight. Its shadow is | a rectangle the same size | a smaller rectangle | a triangle | a circle
+?3 At the same time a 2 m stick has a 3 m shadow. A tree has a 12 m shadow. How tall is the tree? | 8 m | 18 m | 6 m | 10 m
+?3 A 1.2 m post has a 1.8 m shadow. At the same time a building has a 27 m shadow. How tall is the building? | 18 m | 40.5 m | 12 m | 9 m
+?3 A lamp is 6 m above the ground. A 1.5 m tall person stands 6 m from the base of the lamp post. How long is the person's shadow? | 2 m | 1.5 m | 3 m | 4 m
+?3 A 2 m tall person stands 3 m from a lamp post whose lamp is 5 m high. How long is the shadow? | 2 m | 3 m | 1.5 m | 2.5 m
 @unit Views of Solids | 视图
+@wp wp_views, wp_cuboid_views
 = Front view | the view seen from the front of an object
 = Top view | the view seen from above
 = Left (side) view | the view seen from the left side
@@ -252,8 +283,21 @@
 ? The front view of a cone is | a triangle | a circle | a square | a trapezium
 ? The top view of a cylinder is | a circle | a rectangle | a triangle | an oval strip
 ? A solid whose three views are all circles is | a sphere | a cylinder | a cone | a cube
+?1 The view seen when you look at an object from directly above is the | top view | front view | left view | back view
+?1 Which solid has a circle as its top view and a rectangle as its front view? | Cylinder | Cone | Cube | Sphere
+?1 The top view of a cube is a | square | circle | triangle | hexagon
+?2 The top view of a cone is | a circle with a centre point | a triangle | a rectangle | a square
+?2 A solid has a triangle as its front view and a circle with a centre point as its top view. It is a | cone | cylinder | prism | sphere
+?2 A brick (cuboid) is viewed from the front, the top and the left. The three views are | all rectangles | all circles | all triangles | a triangle and two rectangles
+?3 Three cubes sit in a row, and one more cube sits on top of the left-hand cube. The front view looks like | a row of 3 squares with 1 square above the left end | a row of 3 squares with 1 square above the middle | a column of 4 squares | a single square
+?3 For the same stack of cubes, the top view is | a row of 3 squares | an L shape of 4 squares | a column of 4 squares | 2 squares
+?3 The top view of a stack of cubes is a 2 × 2 square and the front view is 2 squares tall. What is the smallest number of cubes it could be? | 5 | 4 | 6 | 8
+?3 The top view of a stack of cubes is a 2 × 2 square and the front view is 2 squares tall. What is the largest number of cubes it could be? | 8 | 5 | 6 | 4
+?3 A solid has a triangle as its front and left views, and a square with both diagonals drawn as its top view. It is a | square pyramid | cone | triangular prism | cube
+?3 A solid has a rectangle as its front view, a rectangle as its left view and a circle as its top view. It is a | cylinder | cone | cuboid | sphere
 @chapter m-a6 | Inverse Proportion Functions | 反比例函数
 @unit The Inverse Proportion Function | 反比例函数
+@wp wp_inv_work, wp_inv_cost, wp_inv_speed
 = Inverse proportion function | y = k / x with k ≠ 0 and x ≠ 0
 = Constant k | k = xy, the product of x and y, is the same for every point
 = Alternative form | y = kx⁻¹, or xy = k
@@ -266,6 +310,7 @@
 @gen inv_val
 @gen inv_point_on
 @unit Graph and Properties | 反比例函数的图象与性质
+@wp wp_inv_graph, wp_inv_cost, wp_inv_work
 = Graph | two smooth curves called a hyperbola
 = k > 0 | the graph is in quadrants I and III, and y decreases as x increases in each quadrant
 = k < 0 | the graph is in quadrants II and IV, and y increases as x increases in each quadrant
@@ -278,6 +323,7 @@
 @gen inv_triangle_area
 @gen inv_compare
 @unit Applications of Inverse Proportion | 反比例函数的应用
+@wp wp_inv_speed, wp_inv_work, wp_inv_graph
 = Step 1 | find the relationship and write y = k / x
 = Step 2 | find k from known data
 = Step 3 | use the function to answer the question

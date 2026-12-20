@@ -1,4 +1,5 @@
 import { GENERATORS, RNG } from "./generators";
+import { WORD_PROBLEMS, type Level } from "./wordproblems";
 import type { Point, Question, Unit } from "./types";
 
 export function mulberry32(seed: number): RNG {
@@ -154,6 +155,49 @@ function readingQuestions(unit: Unit, r: RNG): Question[] {
   return out;
 }
 
+
+// ---------- Maths: difficulty levels, real-life word problems ----------
+
+const lv = (q: Question | null, kind: string, level: Level): Question | null => (q ? { ...q, kind, level } : null);
+
+/** Real-life word problems for a unit: the first family gets 3 per level, the others 2 per level. */
+function wordProblems(unit: Unit, r: RNG): Question[] {
+  const out: Question[] = [];
+  (unit.wps ?? []).forEach((name, fi) => {
+    const fn = WORD_PROBLEMS[name];
+    if (!fn) return;
+    for (const level of [1, 2, 3] as Level[]) {
+      for (let k = 0, made = 0; k < 8 && made < (fi === 0 ? 3 : 2); k++) {
+        const x = fn(r, level);
+        const q = build(`${unit.id}:${name}${level}_${made}`, x.prompt, x.correct, x.wrong, r);
+        if (q && !out.some((o) => o.prompt === q.prompt)) { out.push({ ...q, kind: "🛒 Real-life problem", level }); made++; }
+      }
+    }
+  });
+  return out;
+}
+
+function trueFalse(unit: Unit, r: RNG, chance: number): Question[] {
+  const out: Question[] = [];
+  unit.points.forEach((p, i) => {
+    const wrongDef = shuffle(unit.points.filter((x) => x !== p).map((x) => x.d).filter((d) => d !== p.d), r)[0];
+    if (!wrongDef || r() >= chance) return;
+    const truth = r() < 0.5;
+    out.push({ id: `${unit.id}:w${i}tf`, kind: "✅ True or false", prompt: `True or false?  “${p.t}” → ${truth ? p.d : wrongDef}`, options: ["True", "False"], answer: truth ? 0 : 1 });
+  });
+  return out;
+}
+
+/** Pick about 30% easy, 40% medium, 30% hard (borrowing from neighbours if one level runs short), then sort easy → hard. */
+function byDifficulty(all: Question[], r: RNG, size: number): Question[] {
+  const groups: Question[][] = [1, 2, 3].map((l) => shuffle(all.filter((q) => (q.level ?? 2) === l), r));
+  const want = [Math.round(size * 0.3), size - 2 * Math.round(size * 0.3), Math.round(size * 0.3)];
+  const take = groups.map((g, i) => g.splice(0, want[i]));
+  let missing = size - take.reduce((n, t) => n + t.length, 0);
+  for (const i of [1, 0, 2]) while (missing > 0 && groups[i].length) { take[i].push(groups[i].shift()!); missing--; }
+  return take.flat().sort((a, b) => (a.level ?? 2) - (b.level ?? 2));
+}
+
 /** Build the full question pool for a unit (shuffled). `extra` supplies distractors if the unit is small. */
 export function buildPool(subject: string, unit: Unit, extra: Point[], seed: number): Question[] {
   const r = mulberry32(seed);
@@ -168,12 +212,15 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
   pts.forEach((p, i) => {
     const q1 = build(`${unit.id}:p${i}f`, tpl.fwd(p.t), p.d, others(p, "d").filter((d) => d !== p.d), r);
     const q2 = build(`${unit.id}:p${i}r`, tpl.rev(p.d), p.t, others(p, "t").filter((t) => t !== p.t), r);
-    if (q1) out.push(q1);
-    if (q2) out.push(q2);
+    const [a1, a2] = subject === "math" ? [lv(q1, "📘 Concept", 1), lv(q2, "📘 Concept", 1)] : [q1, q2];
+    if (a1) out.push(a1);
+    if (a2) out.push(a2);
   });
   unit.mcq.forEach((m, i) => {
     const q = build(`${unit.id}:m${i}`, m.q, m.a, m.w, r);
-    if (q) out.push(q);
+    const level = (m.lv ?? 1) as Level;
+    const tagged = subject === "math" ? lv(q, level === 1 ? "📘 Concept" : "💡 Think it through", level) : q;
+    if (tagged) out.push(tagged);
   });
   unit.gens.forEach((g, gi) => {
     const fn = GENERATORS[g];
@@ -181,11 +228,18 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
     for (let k = 0; k < 3; k++) {
       const x = fn(r);
       const q = build(`${unit.id}:g${gi}_${k}`, x.prompt, x.correct, x.wrong, r);
-      if (q && !out.some((o) => o.prompt === q.prompt)) out.push(q);
+      const t = subject === "math" ? lv(q, "🧮 Calculation", 2) : q;
+      if (t && !out.some((o) => o.prompt === t.prompt)) out.push(t);
     }
   });
   const readings = readingQuestions(unit, r);
   if (subject === "english") out.push(...wordPuzzles(unit, extra, r));
+  if (subject === "math") {
+    out.push(...trueFalse(unit, r, 0.5).map((q) => ({ ...q, level: 1 as Level })));
+    out.push(...wordProblems(unit, r));
+    // About 26 questions per game, in a clear easy → medium → hard order.
+    return byDifficulty(out, r, Math.min(out.length, 26));
+  }
   const mixed = shuffle(out, r);
   // Spread the reading questions through the early part of the game so learners always meet them.
   readings.forEach((q, j) => mixed.splice(Math.min(mixed.length, 2 + j * 4 + Math.floor(r() * 3)), 0, q));
