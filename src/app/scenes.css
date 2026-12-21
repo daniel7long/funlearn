@@ -76,3 +76,13 @@
 .stone span { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); white-space: nowrap; font-size: .8rem; font-weight: 800; background: #2a1a45; padding: 2px 10px; border-radius: 999px; }
 .walker { position: absolute; transform: translate(-50%, -115%); font-size: 2.4rem; z-index: 3; pointer-events: none; transition: left .7s, top .7s; }
 @media (max-width: 700px) { .stone { width: 34px; height: 34px; font-size: .85rem; } .stone span { display: none; } .route path { stroke-width: 16px; } }
+/* Christmas */
+.festive { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+.festive span { position: absolute; transform: translate(-50%, -50%); font-size: clamp(1.6rem, 4vw, 2.8rem); }
+.festive i { position: absolute; top: -5%; font-style: normal; color: #fff; opacity: .85; text-shadow: 0 0 4px #4a90c0; animation: snow linear infinite; }
+@keyframes snow { to { top: 105%; translate: 30px 0; } }
+.lights { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-around; }
+.lights b { width: 9px; height: 13px; border-radius: 50%; background: #e53935; box-shadow: 0 0 9px currentColor; color: #e53935; animation: flicker 1.2s infinite; }
+.lights b:nth-child(3n+2) { background: #2e9e55; color: #2e9e55; }
+.lights b:nth-child(3n) { background: #ffc83d; color: #ffc83d; }
+@media (prefers-reduced-motion: reduce) { .festive i { display: none; } }
