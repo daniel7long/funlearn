@@ -1,4 +1,5 @@
 "use client";
+import Fx from "./Fx";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 export interface SceneProps {
@@ -15,16 +16,16 @@ interface Area { name: string; icon: string; key: string; bg: string; objects: O
 const AREAS: Area[] = [
   { name: "Library", icon: "📚", key: "Rusty key", bg: "linear-gradient(#1b1030, #2a1a45 60%, #3a2410 60%, #24160a)", objects: [
     { e: "📚", n: "Dusty bookshelf", x: 10, y: 36 }, { e: "🖼️", n: "Creepy painting", x: 42, y: 34 }, { e: "🕰️", n: "Grandfather clock", x: 82, y: 38 },
-    { e: "📜", n: "Old scroll", x: 28, y: 68 }, { e: "🕯️", n: "Candlestick", x: 62, y: 70 } ] },
+    { e: "📜", n: "Old scroll", x: 28, y: 68 }, { e: "🕯️", n: "Candlestick", x: 62, y: 70 }, { e: "🌍", n: "Old globe", x: 0, y: 0 }, { e: "🗝️", n: "Key cabinet", x: 0, y: 0 }, { e: "🪞", n: "Cracked mirror", x: 0, y: 0 }, { e: "✒️", n: "Ink desk", x: 0, y: 0 }, { e: "🦉", n: "Stuffed owl", x: 0, y: 0 } ] },
   { name: "Cellar", icon: "🛢️", key: "Silver key", bg: "linear-gradient(#0b1a1f, #13292e 58%, #20201c 58%, #121210)", objects: [
     { e: "🛢️", n: "Old barrel", x: 12, y: 58 }, { e: "🕸️", n: "Giant cobweb", x: 44, y: 34 }, { e: "🍷", n: "Wine rack", x: 80, y: 40 },
-    { e: "⚰️", n: "Coffin", x: 30, y: 72 }, { e: "🐀", n: "Rat hole", x: 64, y: 70 } ] },
+    { e: "⚰️", n: "Coffin", x: 30, y: 72 }, { e: "🐀", n: "Rat hole", x: 64, y: 70 }, { e: "🪣", n: "Rusty bucket", x: 0, y: 0 }, { e: "⛓️", n: "Iron chains", x: 0, y: 0 }, { e: "🧪", n: "Potion shelf", x: 0, y: 0 }, { e: "🪜", n: "Broken ladder", x: 0, y: 0 }, { e: "🍄", n: "Mouldy corner", x: 0, y: 0 } ] },
   { name: "Attic", icon: "🧸", key: "Bone key", bg: "linear-gradient(#22112a, #3a1c3f 62%, #2b1a14 62%, #170e0b)", objects: [
     { e: "🧸", n: "Broken teddy", x: 12, y: 62 }, { e: "🎭", n: "Creepy mask", x: 46, y: 36 }, { e: "📦", n: "Locked trunk", x: 80, y: 62 },
-    { e: "🦇", n: "Sleeping bat", x: 24, y: 32 }, { e: "🎠", n: "Music box", x: 62, y: 70 } ] },
+    { e: "🦇", n: "Sleeping bat", x: 24, y: 32 }, { e: "🎠", n: "Music box", x: 62, y: 70 }, { e: "🪆", n: "Wooden doll", x: 0, y: 0 }, { e: "🧳", n: "Old suitcase", x: 0, y: 0 }, { e: "🕷️", n: "Spider nest", x: 0, y: 0 }, { e: "🎩", n: "Magician hat", x: 0, y: 0 }, { e: "🔭", n: "Telescope", x: 0, y: 0 } ] },
   { name: "Hall", icon: "💀", key: "Golden key", bg: "linear-gradient(#150c1f, #251338 60%, #1c1c24 60%, #0e0e14)", objects: [
     { e: "💀", n: "Skeleton", x: 10, y: 50 }, { e: "🗿", n: "Stone statue", x: 34, y: 44 }, { e: "🔮", n: "Crystal ball", x: 66, y: 62 },
-    { e: "🛏️", n: "Old bed", x: 82, y: 50 }, { e: "🖼️", n: "Portrait", x: 52, y: 32 } ] },
+    { e: "🛏️", n: "Old bed", x: 82, y: 50 }, { e: "🖼️", n: "Portrait", x: 52, y: 32 }, { e: "🛡️", n: "Old shield", x: 0, y: 0 }, { e: "⚔️", n: "Crossed swords", x: 0, y: 0 }, { e: "🏺", n: "Tall vase", x: 0, y: 0 }, { e: "🔔", n: "Servant bell", x: 0, y: 0 }, { e: "🪑", n: "Rocking chair", x: 0, y: 0 } ] },
 ];
 
 /** 4 different clues for every object. Each game picks one at random, so notebooks differ from game to game. */
@@ -164,6 +165,7 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
   const [light, setLight] = useState({ x: 50, y: 50 });
   const [notes, setNotes] = useState(false);
   const [brief, setBrief] = useState(true);
+  const [fx, setFx] = useState({ id: 0, ok: true, streak: 0 });
   const total = Object.keys(solved).length;
   const solvedIn = (a: number) => Object.keys(solved).filter((k) => k.startsWith(`${a}-`)).length;
   const areaDone = (a: number) => solvedIn(a) >= counts[a];
@@ -184,7 +186,11 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
     const id = `${a}-${i}`;
     if (over || brief) return;
     if (solved[id]) return say(`🔎 You already searched this. ${solved[id]}`);
+    if (areaDone(a)) return say("🗝️ You already have this key. Try another room!");
     ask((ok) => {
+      const streak = ok ? fx.streak + 1 : 0;
+      setFx({ id: fx.id + 1, ok, streak });
+      if (streak && streak % 3 === 0) setLives((l) => Math.min(LIVES, l + 1)); // three in a row relights a candle
       if (ok) {
         const obj = AREAS[a].objects[i];
         const clue = picks[obj.n] ?? "A faint whisper: “Keep going, you are close.”";
@@ -212,12 +218,14 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
         setLight({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
       }}
     >
+      <Fx {...fx} />
+      <div className="flyers" aria-hidden><i>🦇</i><i>👻</i><i>🦇</i></div>
       <div className="moon">🌕</div>
       <div className="floor-line" />
-      {area.objects.slice(0, counts[areaIdx]).map((o, i) => {
+      {area.objects.map((o, i) => {
         const done = !!solved[`${areaIdx}-${i}`];
         return (
-          <button key={i} className={`hotspot ${done ? "done" : ""}`} style={{ left: `${o.x}%`, top: `${o.y}%` }} onClick={() => search(areaIdx, i)} title={o.n}>
+          <button key={i} className={`hotspot ${done ? "done" : ""}`} style={{ left: `${10 + (i % 5) * 20}%`, top: `${i < 5 ? 36 : 57}%`, animationDelay: `${i * 70}ms` }} onClick={() => search(areaIdx, i)} title={o.n}>
             <span className="emoji">{o.e}</span>
             <span className="label">{done ? "✓ searched" : `Search: ${o.n}`}</span>
           </button>
@@ -262,7 +270,7 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
             <ol className="how">
               <li><span>🔎</span><div><b>Click an object</b> in the room (move your mouse: your lantern lights up the dark).</div></li>
               <li><span>🗝️</span><div><b>Right answer</b> = a clue. Finish a room to win its key and open the next room.</div></li>
-              <li><span>🕯️</span><div><b>Wrong answer</b> = a candle blows out and a ghost appears! You have {LIVES} candles.</div></li>
+              <li><span>🕯️</span><div><b>Wrong answer</b> = a candle blows out and a ghost appears! You have {LIVES} candles. 3 right in a row relights one.</div></li>
             </ol>
             <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => setBrief(false)}>Enter the house 🚪</button>
           </div>

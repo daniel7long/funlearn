@@ -1,4 +1,5 @@
 "use client";
+import Fx from "./Fx";
 import { useEffect, useRef, useState } from "react";
 import type { SceneProps } from "./EscapeRoom";
 
@@ -15,11 +16,8 @@ export const MISSIONS = [
   { item: "🌱", title: "The magic garden", item_name: "Magic seeds", story: "The garden has dried up! Earn enough coins to buy magic seeds and a watering can to make it bloom again." },
 ];
 
-/** Map positions. Each round puts 8 different islands on these spots. */
-const SLOTS = [
-  { x: 14, y: 26 }, { x: 40, y: 16 }, { x: 70, y: 24 }, { x: 86, y: 52 },
-  { x: 58, y: 48 }, { x: 28, y: 52 }, { x: 10, y: 74 }, { x: 46, y: 76 },
-];
+/** Map positions. Each round puts 16 different islands on these spots. */
+const SLOTS = Array.from({ length: 16 }, (_, i) => ({ x: 12 + (i % 4) * 25 + (Math.floor(i / 4) % 2) * 3, y: 25 + Math.floor(i / 4) * 15 }));
 const SITES = [
   { e: "🏝️", n: "Palm Island" }, { e: "🌋", n: "Fire Mountain" }, { e: "🏰", n: "Old Fort" }, { e: "🐚", n: "Shell Beach" },
   { e: "⛰️", n: "Stone Peak" }, { e: "🏠", n: "Fisher Hut" }, { e: "🌴", n: "Jungle Camp" }, { e: "⚓", n: "Pirate Cove" },
@@ -27,6 +25,7 @@ const SITES = [
   { e: "🦜", n: "Parrot Perch" }, { e: "🐢", n: "Turtle Bay" }, { e: "🦀", n: "Crab Cove" }, { e: "⛺", n: "Camp Ridge" },
   { e: "🌵", n: "Cactus Dunes" }, { e: "🌈", n: "Rainbow Falls" }, { e: "🍄", n: "Mushroom Grove" }, { e: "🔔", n: "Bell Hill" },
   { e: "🦈", n: "Shark Reef" }, { e: "🏯", n: "Pagoda Fort" }, { e: "🐳", n: "Whale Rock" }, { e: "🌺", n: "Flower Meadow" },
+  { e: "🦩", n: "Flamingo Lagoon" }, { e: "🐊", n: "Croc Swamp" }, { e: "🌸", n: "Blossom Isle" }, { e: "❄️", n: "Frost Rock" }, { e: "🏜️", n: "Gold Desert" }, { e: "🐬", n: "Dolphin Bay" }, { e: "🦑", n: "Squid Deep" }, { e: "🪸", n: "Coral Garden" }, { e: "🎡", n: "Fun Pier" }, { e: "🛖", n: "Reed Village" }, { e: "🌲", n: "Pine Forest" }, { e: "🕌", n: "Sun Palace" }, { e: "🦚", n: "Peacock Park" }, { e: "🐘", n: "Elephant Ford" }, { e: "🦒", n: "Tall Plains" }, { e: "🌙", n: "Moon Cave" }, { e: "💎", n: "Crystal Mine" }, { e: "🛕", n: "Lost Temple" }, { e: "🪵", n: "Driftwood Point" }, { e: "🐝", n: "Honey Hill" }, { e: "🦭", n: "Seal Skerry" }, { e: "🏕️", n: "Scout Camp" }, { e: "🌻", n: "Sunny Field" }, { e: "🐉", n: "Dragon Ridge" },
 ];
 const shuffled = <T,>(a: T[]) => {
   const b = [...a];
@@ -50,7 +49,7 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   const [mission] = useState(pickMission);
   const price = target * COIN;
   const [coins, setCoins] = useState(0);
-  const [order] = useState(() => shuffled(SITES)); // 24 islands, each shown once before any repeats
+  const [order] = useState(() => shuffled(SITES)); // 48 islands, each shown once before any repeats
   const [round, setRound] = useState(0);
   const [searched, setSearched] = useState<number[]>([]);
   const spots = SLOTS.map((p, i) => ({ ...p, ...order[(round * SLOTS.length + i) % order.length] }));
@@ -58,6 +57,7 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   const [busy, setBusy] = useState(false);
   const [pop, setPop] = useState<{ id: number; t: string; bad: boolean } | null>(null);
   const [brief, setBrief] = useState(true);
+  const [fx, setFx] = useState({ id: 0, ok: true, streak: 0 });
   const idRef = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -70,11 +70,14 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
       const opened = ask((ok) => {
         setBusy(false);
         idRef.current++;
+        const streak = ok ? fx.streak + 1 : 0;
+        const bonus = streak && streak % 3 === 0 ? FINE : 0;
+        setFx({ id: fx.id + 1, ok, streak });
         if (ok) {
-          setCoins((c) => c + COIN);
+          setCoins((c) => c + COIN + bonus);
           if (searched.length + 1 >= SLOTS.length) { setRound((r) => r + 1); setSearched([]); } // fresh islands appear
           else setSearched((s) => [...s, i]);
-          setPop({ id: idRef.current, t: `+${COIN} 💰 Treasure found!`, bad: false });
+          setPop({ id: idRef.current, t: `+${COIN + bonus} 💰 ${bonus ? "Streak bonus!" : "Treasure found!"}`, bad: false });
         } else {
           setCoins((c) => Math.max(0, c - FINE));
           setPop({ id: idRef.current, t: `🏴‍☠️ A pirate stole ${FINE} coins!`, bad: true });
@@ -89,13 +92,15 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   return (
     <div className="treasure">
       <div className="waves" />
+      <Fx {...fx} />
+      <div className="flyers sea" aria-hidden><i>🐬</i><i>🐠</i><i>🕊️</i></div>
       {spots.map((s, i) => (
-        <button key={`${round}-${i}`} className={`spot ${searched.includes(i) ? "done" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%` }} onClick={() => go(i)} disabled={busy}>
+        <button key={`${round}-${i}`} className={`spot ${searched.includes(i) ? "done" : ""}`} style={{ left: `${s.x}%`, top: `${s.y}%`, animationDelay: `${i * 50}ms` }} onClick={() => go(i)} disabled={busy}>
           <span className="emoji">{s.e}</span>
           <span className="label">{searched.includes(i) ? "✓ looted" : `❓ ${s.n}`}</span>
         </button>
       ))}
-      <div className="ship" style={{ left: `${ship.x}%`, top: `${ship.y}%` }}>⛵</div>
+      <div className="ship" style={{ left: `${ship.x}%`, top: `${ship.y}%` }}><span>⛵</span></div>
 
       <div className="tr-top">
         <div className="hud-box mission">
@@ -121,7 +126,7 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
             <p className="goal-line">{mission.story}</p>
             <ol className="how">
               <li><span>🏝️</span><div><b>Click an island</b> on the map. Your ship sails there and you must solve a treasure puzzle.</div></li>
-              <li><span>💰</span><div><b>Right answer</b> = <b>+{COIN} coins</b>. <b>Wrong answer</b> = a pirate steals {FINE} coins.</div></li>
+              <li><span>💰</span><div><b>Right answer</b> = <b>+{COIN} coins</b>. <b>Wrong answer</b> = a pirate steals {FINE} coins. 3 right in a row earns a bonus.</div></li>
               <li><span>{mission.item}</span><div>Collect <b>{price} coins</b>, then click the big <b>Buy</b> button at the bottom to finish the mission.</div></li>
             </ol>
             <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => setBrief(false)}>Set sail! ⛵</button>

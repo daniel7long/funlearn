@@ -484,3 +484,54 @@ export const GENERATORS: Record<string, G> = {
     return mk(`A ${names[v]} is inscribed in a circle of radius ${rad}. What is its side length?`, vals[v], vals.filter((_, i) => i !== v).concat([`${2 * rad}`]));
   },
 };
+
+// Word problems by topic family: [story, answer, unit] built from two small numbers.
+type T = (a: number, b: number) => [string, number, string];
+const WP: Record<string, T[]> = {
+  shape: [
+    (a, b) => [`A garden is ${a} m by ${b} m. How much fence goes all the way round it?`, 2 * (a + b), " m"],
+    (a, b) => [`A rhombus kite has diagonals of ${2 * a} cm and ${b} cm. How much paper covers it?`, a * b, " cm²"],
+    (a) => [`A square patio is paved with ${a * a} tiles of 1 m². How long is one side?`, a, " m"]],
+  quad: [
+    (a, b) => [`A rectangular field is ${b} m longer than it is wide, and its area is ${a * (a + b)} m². How wide is it?`, a, " m"],
+    (a) => [`Mia thinks of a positive number. Its square plus the number is ${a * a + a}. What is it?`, a, ""],
+    (a) => [`At a party everyone shakes hands once with everyone else: ${(a * (a - 1)) / 2} handshakes. How many people came?`, a, " people"]],
+  prob: [
+    (a, b) => [`A raffle has ${a * 10} tickets and ${b * 10}% of them win. How many winning tickets are there?`, a * b, ""],
+    (a, b) => [`A spinner landed on red ${b} times in ${b * 5} spins. At that rate, how many reds in ${a * 50} spins?`, a * 10, ""],
+    (a, b) => [`Lily has ${a} shirts and ${b} pairs of shorts. How many different outfits can she wear?`, a * b, ""]],
+  sim: [
+    (a, b) => [`A 2 m post casts a ${a} m shadow. A tree's shadow is ${a * b} m at the same time. How tall is the tree?`, 2 * b, " m"],
+    (a, b) => [`A map uses 1 cm for ${a} km. Two towns are ${b} cm apart on it. What is the real distance?`, a * b, " km"],
+    (a, b) => [`A ${a} cm wide photo is enlarged ${b} times. Its area was ${a * a} cm². What is the new area?`, a * a * b * b, " cm²"]],
+  proj: [
+    (a, b) => [`A tower of cubes stands ${a} cubes long, ${b} wide and 2 high. How many cubes are used?`, 2 * a * b, " cubes"],
+    (a, b) => [`A box is ${a} cm long, ${b} cm wide and 5 cm high. What is the area seen from the top?`, a * b, " cm²"],
+    (a, b) => [`A 1 m stick casts a ${a} m shadow. How long is the shadow of a ${b} m pole at the same time?`, a * b, " m"]],
+  inv: [
+    (a, b) => [`${a} painters finish a wall in ${b * 2} hours. How long would ${a * 2} painters take?`, b, " hours"],
+    (a, b) => [`Driving at ${a * 10} km/h a trip takes ${b} hours. What speed makes it take ${2 * b} hours?`, a * 5, " km/h"],
+    (a, b) => [`A bag of sweets gives ${a} children ${b * 3} each. If ${3 * a} children share it, how many does each get?`, b, " sweets"]],
+  trig: [
+    (a) => [`A ${2 * a} m ladder leans at 60° to the ground. How far is its foot from the wall?`, a, " m"],
+    (a) => [`A kite string is ${2 * a} m long and makes 30° with the ground. How high is the kite?`, a, " m"],
+    (a) => [`From ${a * 3} m away, the top of a tower is seen at 45°. Ignoring your height, how tall is it?`, a * 3, " m"]],
+  qf: [
+    (a, b) => [`A ball's height is h = −t² + ${2 * a}t metres. What is its greatest height?`, a * a, " m"],
+    (a, b) => [`A shop's daily profit is −(x − ${a})² + ${b * 100} dollars at price x. What is the best profit?`, b * 100, " dollars"],
+    (a) => [`A stone falls d = 5t² metres. How many seconds does it take to fall ${5 * a * a} m?`, a, " s"]],
+  circ: [
+    (a) => [`A wheel has radius ${a} cm. How far does it roll in one turn?`, 2 * a, "π cm"],
+    (a) => [`A goat is tied to a post with a ${a} m rope. What area of grass can it reach?`, a * a, "π m²"],
+    (a) => [`A pizza of radius ${2 * a} cm is cut into 4 equal slices. What is the area of one slice?`, a * a, "π cm²"]],
+};
+
+export function wordProblems(gen: string | undefined, r: RNG): Gen[] {
+  const p = (gen ?? "proj").split("_")[0];
+  const fam = /^(rhombus|rect|square)$/.test(p) ? "shape" : /^(prop|parallel|midline|angle|homothety)$/.test(p) ? "sim" : p;
+  return (WP[fam] ?? WP.proj).flatMap((t) =>
+    [0, 1, 2].map(() => {
+      const [q, n, u] = t(ri(r, 4, 12), ri(r, 2, 9));
+      return mk(q, f(n) + u, [n + ri(r, 1, 3), n * 2, Math.max(1, n - 1), n + 5].map((x) => f(x) + u));
+    }));
+}
