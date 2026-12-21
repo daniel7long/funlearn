@@ -64,3 +64,15 @@
 @keyframes fly { 50% { translate: 0 -30px; } to { left: 110%; } }
 @media (max-width: 700px) { .hotspot .label, .spot .label { display: none; } .hotspot .emoji, .spot .emoji { font-size: 2rem; } }
 @media (prefers-reduced-motion: reduce) { .flyers, .fx { display: none; } }
+
+/* 12-step trail */
+.treasure { background: linear-gradient(#ffdf8a, #f6b94f); }
+.tint { position: absolute; inset: 0; pointer-events: none; }
+.route { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.route path { fill: none; stroke: #e8862a; stroke-width: 26px; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.stone { position: absolute; transform: translate(-50%, -50%); width: 48px; height: 48px; border-radius: 50%; border: 0; background: #6d6fc4; box-shadow: 0 6px 0 #47498f; color: #fff; font: inherit; font-size: 1.1rem; z-index: 2; }
+.stone.done { background: #3f9d6b; box-shadow: 0 6px 0 #2b6f4b; }
+.stone.next { cursor: pointer; background: #ff6b35; box-shadow: 0 6px 0 #b8431a, 0 0 0 7px #fff8; animation: wiggle 1.4s ease-in-out infinite; }
+.stone span { position: absolute; left: 50%; bottom: 58px; transform: translateX(-50%); white-space: nowrap; font-size: .8rem; font-weight: 800; background: #2a1a45; padding: 2px 10px; border-radius: 999px; }
+.walker { position: absolute; transform: translate(-50%, -115%); font-size: 2.4rem; z-index: 3; pointer-events: none; transition: left .7s, top .7s; }
+@media (max-width: 700px) { .stone { width: 34px; height: 34px; font-size: .85rem; } .stone span { display: none; } .route path { stroke-width: 16px; } }
