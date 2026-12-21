@@ -64,12 +64,13 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
   /** Scenes call this to show the next question. */
   const ask = useCallback((cb: (ok: boolean) => void) => {
     if (modalRef.current) return false;
+    if (!queue.current.length) queue.current = buildPool(subject, unit, extraPoints, Date.now() >>> 0); // stepping back can use up the pool
     const q = queue.current.shift();
     if (!q) return false;
     cbRef.current = cb;
     setModal({ q, t0: performance.now(), picked: null });
     return true;
-  }, []);
+  }, [subject, unit, extraPoints]);
 
   const answer = (idx: number) => {
     const m = modalRef.current;
@@ -90,7 +91,7 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
     const seed = (Date.now() ^ Math.floor(Math.random() * 1e9)) >>> 0;
     const pool = buildPool(subject, unit, extraPoints, seed);
     queue.current = pool; // already shuffled, with readings spread through the early questions
-    const t = targetFor(pool.length);
+    const t = m === "treasure" ? 12 : targetFor(pool.length);
     targetRef.current = t; setTarget(t);
     records.current = []; correctRef.current = 0; setCorrect(0);
     modeRef.current = m; setMode(m);
@@ -114,8 +115,8 @@ export default function GameClient({ user, subject, chapter, unit, extraPoints, 
             </button>
             <button className="mode-card creative" onClick={() => begin("treasure")}>
               <h3>🏴‍☠️ Treasure Hunt</h3>
-              <ul><li>Get a mission, such as buying a special gift</li><li>Sail to islands and solve puzzles to earn coins</li><li>Collect enough coins to complete your mission</li></ul>
-              <span className="btn btn-secondary btn-sm">Set sail</span>
+              <ul><li>Get a mission, such as buying a special gift</li><li>Follow a 12-step trail and solve puzzles</li><li>A wrong answer sends you back one step</li></ul>
+              <span className="btn btn-secondary btn-sm">Start the trail</span>
             </button>
           </div>
         </div>

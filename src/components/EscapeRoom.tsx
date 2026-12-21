@@ -154,6 +154,29 @@ const CLUES: Record<string, string[]> = {
 
 const LIVES = 5;
 
+const THEMES = [
+  { v: "👻", title: "Escape the haunted house!", story: "{theme.story}" },
+  { v: "🧛", title: "Escape the vampire's castle!", story: "The count locked the gate at sunset." },
+  { v: "🧟", title: "Escape the zombie lab!", story: "The alarm sounded and the lab sealed itself." },
+  { v: "🏴‍☠️", title: "Escape the pirate ship!", story: "The captain locked you below deck." },
+  { v: "👽", title: "Escape the alien spaceship!", story: "You woke up aboard a strange ship." },
+  { v: "🐉", title: "Escape the dragon's keep!", story: "The dragon is asleep, but not for long." },
+  { v: "🧙‍♀️", title: "Escape the witch's cottage!", story: "The door vanished behind a spell." },
+  { v: "🤖", title: "Escape the robot factory!", story: "The guard robot switched to lockdown." },
+  { v: "🦖", title: "Escape the dinosaur museum!", story: "The bones came alive after closing time." },
+  { v: "🐺", title: "Escape the wolf's cabin!", story: "A howl outside, and the latch dropped." },
+  { v: "🦑", title: "Escape the sunken submarine!", story: "Water is rising and the hatch is jammed." },
+ ];
+/** A different theme from last time; each also re-tints the rooms. */
+const pickTheme = () => {
+  let last = -1;
+  try { last = Number(localStorage.getItem("fl_last_theme") ?? -1); } catch {}
+  let i = Math.floor(Math.random() * THEMES.length);
+  if (i === last) i = (i + 1) % THEMES.length;
+  try { localStorage.setItem("fl_last_theme", String(i)); } catch {}
+  return { ...THEMES[i], hue: (i * 33) % 360 };
+};
+
 export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps) {
   const counts = useMemo(() => AREAS.map((_, i) => Math.floor(target / 4) + (i < target % 4 ? 1 : 0)), [target]);
   const picks = useMemo(() => Object.fromEntries(Object.entries(CLUES).map(([k, v]) => [k, v[Math.floor(Math.random() * v.length)]])), []);
@@ -166,6 +189,7 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
   const [notes, setNotes] = useState(false);
   const [brief, setBrief] = useState(true);
   const [fx, setFx] = useState({ id: 0, ok: true, streak: 0 });
+  const [theme] = useState(pickTheme);
   const total = Object.keys(solved).length;
   const solvedIn = (a: number) => Object.keys(solved).filter((k) => k.startsWith(`${a}-`)).length;
   const areaDone = (a: number) => solvedIn(a) >= counts[a];
@@ -219,7 +243,8 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
       }}
     >
       <Fx {...fx} />
-      <div className="flyers" aria-hidden><i>🦇</i><i>👻</i><i>🦇</i></div>
+      <div className="tint" style={{ background: `hsl(${theme.hue} 70% 50% / .16)` }} />
+      <div className="flyers" aria-hidden><i>🦇</i><i>{theme.v}</i><i>🦇</i></div>
       <div className="moon">🌕</div>
       <div className="floor-line" />
       {area.objects.map((o, i) => {
@@ -260,28 +285,28 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
           </ul>
         )}
       </div>
-      {scare > 0 && <div key={scare} className="scare"><span>👻</span></div>}
+      {scare > 0 && <div key={scare} className="scare"><span>{theme.v}</span></div>}
       {brief && (
         <div className="overlay">
           <div className="modal howto">
-            <div style={{ fontSize: "2.6rem", textAlign: "center" }}>👻</div>
-            <h2 style={{ fontSize: "1.3rem", textAlign: "center" }}>Escape the haunted house!</h2>
-            <p className="goal-line">The door slammed shut behind you! Search the <b>4 spooky rooms</b>. Every object hides a riddle: answer <b>{target} riddles</b> to find the clues and <b>4 keys</b>, then unlock the exit door in the Hall.</p>
+            <div style={{ fontSize: "2.6rem", textAlign: "center" }}>{theme.v}</div>
+            <h2 style={{ fontSize: "1.3rem", textAlign: "center" }}>{theme.title}</h2>
+            <p className="goal-line">The door slammed shut behind you! Search the <b>4 locked rooms</b>. Every object hides a riddle: answer <b>{target} riddles</b> to find the clues and <b>4 keys</b>, then unlock the exit door in the Hall.</p>
             <ol className="how">
               <li><span>🔎</span><div><b>Click an object</b> in the room (move your mouse: your lantern lights up the dark).</div></li>
               <li><span>🗝️</span><div><b>Right answer</b> = a clue. Finish a room to win its key and open the next room.</div></li>
-              <li><span>🕯️</span><div><b>Wrong answer</b> = a candle blows out and a ghost appears! You have {LIVES} candles. 3 right in a row relights one.</div></li>
+              <li><span>🕯️</span><div><b>Wrong answer</b> = a candle blows out and {theme.v} appears! You have {LIVES} candles. 3 right in a row relights one.</div></li>
             </ol>
-            <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => setBrief(false)}>Enter the house 🚪</button>
+            <button className="btn btn-primary" style={{ width: "100%" }} onClick={() => setBrief(false)}>Start the escape 🚪</button>
           </div>
         </div>
       )}
       {over && (
         <div className="overlay">
           <div className="modal" style={{ textAlign: "center" }}>
-            <div style={{ fontSize: "3rem" }}>👻</div>
+            <div style={{ fontSize: "3rem" }}>{theme.v}</div>
             <h2>All the candles went out!</h2>
-            <p className="muted">The ghost caught you. Don&apos;t worry, you can try again with fresh riddles.</p>
+            <p className="muted">You got caught. Don&apos;t worry, you can try again with fresh riddles.</p>
             <button className="btn btn-primary" onClick={onRestart}>Try again</button>
           </div>
         </div>
