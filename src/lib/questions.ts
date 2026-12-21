@@ -1,4 +1,4 @@
-import { GENERATORS, RNG } from "./generators";
+import { GENERATORS, RNG, wordProblems } from "./generators";
 import type { Point, Question, Unit } from "./types";
 
 export function mulberry32(seed: number): RNG {
@@ -165,7 +165,14 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
     const more = shuffle(extra.filter((x) => x.t !== p.t).map((x) => x[key]), r);
     return shuffle(local, r).concat(more.slice(0, 6));
   };
+  // Maths keeps only four definition checks per unit; the rest is problem solving.
+  const checks = new Set(shuffle(pts.map((_, i) => i), r).slice(0, 4));
   pts.forEach((p, i) => {
+    if (subject === "math") {
+      const q = checks.has(i) ? build(`${unit.id}:p${i}f`, tpl.fwd(p.t), p.d, others(p, "d").filter((d) => d !== p.d), r) : null;
+      if (q) out.push(q);
+      return;
+    }
     const q1 = build(`${unit.id}:p${i}f`, tpl.fwd(p.t), p.d, others(p, "d").filter((d) => d !== p.d), r);
     const q2 = build(`${unit.id}:p${i}r`, tpl.rev(p.d), p.t, others(p, "t").filter((t) => t !== p.t), r);
     if (q1) out.push(q1);
@@ -184,6 +191,11 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
       if (q && !out.some((o) => o.prompt === q.prompt)) out.push(q);
     }
   });
+  if (subject === "math")
+    wordProblems(unit.gens[0], r).forEach((x, i) => {
+      const q = build(`${unit.id}:wp${i}`, x.prompt, x.correct, x.wrong, r);
+      if (q && !out.some((o) => o.prompt === q.prompt)) out.push({ ...q, kind: "🧩 Word problem" });
+    });
   const readings = readingQuestions(unit, r);
   if (subject === "english") out.push(...wordPuzzles(unit, extra, r));
   const mixed = shuffle(out, r);
