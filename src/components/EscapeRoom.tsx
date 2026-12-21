@@ -1,5 +1,6 @@
 "use client";
 import Fx from "./Fx";
+import Festive from "./Festive";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 export interface SceneProps {
@@ -242,6 +243,7 @@ export default function EscapeRoom({ target, ask, onWin, onRestart }: SceneProps
         setLight({ x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
       }}
     >
+      <Festive />
       <Fx {...fx} />
       <div className="tint" style={{ background: `hsl(${theme.hue} 70% 50% / .16)` }} />
       <div className="flyers" aria-hidden><i>🦇</i><i>{theme.v}</i><i>🦇</i></div>

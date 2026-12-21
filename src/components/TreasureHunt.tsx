@@ -1,5 +1,6 @@
 "use client";
 import Fx from "./Fx";
+import Festive from "./Festive";
 import { useEffect, useRef, useState } from "react";
 import type { SceneProps } from "./EscapeRoom";
 
@@ -90,6 +91,7 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
 
   return (
     <div className="treasure">
+      <Festive />
       <Fx {...fx} />
       <svg className="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
         <path d={ROUTE} />
