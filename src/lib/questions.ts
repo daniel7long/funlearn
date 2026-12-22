@@ -165,8 +165,8 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
     const more = shuffle(extra.filter((x) => x.t !== p.t).map((x) => x[key]), r);
     return shuffle(local, r).concat(more.slice(0, 6));
   };
-  // Maths keeps only four definition checks per unit; the rest is problem solving.
-  const checks = new Set(shuffle(pts.map((_, i) => i), r).slice(0, 4));
+  // Maths keeps only two definition checks per unit; the rest is problem solving.
+  const checks = new Set(shuffle(pts.map((_, i) => i), r).slice(0, 2));
   pts.forEach((p, i) => {
     if (subject === "math") {
       const q = checks.has(i) ? build(`${unit.id}:p${i}f`, tpl.fwd(p.t), p.d, others(p, "d").filter((d) => d !== p.d), r) : null;
@@ -185,7 +185,7 @@ export function buildPool(subject: string, unit: Unit, extra: Point[], seed: num
   unit.gens.forEach((g, gi) => {
     const fn = GENERATORS[g];
     if (!fn) return;
-    for (let k = 0; k < 3; k++) {
+    for (let k = 0; k < (subject === "math" ? 2 : 3); k++) {
       const x = fn(r);
       const q = build(`${unit.id}:g${gi}_${k}`, x.prompt, x.correct, x.wrong, r);
       if (q && !out.some((o) => o.prompt === q.prompt)) out.push(q);
