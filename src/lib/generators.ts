@@ -485,53 +485,70 @@ export const GENERATORS: Record<string, G> = {
   },
 };
 
-// Word problems by topic family: [story, answer, unit] built from two small numbers.
-type T = (a: number, b: number) => [string, number, string];
+// Hard multi-step word problems by topic: [story, answer, unit, common-mistake answers] from two whole numbers.
+type T = (a: number, b: number) => [string, number, string, number[]?];
 const WP: Record<string, T[]> = {
   shape: [
-    (a, b) => [`A garden is ${a} m by ${b} m. How much fence goes all the way round it?`, 2 * (a + b), " m"],
-    (a, b) => [`A rhombus kite has diagonals of ${2 * a} cm and ${b} cm. How much paper covers it?`, a * b, " cm²"],
-    (a) => [`A square patio is paved with ${a * a} tiles of 1 m². How long is one side?`, a, " m"]],
+    (a) => [`A rectangle has area ${12 * a * a} cm² and perimeter ${14 * a} cm. How long is its diagonal?`, 5 * a, " cm", [7 * a, 12 * a, 4 * a]],
+    (a) => [`A rhombus has perimeter ${20 * a} cm and one diagonal of ${6 * a} cm. What is its area?`, 24 * a * a, " cm²", [48 * a * a, 30 * a * a, 12 * a * a]],
+    (a) => [`A square has a diagonal of ${8 * a}√2 cm. A rectangle ${6 * a} cm wide has the same perimeter. How long is it?`, 10 * a, " cm", [8 * a, 16 * a, 14 * a]],
+    (a, b) => [`A ${20 * a} m by ${12 * a} m lawn has a path ${b} m wide all the way round its outside. What is the area of the path?`, 64 * a * b + 4 * b * b, " m²", [64 * a * b, 32 * a * b + 4 * b * b, 2 * b * (20 * a + 12 * a) + 2 * b]]],
   quad: [
-    (a, b) => [`A rectangular field is ${b} m longer than it is wide, and its area is ${a * (a + b)} m². How wide is it?`, a, " m"],
-    (a) => [`Mia thinks of a positive number. Its square plus the number is ${a * a + a}. What is it?`, a, ""],
-    (a) => [`At a party everyone shakes hands once with everyone else: ${(a * (a - 1)) / 2} handshakes. How many people came?`, a, " people"]],
+    (a) => [`The squares of two consecutive positive integers add up to ${2 * a * a + 2 * a + 1}. What is the larger integer?`, a + 1, "", [a, 2 * a + 1, a + 2]],
+    (a, b) => [`Two numbers have sum ${2 * a + b} and product ${a * (a + b)}. What is the sum of their squares?`, a * a + (a + b) * (a + b), "", [(2 * a + b) ** 2, 2 * a * (a + b), a * a + b * b]],
+    (a) => [`For what value of k does x² ${MINUS} ${2 * a}x + k = 0 have exactly one solution?`, a * a, "", [2 * a, a, 4 * a * a]],
+    (a, b) => [`Adding a border ${b} cm wide all round a square increases its area by ${4 * a * b + 4 * b * b} cm². What was the original side?`, a, " cm", [a + b, 2 * a, a + 2 * b]],
+    (a) => [`Each of n students sends a card to every other student, ${a * (a - 1)} cards in all. If 3 more students join, how many cards are sent?`, (a + 3) * (a + 2), " cards", [a * (a - 1) + 3, (a + 3) * (a + 3), a * (a - 1) * 2]]],
   prob: [
-    (a, b) => [`A raffle has ${a * 10} tickets and ${b * 10}% of them win. How many winning tickets are there?`, a * b, ""],
-    (a, b) => [`A spinner landed on red ${b} times in ${b * 5} spins. At that rate, how many reds in ${a * 50} spins?`, a * 10, ""],
-    (a, b) => [`Lily has ${a} shirts and ${b} pairs of shorts. How many different outfits can she wear?`, a * b, ""]],
+    (a, b) => [`A bag holds ${a} red and ${b} blue marbles. In how many ordered ways can two marbles of different colours be picked one after the other?`, 2 * a * b, " ways", [a * b, a * b * 3, (a + b) * (a + b - 1)]],
+    (a, b) => [`In how many ways can a committee of 3 be chosen from ${a + b + 2} students?`, ((a + b + 2) * (a + b + 1) * (a + b)) / 6, " ways", [(a + b + 2) * (a + b + 1) * (a + b), ((a + b + 2) * (a + b + 1)) / 2, (a + b + 2) ** 3]],
+    (a) => [`How many of the numbers 1 to ${10 * a} are multiples of neither 2 nor 5?`, 4 * a, "", [5 * a, 8 * a, 6 * a]],
+    (a, b) => [`A code has 3 characters chosen from ${a + b} symbols and no symbol may repeat. How many codes are there?`, (a + b) * (a + b - 1) * (a + b - 2), " codes", [(a + b) ** 3, ((a + b) * (a + b - 1) * (a + b - 2)) / 6, (a + b) * (a + b - 1)]],
+    (a, b) => [`A game costs $${a} to play. A fair die is rolled and you win $${6 * (a + b)} if it shows 6, otherwise nothing. What is your average profit per play?`, b, " dollars", [a + b, 6 * (a + b) - a, a]]],
   sim: [
-    (a, b) => [`A 2 m post casts a ${a} m shadow. A tree's shadow is ${a * b} m at the same time. How tall is the tree?`, 2 * b, " m"],
-    (a, b) => [`A map uses 1 cm for ${a} km. Two towns are ${b} cm apart on it. What is the real distance?`, a * b, " km"],
-    (a, b) => [`A ${a} cm wide photo is enlarged ${b} times. Its area was ${a * a} cm². What is the new area?`, a * a * b * b, " cm²"]],
+    (a, b) => [`A model ship is built at scale 1 : ${b}. The model holds ${a} cm³ of water. What is the real ship's volume?`, a * b ** 3, " cm³", [a * b * b, a * b, a * 3 * b]],
+    (a) => [`Two similar cones have heights in ratio 2 : 3. The smaller has surface area ${4 * a} cm². What is the larger one's surface area?`, 9 * a, " cm²", [6 * a, 12 * a, 8 * a]],
+    (a) => [`Joining the midpoints of the sides of a triangle of area ${8 * a} cm² makes a smaller triangle. What is its area?`, 2 * a, " cm²", [4 * a, a, 3 * a]],
+    (a) => [`A 2 m post casts a 1.5 m shadow. At that moment a tower's shadow is ${6 * a} m long. How tall is the tower?`, 8 * a, " m", [9 * a, 4.5 * a, 6 * a]],
+    (a, b) => [`In triangle ABC, DE ∥ BC with D on AB. AD = ${a} cm, DB = ${b} cm and BC = ${3 * (a + b)} cm. How long is DE?`, 3 * a, " cm", [3 * b, a + b, 3 * (a + b) - b]]],
   proj: [
-    (a, b) => [`A tower of cubes stands ${a} cubes long, ${b} wide and 2 high. How many cubes are used?`, 2 * a * b, " cubes"],
-    (a, b) => [`A box is ${a} cm long, ${b} cm wide and 5 cm high. What is the area seen from the top?`, a * b, " cm²"],
-    (a, b) => [`A 1 m stick casts a ${a} m shadow. How long is the shadow of a ${b} m pole at the same time?`, a * b, " m"]],
+    (a, b) => [`A ${b + 2} cm cube is painted outside, then cut into 1 cm cubes. How many have exactly one painted face?`, 6 * b * b, " cubes", [12 * b, 6 * (b + 2) ** 2, (b - 1) ** 3]],
+    (a, b) => [`How many cm³ more volume does a cube of side ${2 * b} cm have than a cube of side ${b} cm?`, 7 * b ** 3, " cm³", [8 * b ** 3, 6 * b ** 3, 4 * b * b]],
+    (a) => [`A 3 m pole casts a 2 m shadow. A building's shadow is ${2 * a} m longer than the pole's. How tall is the building?`, 3 * a + 3, " m", [3 * a, 2 * a + 2, 3 * a + 2]],
+    (a, b) => [`A solid block is ${a} cm by ${b} cm by 4 cm. A 1 cm by 1 cm square hole is drilled through the 4 cm length. What volume remains?`, 4 * (a * b - 1), " cm³", [4 * a * b - 1, 4 * a * b, 4 * (a * b - 4)]],
+    (a, b) => [`A rectangle ${2 * b}π cm by ${a} cm is rolled into a tube along its ${2 * b}π cm side. What is the tube's volume?`, a * b * b, "π cm³", [2 * a * b, a * b * b * 2, a * b]]],
   inv: [
-    (a, b) => [`${a} painters finish a wall in ${b * 2} hours. How long would ${a * 2} painters take?`, b, " hours"],
-    (a, b) => [`Driving at ${a * 10} km/h a trip takes ${b} hours. What speed makes it take ${2 * b} hours?`, a * 5, " km/h"],
-    (a, b) => [`A bag of sweets gives ${a} children ${b * 3} each. If ${3 * a} children share it, how many does each get?`, b, " sweets"]],
+    (a, b) => [`${4 * a} workers can finish a job in ${3 * b} days. After ${b} days, ${2 * a} workers leave. How many more days are needed?`, 4 * b, " days", [2 * b, 3 * b, 6 * b]],
+    (a) => [`A pump fills a tank in ${2 * a} hours, but a leak empties a full tank in ${6 * a} hours. How long does it take to fill the tank with both?`, 3 * a, " hours", [4 * a, 2 * a, 8 * a]],
+    (a) => [`A cyclist rides to town at ${3 * a} km/h and back at ${6 * a} km/h. What is her average speed for the round trip?`, 4 * a, " km/h", [4.5 * a, 9 * a, 3 * a]],
+    (a, b) => [`A hostel has food for ${6 * a} students for ${4 * b} days. Then ${2 * a} more students arrive at once. How many days will the food last?`, 3 * b, " days", [2 * b, 4 * b - 2, 8 * b]]],
   trig: [
-    (a) => [`A ${2 * a} m ladder leans at 60° to the ground. How far is its foot from the wall?`, a, " m"],
-    (a) => [`A kite string is ${2 * a} m long and makes 30° with the ground. How high is the kite?`, a, " m"],
-    (a) => [`From ${a * 3} m away, the top of a tower is seen at 45°. Ignoring your height, how tall is it?`, a * 3, " m"]],
+    (a) => [`A right triangle with angles 30°, 60°, 90° has hypotenuse ${4 * a} cm. What is its area?`, 2 * a * a, "√3 cm²", [4 * a * a, a * a, 8 * a * a]],
+    (a) => [`A right triangle has legs ${3 * a} cm and ${4 * a} cm. How long is the altitude to its hypotenuse?`, 2.4 * a, " cm", [2 * a, 3.5 * a, 5 * a]],
+    (a) => [`A tower is ${5 * a} m tall. You stand ${12 * a} m from its base, then walk ${7 * a} m towards it. How far are you now from the top of the tower?`, 5 * a, "√2 m", [13 * a, 5 * a, 12 * a]],
+    (a) => [`In a right triangle sin θ = 5/13 and the side opposite θ is ${5 * a} cm. What is the triangle's perimeter?`, 30 * a, " cm", [17 * a, 18 * a, 25 * a]],
+    (a) => [`A ship sails ${12 * a} km north, then ${16 * a} km east, then straight back to the start. How far does it sail in total?`, 48 * a, " km", [40 * a, 28 * a, 56 * a]]],
   qf: [
-    (a, b) => [`A ball's height is h = −t² + ${2 * a}t metres. What is its greatest height?`, a * a, " m"],
-    (a, b) => [`A shop's daily profit is −(x − ${a})² + ${b * 100} dollars at price x. What is the best profit?`, b * 100, " dollars"],
-    (a) => [`A stone falls d = 5t² metres. How many seconds does it take to fall ${5 * a * a} m?`, a, " s"]],
+    (a, b) => [`The parabola y = x² + px + q has its vertex at (${a}, ${MINUS}${b}). What is q?`, a * a - b, "", [a * a + b, a * a, b]],
+    (a) => [`A shop sells (${12 * a} ${MINUS} x) items a day at x dollars each. What is its greatest possible daily revenue?`, 36 * a * a, " dollars", [6 * a, 12 * a * a, 72 * a * a]],
+    (a, b) => [`The parabola y = x² meets the line y = ${2 * a + b}x ${MINUS} ${a * (a + b)} at two points. How far apart are their x-coordinates?`, b, "", [2 * a + b, a, a + b]],
+    (a, b) => [`A ball is thrown from a cliff: h = ${MINUS}t² + ${2 * a}t + ${b} metres. What is its greatest height?`, a * a + b, " m", [a * a, 2 * a + b, a + b]],
+    (a) => [`${8 * a} m of fence encloses a rectangular pen against a straight wall, with no fence on the wall side. What is the greatest possible area?`, 8 * a * a, " m²", [16 * a * a, 4 * a * a, 12 * a * a]]],
   circ: [
-    (a) => [`A wheel has radius ${a} cm. How far does it roll in one turn?`, 2 * a, "π cm"],
-    (a) => [`A goat is tied to a post with a ${a} m rope. What area of grass can it reach?`, a * a, "π m²"],
-    (a) => [`A pizza of radius ${2 * a} cm is cut into 4 equal slices. What is the area of one slice?`, a * a, "π cm²"]],
+    (a) => [`A circle has radius ${10 * a} cm. An inscribed angle of 36° stands on an arc. How long is that arc?`, 4 * a, "π cm", [2 * a, 8 * a, 20 * a]],
+    (a) => [`A tangent from P to a circle is ${12 * a} cm long and P is ${13 * a} cm from the centre. What is the radius?`, 5 * a, " cm", [a, 25 * a, 12 * a]],
+    (a) => [`Two circles share a centre, with radii ${5 * a} cm and ${13 * a} cm. A chord of the larger circle touches the smaller one. How long is the chord?`, 24 * a, " cm", [12 * a, 36 * a, 18 * a]],
+    (a) => [`A right triangle is inscribed in a circle of diameter ${26 * a} cm, and one leg is ${10 * a} cm. How long is the other leg?`, 24 * a, " cm", [16 * a, 26 * a, 12 * a]],
+    (a, b) => [`A circular pond of radius ${a} m has a path ${b} m wide around it. What is the area of the path?`, 2 * a * b + b * b, "π m²", [2 * a * b, (a + b) * (a + b), 2 * (a + b) * b]]],
 };
 
 export function wordProblems(gen: string | undefined, r: RNG): Gen[] {
   const p = (gen ?? "proj").split("_")[0];
   const fam = /^(rhombus|rect|square)$/.test(p) ? "shape" : /^(prop|parallel|midline|angle|homothety)$/.test(p) ? "sim" : p;
   return (WP[fam] ?? WP.proj).flatMap((t) =>
-    [0, 1, 2].map(() => {
-      const [q, n, u] = t(ri(r, 4, 12), ri(r, 2, 9));
-      return mk(q, f(n) + u, [n + ri(r, 1, 3), n * 2, Math.max(1, n - 1), n + 5].map((x) => f(x) + u));
+    [0, 1].map(() => {
+      const [q, n, u, traps = []] = t(ri(r, 5, 14), ri(r, 3, 9));
+      const near = [n + 1, n - 1, n * 2, n + ri(r, 2, 5)];
+      return mk(q, f(n) + u, [...traps, ...near].filter((x) => x > 0 && x !== n).map((x) => f(x) + u));
     }));
 }
