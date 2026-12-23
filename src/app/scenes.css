@@ -86,3 +86,10 @@
 .lights b:nth-child(3n+2) { background: #2e9e55; color: #2e9e55; }
 .lights b:nth-child(3n) { background: #ffc83d; color: #ffc83d; }
 @media (prefers-reduced-motion: reduce) { .festive i { display: none; } }
+
+/* Destination scenery */
+.treasure .scene { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.treasure .place { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); z-index: 4; background: #0009; color: #fff; font-weight: 800; padding: 4px 14px; border-radius: 999px; font-size: .85rem; white-space: nowrap; }
+.treasure .route path { stroke: #ffffffcc; stroke-width: 20px; }
+.treasure .route path + path { stroke: #c97b36; stroke-width: 14px; }
+@media (max-width: 700px) { .treasure .place { top: 70px; } }

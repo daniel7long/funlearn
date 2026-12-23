@@ -1,6 +1,7 @@
 "use client";
 import Fx from "./Fx";
 import Festive from "./Festive";
+import { pickPlace } from "./Places";
 import { useEffect, useRef, useState } from "react";
 import type { SceneProps } from "./EscapeRoom";
 
@@ -31,15 +32,6 @@ export const MISSIONS = [
 /** 12 stepping stones on one winding route (percent of the board). */
 const SLOTS = [[8,68],[20,74],[31,62],[23,45],[14,32],[30,27],[44,34],[47,56],[59,70],[73,62],[72,35],[89,32]].map(([x, y]) => ({ x, y }));
 const ROUTE = "M" + SLOTS.map((p) => `${p.x} ${p.y}`).join(" L");
-const SITES = [
-  { e: "🏝️", n: "Palm Island" }, { e: "🌋", n: "Fire Mountain" }, { e: "🏰", n: "Old Fort" }, { e: "🐚", n: "Shell Beach" },
-  { e: "⛰️", n: "Stone Peak" }, { e: "🏠", n: "Fisher Hut" }, { e: "🌴", n: "Jungle Camp" }, { e: "⚓", n: "Pirate Cove" },
-  { e: "🗼", n: "Signal Tower" }, { e: "🐙", n: "Octopus Reef" }, { e: "🏺", n: "Old Ruins" }, { e: "🗿", n: "Moai Rock" },
-  { e: "🦜", n: "Parrot Perch" }, { e: "🐢", n: "Turtle Bay" }, { e: "🦀", n: "Crab Cove" }, { e: "⛺", n: "Camp Ridge" },
-  { e: "🌵", n: "Cactus Dunes" }, { e: "🌈", n: "Rainbow Falls" }, { e: "🍄", n: "Mushroom Grove" }, { e: "🔔", n: "Bell Hill" },
-  { e: "🦈", n: "Shark Reef" }, { e: "🏯", n: "Pagoda Fort" }, { e: "🐳", n: "Whale Rock" }, { e: "🌺", n: "Flower Meadow" },
-  { e: "🦩", n: "Flamingo Lagoon" }, { e: "🐊", n: "Croc Swamp" }, { e: "🌸", n: "Blossom Isle" }, { e: "❄️", n: "Frost Rock" }, { e: "🏜️", n: "Gold Desert" }, { e: "🐬", n: "Dolphin Bay" }, { e: "🦑", n: "Squid Deep" }, { e: "🪸", n: "Coral Garden" }, { e: "🎡", n: "Fun Pier" }, { e: "🛖", n: "Reed Village" }, { e: "🌲", n: "Pine Forest" }, { e: "🕌", n: "Sun Palace" }, { e: "🦚", n: "Peacock Park" }, { e: "🐘", n: "Elephant Ford" }, { e: "🦒", n: "Tall Plains" }, { e: "🌙", n: "Moon Cave" }, { e: "💎", n: "Crystal Mine" }, { e: "🛕", n: "Lost Temple" }, { e: "🪵", n: "Driftwood Point" }, { e: "🐝", n: "Honey Hill" }, { e: "🦭", n: "Seal Skerry" }, { e: "🏕️", n: "Scout Camp" }, { e: "🌻", n: "Sunny Field" }, { e: "🐉", n: "Dragon Ridge" },
-];
 const shuffled = <T,>(a: T[]) => {
   const b = [...a];
   for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; }
@@ -59,7 +51,8 @@ const COIN = 10;
 
 export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   const [mission] = useState(pickMission);
-  const [sites] = useState(() => shuffled(SITES).slice(0, SLOTS.length));
+  const [place] = useState(pickPlace);
+  const sites = place.stops.map(([e, n]) => ({ e, n }));
   const [pos, setPos] = useState(0); // steps completed
   const [coins, setCoins] = useState(0);
   const [busy, setBusy] = useState(false);
@@ -90,10 +83,13 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
   };
 
   return (
-    <div className="treasure">
+    <div className="treasure" style={{ background: place.sky }}>
+      <svg className="scene" viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice" aria-hidden>{place.scene}</svg>
+      <div className="place" title={place.fact}>📍 {place.name}</div>
       <Festive />
       <Fx {...fx} />
       <svg className="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden>
+        <path d={ROUTE} />
         <path d={ROUTE} />
       </svg>
       {SLOTS.map((p, i) => (
@@ -127,6 +123,7 @@ export default function TreasureHunt({ target, ask, onWin }: SceneProps) {
             <h2 style={{ fontSize: "1.3rem", textAlign: "center" }}>Your mission: {mission.title}</h2>
             <p className="goal-line">{mission.story}</p>
             <ol className="how">
+              <li><span>📍</span><div><b>Today's trip: {place.name}.</b> {place.fact}</div></li>
               <li><span>👣</span><div><b>Tap the glowing stone</b> and solve its puzzle. The route has <b>{target} steps</b>.</div></li>
               <li><span>💰</span><div><b>Right answer</b> = one step forward and +{COIN} coins. <b>Wrong answer</b> = go back one step. You keep your coins.</div></li>
               <li><span>{mission.item}</span><div>Reach the last stone, then click <b>Claim</b>.</div></li>
